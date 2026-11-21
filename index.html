@@ -285,6 +285,18 @@ body.hudon .top,body.hudon .bnav{display:none}body.hudon{padding-bottom:0;backgr
 .hud-map{background:radial-gradient(130% 90% at 50% 25%,#434957,#1b1e25 72%);border-radius:10px}.hud-map .tk{max-height:32vh}
 .hud-btns{display:flex;gap:8px;align-items:center;padding-bottom:6px}
 @media (orientation:landscape) and (max-height:600px){.hud-main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}.hud-time{font-size:clamp(54px,11vw,140px)}.hud-spd{font-size:clamp(54px,11vw,140px)}.hud-delta{font-size:clamp(30px,6vw,70px)}}
+/* HUD radio dock */
+.hud-radio{background:#0d1118;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.hr-head{display:flex;align-items:center;font:800 12px 'Titillium Web';letter-spacing:.12em;text-transform:uppercase}.hr-head .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2e4a;margin-left:6px;animation:blink 1.1s infinite}
+.hr-feed{display:flex;flex-direction:column;gap:4px}
+.hr-m{display:flex;align-items:center;gap:8px;font-size:15px;padding:4px 6px;border-radius:6px;background:#161b25}.hr-m.mine{opacity:.6}.hr-m.pit{background:#3a2c00}.hr-m.pit .hr-t{color:#ffc94a;font-weight:900;font-style:italic}
+.hr-m .hr-t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.hr-m .mu{font-size:11px}.hr-m[data-act]{cursor:pointer}
+.hr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hr-btns button{appearance:none;border:0;border-radius:8px;padding:14px 4px;font:900 italic 15px 'Titillium Web';text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#2a63c9,#123b85);cursor:pointer}
+.hr-btns button:active{transform:scale(.96)}
+.hr-mic{appearance:none;border:0;border-radius:10px;padding:16px;font:900 18px 'Titillium Web';letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#e10600,#9b0400);cursor:pointer}
+.hr-mic.rec{animation:blink 1s infinite}
+@media (orientation:landscape) and (max-height:600px){.hud{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-auto-rows:min-content;gap:8px;min-height:auto}.hud-main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}.hud-time{font-size:clamp(44px,8.5vw,120px)!important}.hud-spd{font-size:clamp(44px,8vw,120px)!important}.hud-delta{font-size:clamp(26px,5vw,60px)!important}.hud-lb .v{font-size:clamp(20px,3.5vw,36px)}.hr-m{font-size:13px}.hud>.hud-top,.hud>.lvmsg,.hud>.btn{grid-column:1/-1}.hud-radio{grid-column:2;grid-row:2/span 4}.hud-main,.hud-lb,.hud-secs,.hud-map,.hud-btns{grid-column:1}.hr-btns{grid-template-columns:1fr 1fr}.hr-btns button{padding:10px 4px}}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -641,10 +653,11 @@ function countdown(cb){const d=document.createElement('div');d.className='cdown'
 function splash(){try{if(sessionStorage.getItem('e36splash'))return;sessionStorage.setItem('e36splash','1')}catch(e){}const d=document.createElement('div');d.className='splash';d.innerHTML=`<div class="spl-in"><div class="spl-str"><i></i><i></i><i></i></div><div class="spl-t">E36 <b>TRACK</b> CLUB</div><div class="spl-p">PRESS START</div></div>`;d.onclick=()=>{sfx('click');d.classList.add('out');setTimeout(()=>d.remove(),450)};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected){d.classList.add('out');setTimeout(()=>d.remove(),450)}},2600)}
 /* ===== TEAM RADIO ===== */
 let RADIO=[],radioUnsub=null,radioOpen=false,rec=null;
+const DRVMSG=['✔ COPY','PIT IN','BANDEN','REMMEN','⚠ PROBLEEM','HERHAAL'];
 const PITMSG=['BOX BOX','PUSH PUSH','LAATSTE RONDE','+1 RONDE','RUSTIG AAN','GELE VLAG','RODE VLAG','ALLES OK 👍'];
 const rSeen=()=>lsGet('e36tc_rseen',0);
 function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));
-  const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen)radioRender()},()=>{})}
+  const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen)radioRender();const hf=document.getElementById('hr-feed');if(hf)hf.innerHTML=hudFeedHTML()},()=>{})}
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
 function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
   sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
@@ -659,10 +672,11 @@ function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="l
   <div class="lbl" style="margin:10px 0 6px">Pitbord</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}">${esc(p)}</button>`).join('')}</div>
   <form id="rform" class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="rtxt" placeholder="Bericht…" autocomplete="off" style="flex:1"><button type="button" class="btn sm ${rec?'red':''}" id="rmic" data-act="r-mic">${rec?'■ Stop':'🎙️'}</button><button class="btn pri sm">Stuur</button></form>
   ${db&&USER?'':'<div class="hint" style="margin-top:8px">Team Radio werkt zodra de app online staat en je ingelogd bent.</div>'}`,()=>{radioRender();$('#rform').onsubmit=e=>{e.preventDefault();const v=$('#rtxt').value.trim();if(v){radioSend('text',v);$('#rtxt').value=''}}})}
+function micUI(on){document.querySelectorAll('[data-act="r-mic"]').forEach(m=>{m.classList.toggle('rec',on);m.classList.toggle('red',on);m.innerHTML=on?'■ Stop':(m.dataset.lbl||'🎙️')})}
 async function radioMic(){if(rec){rec.stop();return}if(!navigator.mediaDevices||!window.MediaRecorder){toast('Opnemen niet ondersteund op dit toestel');return}
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const mr=new MediaRecorder(st,{audioBitsPerSecond:24000});rec=mr;mr.ondataavailable=e=>ch.push(e.data);
-    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;const b=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(b.size>700000){toast('Bericht te lang (max ±20 s)');return}const r=new FileReader();r.onload=()=>radioSend('voice','',r.result);r.readAsDataURL(b);const m=$('#rmic');if(m){m.textContent='🎙️';m.classList.remove('red')}};
-    mr.start();const m=$('#rmic');if(m){m.textContent='■ Stop';m.classList.add('red')}setTimeout(()=>{if(rec===mr)mr.stop()},20000)}catch(e){toast('Microfoon geweigerd')}}
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;const b=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(b.size>700000){toast('Bericht te lang (max ±20 s)');return}const r=new FileReader();r.onload=()=>radioSend('voice','',r.result);r.readAsDataURL(b);micUI(false);};
+    mr.start();micUI(true);setTimeout(()=>{if(rec===mr)mr.stop()},20000)}catch(e){toast('Microfoon geweigerd')}}
 /* ===== F1 TRACKER ===== */
 const drvCode=id=>{const base=x=>((x.name||'?').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,3)||'???').toUpperCase();const ds=drivers();const me=ds.find(d=>d.id===id);if(!me)return '???';const b=base(me);if(ds.filter(d=>base(d)===b).length>1){const i=ds.indexOf(me);return b.slice(0,2)+(i+1)}return b};
 function llList(flat){const o=[];for(let i=0;i+1<flat.length;i+=2)o.push({lat:flat[i],lon:flat[i+1]});return o}
@@ -731,7 +745,12 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
    <div class="hud-lb"><div><div class="lbl">Laatste</div><div class="v ${last&&!last.x&&last.t===best?'pur':''}">${last?fmtT(last.t):'–'}</div></div><div><div class="lbl">Beste</div><div class="v grn">${best!=null?fmtT(best):'–'}</div></div></div>
    ${nS?`<div class="hud-secs">${Array.from({length:nS},(_,i)=>{const t=L.cur[i];return `<span class="tchip ${secCls(B,i,t)}">S${i+1} ${t!=null?fmtS(t):'·'}</span>`}).join('')}</div>`:''}
    ${map}
-   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><button class="btn sm" data-act="radio">📻 Radio</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
+   <div class="hud-radio"><div class="hr-head"><span class="live">Team Radio<i></i></span><span class="sp"></span><button class="icb" data-act="radio">Alles ›</button></div><div class="hr-feed" id="hr-feed">${hudFeedHTML()}</div>
+    <div class="hr-btns">${DRVMSG.map(t=>`<button data-act="r-drv" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <button class="hr-mic" data-act="r-mic" data-lbl="🎙️ Inspreken">${rec?'■ Stop':'🎙️ Inspreken'}</button></div>
+   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
+function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
+  return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
 function pitTick(){if(!(cur==='timing'&&tsub==='pits')){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
 function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
@@ -1049,6 +1068,8 @@ const ACT={
  radio:()=>openRadio(),
  'r-pit':d=>{radioSend('pit',d.t,null,d.to||'all');if(d.to)toast('Pitbord verstuurd naar '+liveLabel(d.to))},
  'r-mic':()=>radioMic(),
+ 'r-drv':d=>{radioSend('text',d.t);toast('Verstuurd: '+d.t)},
+ 'r-play':d=>{const m=RADIO.find(x=>x.id===d.id);if(m&&m.audio){try{new Audio(m.audio).play()}catch(e){}}},
  profile:(d,t,e)=>{e.stopPropagation();profileOpen(d.d)},
  'go-sessions':()=>{tsub='sessions';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
  'go-race':()=>{tsub=liveActive().length&&!(LV&&LV.running)?tsub:'live';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
