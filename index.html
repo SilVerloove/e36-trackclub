@@ -336,7 +336,8 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 const COLS=['circuits','events','sessions','costs','photos'];
 const S={circuits:[],events:[],sessions:[],costs:[],photos:[]};
 let CFG=null,db=null,canWrite=true,USER=null;const canUpload=()=>!!(db&&USER);
-const DEF_CFG={car:'BMW E36',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
+const DEF_CFG={car:'Beemerfun',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
+const carName=()=>{const c=(cfg().car||'').trim();return !c||/^bmw\s*e36(\s*sedan)?$/i.test(c)?'Beemerfun':c};
 const cfg=()=>CFG&&CFG.drivers?CFG:DEF_CFG;
 const drivers=()=>cfg().drivers;
 const drv=id=>drivers().find(d=>d.id===id)||{id,name:'?',color:'#666'};
@@ -427,7 +428,7 @@ function vGarage(){
   const t=today();const next=S.events.filter(e=>(e.date||'')>=t&&e.status!=='geannuleerd').sort((a,b)=>a.date.localeCompare(b.date))[0];
   const cp=cfg().carPhotoId&&phById(cfg().carPhotoId)?cfg().carPhotoId:null;
   let h=`<div class="gl hero2 ${cp?'':'noimg'}" ${cp?`style="background-image:url('${esc(phSrc(phById(cp)))}')"`:''}>${canUpload()?`<div class="file icb uplbtn">📷 ${cp?'Foto wijzigen':'Foto van de auto'}<input type="file" accept="image/*" data-ch="carphoto"></div>`:''}
-   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. 36</div><div class="car">${esc((cfg().car||'BMW E36').replace(/\s*sedan\s*/i,' ').trim())}</div>
+   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. 36</div><div class="car">${esc(carName())}</div>
    <div class="row" style="margin-top:10px"><button class="icb" data-act="settings">⚙ Instellingen</button></div></div>
    <h2 class="st">Kies je rijder</h2><div class="pcards">${drivers().map(d=>playerCard(d,me)).join('')}</div>
    <div class="gmenu">
@@ -960,9 +961,9 @@ function photoOpen(id){const p=S.photos.find(x=>x.id===id);if(!p)return;const e=
   if(db)db.collection('photofull').doc(id).get().then(d=>{const im=document.getElementById('lbimg');if(im&&d.exists)im.src=d.data().data}).catch(()=>{})
 
 /* ================= SETTINGS ================= */
-function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform');if(f)f.insertAdjacentHTML('afterbegin',`<div class="fld"><label class="ck" style="border:0;padding:0"><input type="checkbox" id="sndck" ${sndOn()?'checked':''} onchange="lsSet('e36tc_snd',this.checked)"> Geluidseffecten (ronde, record, countdown)</label></div>`);if(f&&db&&USER)f.insertAdjacentHTML('afterbegin',`<div class="fld"><div class="row"><span class="mu">Ingelogd als ${esc(USER.email||'')}</span><span class="sp"></span><button type="button" class="icb" data-act="logout">Uitloggen</button></div></div>`)},0);const c=cfg();const v={car:c.car};c.drivers.forEach((d,i)=>{v['n'+i]=d.name;v['c'+i]=d.color});
+function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform');if(f)f.insertAdjacentHTML('afterbegin',`<div class="fld"><label class="ck" style="border:0;padding:0"><input type="checkbox" id="sndck" ${sndOn()?'checked':''} onchange="lsSet('e36tc_snd',this.checked)"> Geluidseffecten (ronde, record, countdown)</label></div>`);if(f&&db&&USER)f.insertAdjacentHTML('afterbegin',`<div class="fld"><div class="row"><span class="mu">Ingelogd als ${esc(USER.email||'')}</span><span class="sp"></span><button type="button" class="icb" data-act="logout">Uitloggen</button></div></div>`)},0);const c=cfg();const v={car:carName()};c.drivers.forEach((d,i)=>{v['n'+i]=d.name;v['c'+i]=d.color});
   const f=[{k:'car',label:'Auto'}];c.drivers.forEach((d,i)=>{f.push({k:'n'+i,label:'Rijder '+(i+1),half:1},{k:'c'+i,label:'Kleur',type:'color',half:1})});
-  openForm({title:'Instellingen',values:v,fields:f,onSave:o=>{saveCfg({...clone(cfg()),car:o.car||'BMW E36',drivers:c.drivers.map((d,i)=>({id:d.id,name:o['n'+i]||d.name,color:o['c'+i]||d.color}))})}})}
+  openForm({title:'Instellingen',values:v,fields:f,onSave:o=>{saveCfg({...clone(cfg()),car:o.car||'Beemerfun',drivers:c.drivers.map((d,i)=>({id:d.id,name:o['n'+i]||d.name,color:o['c'+i]||d.color}))})}})}
 
 /* ================= EVENTS ================= */
 const ACT={
