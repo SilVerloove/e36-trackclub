@@ -12,6 +12,11 @@ Open de site in **Chrome** → menu ⋮ → **Toevoegen aan startscherm / App in
 - Circuit zonder finishlijn: druk **🏁 Finish hier zetten** terwijl je de lijn passeert.
 - Precisie: ±0,1–0,2 s (gsm-GPS van ±1 Hz, met interpolatie op de finishlijn).
 
+## Camera
+- **Onboard-video**: vink "Onboard-video opnemen" aan bij de start (of 🎬 in het rijscherm). De video blijft op de gsm in de auto en hangt aan de sessie (afspelen met rondetijd/snelheid, downloaden).
+- **Live camera**: in de Pits → 📹 Camera bij een auto. De chauffeur moet toestaan (of zet in zijn profiel "zonder vraag" aan) en ziet altijd een rood **CAMERA LIVE**-label.
+- Op 4G/5G is vaak een TURN-server nodig: vul `ICE_SERVERS` in `config.js` in.
+
 ## Firebase instellen (eenmalig)
 1. `config.js`: plak de `firebaseConfig` uit Firebase.
 2. Firestore → **Rules**: plak de inhoud van `firestore.rules` (met jullie 3 Gmail-adressen) → Publish.

@@ -329,6 +329,24 @@ body.hudon .top,body.hudon .bnav{display:none}body.hudon{padding-bottom:0;backgr
 .hr-mic{appearance:none;border:0;border-radius:10px;padding:16px;font:900 18px 'Titillium Web';letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#e10600,#9b0400);cursor:pointer}
 .hr-mic.rec{animation:blink 1s infinite}
 @media (orientation:landscape) and (max-height:600px){.hud{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-auto-rows:min-content;gap:8px;min-height:auto}.hud-main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}.hud-time{font-size:clamp(44px,8.5vw,120px)!important}.hud-spd{font-size:clamp(44px,8vw,120px)!important}.hud-delta{font-size:clamp(26px,5vw,60px)!important}.hud-lb .v{font-size:clamp(20px,3.5vw,36px)}.hr-m{font-size:13px}.hud>.hud-top,.hud>.lvmsg,.hud>.btn{grid-column:1/-1}.hud-radio{grid-column:2;grid-row:2/span 4}.hud-main,.hud-lb,.hud-secs,.hud-map,.hud-btns{grid-column:1}.hr-btns{grid-template-columns:1fr 1fr}.hr-btns button{padding:10px 4px}}
+/* camera */
+#camind{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99;display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.85);border:2px solid #ff2e4a;box-shadow:0 0 20px rgba(255,46,74,.5)}
+.ci{font:900 13px 'Titillium Web';letter-spacing:.08em;color:#fff;padding:4px 10px;border-radius:8px;white-space:nowrap}.ci small{font:600 11px 'JetBrains Mono';opacity:.85;letter-spacing:0}
+.ci.live{background:#e10600;animation:blink 1s infinite}.ci.rec{background:#7a0013}.ci.sm{font-size:11px;padding:3px 7px}
+.ci-x{appearance:none;border:0;background:#2b303c;color:#fff;font:800 12px 'Titillium Web';padding:6px 10px;border-radius:8px;cursor:pointer}
+body.hudon #camind{display:none}
+button.ci{appearance:none;border:0;cursor:pointer}
+.hud-top{flex-wrap:wrap}
+.camask{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;background:rgba(3,6,13,.8);padding:20px}
+.cab{max-width:380px;text-align:center;background:linear-gradient(180deg,#1a2235,#0b1019);border:2px solid #ff2e4a;border-radius:14px;padding:20px}
+#pitwin{position:fixed;right:10px;bottom:96px;z-index:85;width:min(78vw,340px);border-radius:12px;overflow:hidden;background:#000;border:2px solid #e10600;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+#pitwin.big{left:6px;right:6px;width:auto;top:70px;bottom:auto}
+#pitwin video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.pw-wait{position:absolute;inset:0 0 38px;display:flex;align-items:center;justify-content:center;color:#cfe2ff;font:700 13px 'JetBrains Mono'}
+.pw-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#111;font:800 12px 'Titillium Web'}.pw-bar .live{color:#ff2e4a}
+.pw-bar button{appearance:none;border:0;background:#2b303c;color:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;font-size:13px}.pw-bar button.on{background:#e10600;animation:blink 1s infinite}
+.obwrap{position:relative;background:#000;border-radius:0 0 10px 10px;overflow:hidden}.obwrap video{display:block;width:100%;max-height:60vh;background:#000}
+.obhud{position:absolute;left:8px;top:8px;display:flex;gap:6px;pointer-events:none}.obhud>div{background:rgba(0,0,0,.65);border-radius:6px;padding:4px 8px;text-align:center}.obhud .lbl{font-size:9px}.obhud .v{font:700 16px 'JetBrains Mono'}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -441,7 +459,7 @@ function startSync(){
   const mark=(k,m)=>{if(m&&!m.fromCache){got.add(k);if(got.size>=need){clearTimeout(timer);setStatus('online');if(!S.circuits.length&&!seeded){seeded=true;seedCircuits()}if(!S.cars.length)ensureCar()}}};
   const fail=e=>{clearTimeout(timer);setStatus('err');dbErr(e)};
   COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},snap=>{S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));mark(c,snap.metadata);render()},fail)));
-  liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
+  liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();callsUnsub=null;callsSubscribe();unsubs.push(()=>{if(callsUnsub){callsUnsub();callsUnsub=null}});unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
   unsubs.push(db.doc('config/main').onSnapshot({includeMetadataChanges:true},s=>{CFG=s.exists?s.data():null;mark('cfg',s.metadata);render()},fail));
 }
 function loginScreen(msg){$('#view').innerHTML=`<div class="gl hero2 noimg" style="margin-top:10px"></div><div class="gl" style="padding:26px 20px;margin-top:-60px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
@@ -641,6 +659,67 @@ function manualForm(){const td=S.events.find(e=>e.date===today());
    onSave:v=>{const laps=v.times.split(/[\n,;]+/).map(parseT).filter(x=>x>0).map(t=>({t,s:[]}));if(!laps.length){toast('Geen geldige tijden gevonden (formaat m:ss.000)');return}
     put('sessions',uid(),{date:v.date,carId:v.carId||myCar(),driverId:v.driverId,circuitId:v.circuitId,eventId:v.eventId,source:'manual',laps,topSpeed:v.topSpeed||null,notes:v.notes});toast(laps.length+' ronden opgeslagen')}})}
 
+/* ===== CAMERA: onboard + live ===== */
+let CAMSTREAM=null,OB=null,CALL=null,PCALL=null,callsUnsub=null;
+const ICE=()=>({iceServers:(window.ICE_SERVERS&&ICE_SERVERS.length)?ICE_SERVERS:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('e36video',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('chunks',{autoIncrement:true}).createIndex('vid','vid');d.createObjectStore('videos',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(store,val){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).put(val);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function idbAll(store,idx,key){const d=await idb();return new Promise((res,rej)=>{const os=d.transaction(store).objectStore(store);const q=idx?os.index(idx).getAll(key):os.getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
+async function idbDelVideo(id){const d=await idb();const keys=await new Promise(r=>{const q=d.transaction('chunks').objectStore('chunks').index('vid').getAllKeys(id);q.onsuccess=()=>r(q.result||[])});await new Promise(r=>{const tx=d.transaction(['chunks','videos'],'readwrite');keys.forEach(k=>tx.objectStore('chunks').delete(k));tx.objectStore('videos').delete(id);tx.oncomplete=r})}
+async function camStream(){if(CAMSTREAM&&CAMSTREAM.getTracks().some(t=>t.readyState==='live'))return CAMSTREAM;CAMSTREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:true});return CAMSTREAM}
+function camRelease(){if(OB||CALL)return;if(CAMSTREAM){CAMSTREAM.getTracks().forEach(t=>t.stop());CAMSTREAM=null}}
+function camUI(){let el=document.getElementById('camind');if(!OB&&!CALL){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='camind';document.body.appendChild(el)}
+  el.innerHTML=`${CALL?'<span class="ci live">● CAMERA LIVE <small>pits kijken mee</small></span>':''}${OB?`<span class="ci rec">⏺ REC <small id="obtime">${fmtObT()}</small></span>`:''}<button class="ci-x" data-act="cam-off">✕ Camera uit</button>`;if(document.body.classList.contains('hudon'))render()}
+const fmtObT=()=>{if(!OB)return '';const s=Math.floor((Date.now()-OB.start)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+setInterval(()=>{const e=document.getElementById('obtime');if(e)e.textContent=fmtObT()},1000);
+async function obStart(){if(OB)return;if(!window.MediaRecorder){toast('Video opnemen niet ondersteund');return}
+  try{const st=await camStream();const id=uid();const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));
+    const rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:2500000}:{videoBitsPerSecond:2500000});OB={rec,id,start:Date.now(),mime:rec.mimeType||mime||'video/webm'};
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)idbPut('chunks',{vid:id,blob:e.data}).catch(()=>toast('Opslag vol: video stopt'))};rec.start(4000);
+    await idbPut('videos',{id,start:OB.start,mime:OB.mime,driverId:LV?LV.driverId:getMe(),circuitId:LV?LV.circuitId:'',done:false});sfx('click');camUI();toast('Onboard-opname gestart')}catch(e){OB=null;toast('Camera niet beschikbaar ('+(e.name||'fout')+')')}}
+function obStop(sessionId){if(!OB)return;const o=OB;OB=null;if(!sessionId&&LV&&LV.running){LV.pvids=(LV.pvids||[]).concat(o.id)}try{o.rec.stop()}catch(e){}
+  setTimeout(()=>{idbPut('videos',{id:o.id,start:o.start,end:Date.now(),mime:o.mime,driverId:LV?LV.driverId:getMe(),sessionId:sessionId||null,done:true}).then(()=>{if(sessionId)toast('Onboard-video bewaard bij de sessie')});camRelease()},900);camUI()}
+async function videoBlob(id){const v=(await idbAll('videos')).find(x=>x.id===id);const ch=await idbAll('chunks','vid',id);return {v,blob:new Blob(ch.map(c=>c.blob),{type:(v&&v.mime||'video/webm').split(';')[0]})}}
+async function sessVideos(sid){try{return (await idbAll('videos')).filter(v=>v.sessionId===sid)}catch(e){return []}}
+async function onboardOpen(sid,vid){const s=S.sessions.find(x=>x.id===sid);const {v,blob}=await videoBlob(vid);if(!blob.size){toast('Video niet gevonden op dit toestel');return}const url=URL.createObjectURL(blob);
+  const P=s&&s.trace?traceFromFlat(s.trace):[];const t0=s&&s.start?s.start:v.start;const laps=(s&&s.laps)||[];const vb=laps.filter(l=>!l.x).map(l=>l.t);const best=vb.length?Math.min(...vb):null;
+  openModal(`<div class="f1bar"><span class="live">Onboard<i></i></span><span class="f1c">${esc(s?titles(circ(s.circuitId)||{name:''})[1]:'')}</span><span class="sp"></span>${avHTML(v.driverId,'sm')}<b>${esc(drvCode(v.driverId))}</b></div>
+   <div class="obwrap"><video id="obv" src="${url}" playsinline controls></video><div class="obhud"><div><div class="lbl">Ronde</div><div class="v" id="ob-lap">–</div></div><div><div class="lbl">Tijd</div><div class="v" id="ob-t">-:--.---</div></div><div><div class="lbl">km/u</div><div class="v" id="ob-v">–</div></div>${best!=null?`<div><div class="lbl">Beste</div><div class="v grn">${fmtT(best)}</div></div>`:''}</div></div>
+   <div class="row" style="margin-top:10px"><button class="btn sm" data-act="ob-dl" data-id="${esc(vid)}">⬇ Download video</button><span class="sp"></span><button class="btn red sm" data-act="ob-del" data-id="${esc(vid)}" data-sid="${esc(sid)}">Verwijder</button></div>`,()=>{
+   const vid2=$('#obv');const off=(v.start-t0);const tick=()=>{if(!vid2.isConnected){URL.revokeObjectURL(url);return}const t=off+vid2.currentTime*1000;let i=-1;if(P.length){let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m].t<=t)lo=m;else hi=m}i=lo}
+     if(i>=0){$('#ob-v').textContent=Math.round(P[i].v);const li=laps.findIndex(l=>l.a!=null&&i>=l.a&&i<=l.b);if(li>=0){$('#ob-lap').textContent=li+1;$('#ob-t').textContent=fmtT(Math.max(0,t-P[laps[li].a].t))}else{$('#ob-lap').textContent='out';$('#ob-t').textContent='-:--.---'}}requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+/* --- live camera: driver side --- */
+function callsSubscribe(){if(!db||callsUnsub)return;callsUnsub=db.collection('calls').where('car','==',DEV).onSnapshot(s=>s.docChanges().forEach(c=>{const d=c.doc.data();if(c.type==='added'&&d.state==='req'&&Date.now()-d.t<60000)camAsk(c.doc.id,d);if(CALL&&CALL.id===c.doc.id&&d.state==='hangup')camEnd(false)}),()=>{})}
+function camAsk(id,d){const me=drv(getMe());if(me.camAuto){camAccept(id);return}sfx('radio');buzz();document.querySelectorAll('.camask').forEach(x=>x.remove());const o=document.createElement('div');o.className='camask';
+  o.innerHTML=`<div class="cab"><div style="font-size:40px">📹</div><div class="t2" style="font-size:22px;font-style:italic">${esc(drvCode(d.pitsDriver||''))||'De pits'} wil live meekijken</div><div class="mu" style="margin:6px 0 14px">Je camera gaat aan en de pits zien je beeld. Je kan altijd stoppen.</div><div class="row" style="justify-content:center"><button class="btn red" data-act="cam-no" data-id="${esc(id)}">Weigeren</button><button class="btn pri" data-act="cam-yes" data-id="${esc(id)}">Toestaan</button></div></div>`;
+  document.body.appendChild(o);setTimeout(()=>{if(o.isConnected){o.remove();db.collection('calls').doc(id).update({state:'declined'}).catch(()=>{})}},25000)}
+function iceQueue(pc){const q=[];return {add:c=>{if(pc.remoteDescription&&pc.remoteDescription.type)pc.addIceCandidate(c).catch(()=>{});else q.push(c)},flush:()=>{q.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}}}
+async function camAccept(id){document.querySelectorAll('.camask').forEach(x=>x.remove());const ref=db.collection('calls').doc(id);let st;try{st=await camStream()}catch(e){ref.update({state:'declined'}).catch(()=>{});toast('Camera niet beschikbaar');return}
+  if(CALL)camEnd(true);const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);CALL={id,pc,unsubs:[]};
+  st.getTracks().forEach(t=>{const snd=pc.addTrack(t,st);if(t.kind==='video'){try{const p=snd.getParameters();p.encodings=(p.encodings&&p.encodings.length?p.encodings:[{}]).map(e=>({...e,maxBitrate:700000,scaleResolutionDownBy:1.5}));snd.setParameters(p).catch(()=>{})}catch(e){}}});
+  pc.onicecandidate=e=>{if(e.candidate)ref.collection('dc').add(e.candidate.toJSON()).catch(()=>{})};
+  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)&&CALL&&CALL.pc===pc){toast('Live camera verbroken');camEnd(true)}};
+  const off=await pc.createOffer();await pc.setLocalDescription(off);await ref.update({offer:{type:off.type,sdp:off.sdp},state:'offer',driver:getMe()});
+  CALL.unsubs.push(ref.onSnapshot(async s=>{const d=s.data();if(!d)return;if(d.answer&&!pc.currentRemoteDescription){await pc.setRemoteDescription(d.answer);iq.flush()}if(d.state==='hangup')camEnd(false)}));
+  CALL.unsubs.push(ref.collection('pc').onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==='added')iq.add(c.doc.data())})));
+  sfx('ach');camUI()}
+function camEnd(notify){if(!CALL)return;const c=CALL;CALL=null;c.unsubs.forEach(u=>{try{u()}catch(e){}});try{c.pc.close()}catch(e){}if(notify&&db)db.collection('calls').doc(c.id).update({state:'ended'}).catch(()=>{});camRelease();camUI()}
+/* --- live camera: pits side --- */
+async function camRequest(carDev){if(!db||!USER){toast('Live camera werkt in de online versie');return}if(PCALL)camHang();const ref=db.collection('calls').doc();PCALL={id:ref.id,car:carDev,unsubs:[],state:'req'};pitWin();
+  const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);PCALL.pc=pc;
+  pc.ontrack=e=>{if(!PCALL)return;PCALL.stream=e.streams[0];PCALL.state='live';const v=$('#pcam');if(v&&v.srcObject!==PCALL.stream){v.srcObject=PCALL.stream;v.play().catch(()=>{})}pitWin()};
+  pc.onicecandidate=e=>{if(e.candidate)ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'&&PCALL&&PCALL.pc===pc){toast('Geen verbinding – een TURN-server kan nodig zijn (zie README)');camHang()}};
+  await ref.set({pits:DEV,pitsDriver:getMe(),car:carDev,state:'req',t:Date.now()});
+  PCALL.unsubs.push(ref.onSnapshot(async s=>{const d=s.data();if(!d||!PCALL)return;if(d.state==='declined'){toast('Chauffeur weigerde de camera');camHang(true)}else if(d.state==='ended'){toast('Camera gestopt door de chauffeur');camHang(true)}else if(d.offer&&!pc.currentRemoteDescription){await pc.setRemoteDescription(d.offer);iq.flush();const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await ref.update({answer:{type:ans.type,sdp:ans.sdp},state:'live'})}}));
+  PCALL.unsubs.push(ref.collection('dc').onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==='added')iq.add(c.doc.data())})));
+  setTimeout(()=>{if(PCALL&&PCALL.id===ref.id&&PCALL.state==='req'){toast('Geen antwoord van de auto');camHang()}},40000)}
+function camHang(silent){if(!PCALL)return;const p=PCALL;PCALL=null;if(p.rec)pcamRecStop(p);p.unsubs.forEach(u=>{try{u()}catch(e){}});try{p.pc.close()}catch(e){}if(!silent&&db)db.collection('calls').doc(p.id).update({state:'hangup'}).catch(()=>{});const w=$('#pitwin');if(w)w.remove()}
+function pitWin(){let w=$('#pitwin');if(!PCALL){if(w)w.remove();return}const x=LIVEC.find(y=>(y.dev||y.id)===PCALL.car)||{};
+  if(!w){w=document.createElement('div');w.id='pitwin';w.innerHTML=`<video id="pcam" playsinline autoplay muted></video><div class="pw-wait" id="pwwait">📡 Verbinden met de auto…</div><div class="pw-bar"><span class="live">● LIVE <b id="pwname"></b></span><span class="sp"></span><button data-act="cam-mute" id="pwmute">🔇</button><button data-act="cam-rec" id="pwrec">⏺</button><button data-act="cam-big">⤢</button><button data-act="cam-hang">✕</button></div>`;document.body.appendChild(w)}
+  $('#pwname').textContent=x.driverId?drvCode(x.driverId)+' · '+carById(x.carId).name:'';$('#pwwait').style.display=PCALL.state==='live'?'none':'flex'}
+function pcamRec(){if(!PCALL||!PCALL.stream)return;if(PCALL.rec){pcamRecStop(PCALL);return}const ch=[];const mime=['video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));const r=new MediaRecorder(PCALL.stream,mime?{mimeType:mime}:{});r.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};r.onstop=()=>{const b=new Blob(ch,{type:'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`E36_live_${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.webm`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Opname bewaard')};r.start(2000);PCALL.rec=r;$('#pwrec').classList.add('on');$('#pwrec').textContent='⏹ REC';toast('Opname gestart')}
+function pcamRecStop(p){try{p.rec.stop()}catch(e){}p.rec=null;const b=$('#pwrec');if(b){b.classList.remove('on');b.textContent='⏺'}}
 /* ===== RIDERS ===== */
 const drvCard=id=>{const d=drv(id);return d.photoId&&phById(d.photoId)?phSrc(phById(d.photoId)):(d.photo||'')};
 const drvFull=id=>{const d=drv(id);return d.photoId&&phById(d.photoId)?phSrc(phById(d.photoId)):(d.full||d.photo||'')};
@@ -689,6 +768,7 @@ function profileOpen(did){const d=drv(did);const st=drvStats(did);const A=achFor
   openModal(`<div class="phero" style="--pc:${esc(d.color)}">${full?`<div class="phimg" style="background-image:url('${esc(full)}')"></div>`:`<div class="phimg ini"><span>${esc(drvCode(did))}</span></div>`}${canUpload()?`<div class="file icb uplbtn">📷 Foto<input type="file" accept="image/*" data-ch="riderphoto" data-d="${esc(did)}"></div>`:''}
    <div class="phtxt"><div class="t1">${esc(st.rank)}</div><div class="t2" style="font-style:italic;font-size:34px">${esc(d.name)}</div><div class="prk" style="margin-top:4px">LEVEL ${st.lvl} · ${Math.round(st.km)} KM</div><div class="pxp" style="margin-top:6px;width:200px"><i style="width:${Math.round(st.xp*100)}%"></i></div></div></div>
    <div class="grid g3" style="margin:14px 0"><div class="stat"><div class="lbl">Ronden</div><div class="v" data-to="${st.laps}">0</div></div><div class="stat"><div class="lbl">Top</div><div class="v"><span data-to="${st.top||0}">0</span><small> km/u</small></div></div><div class="stat"><div class="lbl">Records</div><div class="v" data-to="${st.recs}">0</div></div></div>
+   ${did===getMe()?`<label class="ck" style="border:0;padding:0;margin:-4px 0 12px"><input type="checkbox" data-ch="camauto" data-d="${esc(did)}" ${d.camAuto?'checked':''}> Pits mogen mijn camera zonder vraag live zetten <span class="mu">(je ziet altijd een rood label)</span></label>`:''}
    <div class="lbl" style="margin-bottom:6px">Persoonlijke records</div>${rows.length?rows.map(x=>`<div class="srow"><span>${esc(titles(x.c)[1])}</span><span class="tchip ${x.a&&x.a.t===x.p.t?'pur':'grn'}">${fmtT(x.p.t)}</span></div>`).join(''):'<div class="mu">Nog geen ronden.</div>'}
    <div class="lbl" style="margin:14px 0 8px">Achievements · ${A.filter(a=>a.ok).length}/${A.length}</div><div class="achg">${A.map(a=>`<div class="acht ${a.ok?'ok':''}"><div class="achi">${a.ok?a.ic:'🔒'}</div><div class="achn">${esc(a.n)}</div><div class="achd">${esc(a.d)}</div></div>`).join('')}</div>`,()=>countUp($('#md')))}
 /* sound */
@@ -785,7 +865,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
   const B=secBests(L.circuitId,L.driverId,L.laps);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;
   let map='';LVT=null;if(hudMap){const lb=liveBase(L,c);const tr=lb?makeTracker(c,lb.base,{id:'lvt',prog:lb.geo,geo:lb.geo,open:lb.open,cornersOK:lb.cornersOK}):null;if(tr){LVT={...tr,place:lb.geo?tr.place:null};map=`<div class="hud-map">${tr.svg}</div>`}}
   return `<div class="hud" style="--cc:${esc(car.color||'#2a7bff')}">
-   <div class="hud-top">${avHTML(L.driverId,'md')||`<span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span>`}<b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span><span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
+   <div class="hud-top">${avHTML(L.driverId,'md')||`<span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span>`}<b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span>${CALL?'<button class="ci live" data-act="cam-off">● CAMERA LIVE ✕</button>':''}${OB?`<button class="ci rec" data-act="ob-toggle">⏺ REC <small id="obtime">${fmtObT()}</small></button>`:''}<span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
    ${L.lapStart==null?`<div class="lvmsg">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn op dit circuit'}</div>`:''}
    ${!L.gate?`<button class="btn pri big" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
    <div class="hud-main"><div class="hud-l"><div id="lv-time" class="hud-time">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div><div id="lv-delta" data-base="hud-delta" class="hud-delta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div></div>
@@ -796,7 +876,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
    <div class="hud-radio"><div class="hr-head"><span class="live">Team Radio<i></i></span><span class="sp"></span><button class="icb" data-act="radio">Alles ›</button></div><div class="hr-feed" id="hr-feed">${hudFeedHTML()}</div>
     <div class="hr-btns">${DRVMSG.map(t=>`<button data-act="r-drv" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     <button class="hr-mic" data-act="r-mic" data-lbl="🎙️ Inspreken">${rec?'■ Stop':'🎙️ Inspreken'}</button></div>
-   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
+   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><button class="btn sm ${OB?'red':''}" data-act="ob-toggle">${OB?'⏹ Onboard':'🎬 Onboard'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
 function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
   return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
@@ -814,7 +894,7 @@ function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto'
    <div class="f1bar"><span class="live">Pits<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'Circuit?')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?"'s":''}</span></div>
    <div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div>
    <div class="tower">${sorted.map((x,i)=>{const cr=carById(x.carId);return `<div class="tw-r ${key(x)===PSEL?'me':''}" data-act="psel" data-dev="${esc(key(x))}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span>${avHTML(x.driverId,'sm')}<span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span></div>`}).join('')}</div>
-   <div class="f1tel"><div class="row">${avHTML(sel.driverId,'md')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><span class="lbl">Lap</span><b class="mono" style="font-size:20px">${sel.lap||'–'}</b></div>
+   <div class="f1tel"><div class="row">${avHTML(sel.driverId,'md')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><button class="btn sm pri" data-act="cam-req" data-dev="${esc(PSEL)}">📹 Camera</button></div>
     <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div class="gspd">${sel.v||0}</div><div class="gunit">KM/U</div><div class="gtime" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</div></div></div>
     ${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div class="srow"><span>Sector ${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):''}</span></div>`}).join('')}
     <div class="srow"><span>Laatste ronde</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div>
@@ -883,7 +963,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('beforeunload',e=>{if(LV&&LV.running){saveLV();e.preventDefault();e.returnValue=''}});
 function lvWatch(){if(!navigator.geolocation){toast('GPS niet beschikbaar op dit toestel');return}LV.running=true;LV.last=null;
   LV.watch=navigator.geolocation.watchPosition(lvFix,er=>{toast(er.code===1?'GPS-toestemming geweigerd – sta locatie toe voor deze site':'GPS: '+er.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});lvWakeOn();render()}
-function lvStart(){const td=S.events.find(e=>e.date===today());LV={running:false,carId:TS.carId||myCar(),driverId:TS.driverId||getMe(),circuitId:TS.lvCircuitId||'',eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),fixes:[],laps:[],cur:[],trace:[],dist:0,lapDist:0,lapStart:null,secStart:null,gate:null,sgates:null,origin:null,last:null,ref:null};lvWatch()}
+function lvStart(){if(TS.obAuto)setTimeout(obStart,300);const td=S.events.find(e=>e.date===today());LV={running:false,carId:TS.carId||myCar(),driverId:TS.driverId||getMe(),circuitId:TS.lvCircuitId||'',eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),fixes:[],laps:[],cur:[],trace:[],dist:0,lapDist:0,lapStart:null,secStart:null,gate:null,sgates:null,origin:null,last:null,ref:null};lvWatch()}
 function lvStopWatch(){lvUnpublish();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(LV&&LV.watch!=null)navigator.geolocation.clearWatch(LV.watch);if(LV){LV.watch=null;LV.running=false}try{lvWake&&lvWake.release()}catch(e){}lvWake=null}
 function lvSave(){const L=LV;lvStopWatch();const F=L.fixes;if(!L.laps.length&&F.length<20){LV=null;lsSet('e36tc_live',null);render();toast('Niets om op te slaan');return}
   const k=Math.max(1,Math.ceil(F.length/1500));const t0=F.length?F[0][3]:L.start;const tr=[];for(let i=0;i<F.length;i+=k){const f=F[i];tr.push(f[0],f[1],f[2],Math.round((f[3]-t0)/100)/10)}
@@ -891,7 +971,7 @@ function lvSave(){const L=LV;lvStopWatch();const F=L.fixes;if(!L.laps.length&&F.
   const top=Math.round(laps.filter(l=>!l.x).reduce((a,l)=>Math.max(a,l.vmax||0),0)||F.reduce((a,f)=>Math.max(a,f[2]),0));
   const cc=circ(L.circuitId);let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});
   if(cc&&!cc.outline&&bi>=0){const P=F.map(f=>({lat:f[0],lon:f[1]}));patch('circuits',cc.id,{outline:outlineFromLap(P,L.laps[bi]),outlineSrc:'gps'})}
-  put('sessions',uid(),{date:dLocal(t0),start:t0,carId:L.carId||myCar(),circuitId:L.circuitId,driverId:L.driverId,eventId:L.eventId||'',source:'gps',file:'Live GPS',laps,topSpeed:top,trace:tr});
+  const sid=uid();put('sessions',sid,{date:dLocal(t0),start:t0,carId:L.carId||myCar(),circuitId:L.circuitId,driverId:L.driverId,eventId:L.eventId||'',source:'gps',file:'Live GPS',laps,topSpeed:top,trace:tr});if(OB)obStop(sid);(L.pvids||[]).forEach(vid=>idbAll('videos').then(a=>{const v=a.find(x=>x.id===vid);if(v)idbPut('videos',{...v,sessionId:sid})}));
   LV=null;lsSet('e36tc_live',null);tsub='sessions';lsSet('e36tc_tsub',tsub);render();toast(laps.length+' ronden opgeslagen')}
 function liveView(){const L=LV;
   if(!L){const me=getMe();const td=S.events.find(e=>e.date===today());
@@ -899,6 +979,7 @@ function liveView(){const L=LV;
      <div class="fld half"><label>Rijder</label><select data-ch="ts" data-k="driverId">${opts(dOpts(),TS.driverId||me)}</select></div><div class="fld half"><label>Auto</label><select data-ch="ts" data-k="carId">${opts(carOpts(),TS.carId||myCar())}</select></div>
      <div class="fld half"><label>Circuit</label><select data-ch="ts" data-k="lvCircuitId">${opts(cOpts('Automatisch herkennen'),TS.lvCircuitId||'')}</select></div>
      <div class="fld"><label>Trackday</label><select data-ch="ts" data-k="eventId">${opts(eOpts(),TS.eventId||(td&&td.id)||'')}</select></div></div>
+     <label class="ck" style="margin-top:10px;border:0;padding:0"><input type="checkbox" data-ch="ts" data-k="obAuto" ${TS.obAuto?'checked':''}> 🎬 Onboard-video opnemen tijdens de sessie</label>
      <div style="margin-top:14px"><button class="btn pri big" data-act="lv-start">● Start GPS</button></div>
      <div class="hint" style="margin-top:12px">Zet de OnePlus vast in de houder <b>vóór</b> je de pit uitrijdt en druk op Start. Het scherm blijft aan; laat Chrome/de app op de voorgrond staan. De eerste doorkomst aan de finish start ronde 1 (de outlap telt niet). Rondes, sectoren, topsnelheid en het verschil met je beste ronde worden automatisch berekend.</div>
      <div class="hint" style="margin-top:8px">Eerste keer op een circuit zonder finishlijn (bv. Clastres)? Rij naar de finishlijn en druk op <b>🏁 Finish hier zetten</b> terwijl je ze passeert – die plek wordt bewaard voor iedereen.</div></div>`}
@@ -945,7 +1026,7 @@ function sessView(){let L=S.sessions.slice().sort((a,b)=>(b.date||'').localeComp
   if(sFilt.c)L=L.filter(s=>s.circuitId===sFilt.c);if(sFilt.d)L=L.filter(s=>s.driverId===sFilt.d);
   return `<div class="grid g2" style="margin-bottom:10px"><select data-ch="sf" data-k="c">${opts(cOpts('Alle circuits'),sFilt.c)}</select><select data-ch="sf" data-k="d">${opts([['','Alle rijders'],...dOpts()],sFilt.d)}</select></div>`+(L.length?L.map(sessRow).join(''):`<div class="pn empty"><b>Geen sessies</b></div>`)}
 let modalSid=null;
-function sessOpen(id,sel){const s=S.sessions.find(x=>x.id===id);if(!s){closeModal();return}modalSid=id;
+function sessOpen(id,sel){setTimeout(()=>sessVideos(id).then(vs=>{const b=document.getElementById('obslot');if(b&&vs.length)b.innerHTML=vs.map((v,i)=>`<button class="btn sm pri" data-act="ob-open" data-sid="${esc(id)}" data-id="${esc(v.id)}">🎬 Onboard${vs.length>1?' '+(i+1):''}</button>`).join('')}),60);const s=S.sessions.find(x=>x.id===id);if(!s){closeModal();return}modalSid=id;
   const laps=s.laps||[];const v=laps.filter(l=>!l.x);const best=v.length?Math.min(...v.map(l=>l.t)):null;const bi=laps.findIndex(l=>!l.x&&l.t===best);
   const bs=[];v.forEach(l=>(l.s||[]).forEach((x,i)=>{if(bs[i]==null||x<bs[i])bs[i]=x}));
   const theo=bs.length&&v.every(l=>(l.s||[]).length===bs.length)?bs.reduce((a,x)=>a+x,0):null;
@@ -958,7 +1039,7 @@ function sessOpen(id,sel){const s=S.sessions.find(x=>x.id===id);if(!s){closeModa
    <div class="tw"><table class="t"><tr><th>#</th><th>Tijd</th><th>Δ</th><th>Sectoren</th><th>Vmax</th><th></th></tr>
    ${laps.map((l,i)=>`<tr class="${l.x?'inv':''} ${i===sel&&hasTr?'sel':''}" ${hasTr?`data-act="s-sel" data-id="${id}" data-i="${i}"`:''}><td class="mono">${i+1}</td><td class="mono ${i===bi?'gold':''}">${fmtT(l.t)}</td><td class="mono mu">${!l.x&&best!=null&&i!==bi?fmtD(l.t-best):''}</td><td class="mono mu" style="font-size:12px">${(l.s||[]).map((x,j)=>`<span class="${!l.x&&x===bs[j]?'pur':''}">${fmtS(x)}</span>`).join(' · ')}</td><td class="mono">${l.vmax||''}</td><td><button class="icb" data-act="s-lapx" data-id="${id}" data-i="${i}" title="Ronde (on)geldig">${l.x?'↺':'✕'}</button></td></tr>`).join('')}</table></div>
    ${s.notes?`<div class="pn" style="margin-top:10px">${esc(s.notes)}</div>`:''}
-   <div class="mact" style="margin-top:14px"><button class="btn red sm" data-act="s-del" data-id="${id}">Verwijder sessie</button><span class="sp"></span>${hasTr?`<button class="btn sm ghost" data-act="gpx-dl" data-id="${id}">GPX ↓</button><button class="btn sm pri" data-act="replay" data-id="${id}" data-i="${sel}">▶ Replay</button>`:''}<button class="btn sm" data-act="s-edit" data-id="${id}">Bewerk</button></div>`,
+   <div class="mact" style="margin-top:14px"><button class="btn red sm" data-act="s-del" data-id="${id}">Verwijder sessie</button><span id="obslot"></span><span class="sp"></span>${hasTr?`<button class="btn sm ghost" data-act="gpx-dl" data-id="${id}">GPX ↓</button><button class="btn sm pri" data-act="replay" data-id="${id}" data-i="${sel}">▶ Replay</button>`:''}<button class="btn sm" data-act="s-edit" data-id="${id}">Bewerk</button></div>`,
   hasTr?()=>{const P=traceFromFlat(s.trace);const sl=laps[sel],bl=laps[bi];const cc=circ(s.circuitId)||{};const proj=projector(P[0]);
     drawTrace(document.getElementById('s-trace'),P,{hl:sl&&sl.a!=null?[sl.a,sl.b]:null,finish:cc.finish&&proj(cc.finish),sectors:(cc.sectors||[]).map(proj)});
     const ser=[];if(bl&&bl.a!=null)ser.push({pts:lapPts(P,bl),color:'#f5c542',w:2});if(sl&&sl!==bl&&sl.a!=null)ser.push({pts:lapPts(P,sl),color:'#5fd0ff',w:1.6});drawSpeed(document.getElementById('s-speed'),ser)}:null)}
@@ -1113,6 +1194,18 @@ function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform')
 /* ================= EVENTS ================= */
 const ACT={
  close:()=>closeModal(),
+ 'ob-toggle':()=>{if(OB)obStop(null);else obStart();setTimeout(render,400)},
+ 'ob-open':d=>onboardOpen(d.sid,d.id),
+ 'ob-dl':async d=>{const {blob,v}=await videoBlob(d.id);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`E36_onboard_${new Date(v.start).toISOString().slice(0,16).replace(/[:T]/g,'-')}.${/mp4/.test(blob.type)?'mp4':'webm'}`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)},
+ 'ob-del':d=>ask('Onboard-video verwijderen van dit toestel?').then(async ok=>{if(ok){await idbDelVideo(d.id);sessOpen(d.sid)}}),
+ 'cam-off':()=>{if(CALL)camEnd(true);if(OB)obStop(LV?null:null);camUI();render()},
+ 'cam-yes':d=>camAccept(d.id),
+ 'cam-no':d=>{document.querySelectorAll('.camask').forEach(x=>x.remove());db&&db.collection('calls').doc(d.id).update({state:'declined'}).catch(()=>{})},
+ 'cam-req':d=>camRequest(d.dev),
+ 'cam-hang':()=>camHang(),
+ 'cam-rec':()=>pcamRec(),
+ 'cam-mute':()=>{const v=$('#pcam');if(v){v.muted=!v.muted;$('#pwmute').textContent=v.muted?'🔇':'🔊'}},
+ 'cam-big':()=>{const w=$('#pitwin');if(w)w.classList.toggle('big')},
  radio:()=>openRadio(),
  'r-pit':d=>{radioSend('pit',d.t,null,d.to||'all');if(d.to)toast('Pitbord verstuurd naar '+liveLabel(d.to))},
  'r-mic':()=>radioMic(),
@@ -1148,7 +1241,7 @@ const ACT={
  replay:d=>{const s=S.sessions.find(x=>x.id===d.id);if(!s)return;const l=s.laps[+d.i];if(!l||l.a==null){toast('Kies eerst een geldige ronde');return}const rs=[];const r1=runnerFrom(s,l,drvCode(s.driverId),drv(s.driverId).color);if(r1)rs.push(r1);const g=ghostRunners(s.circuitId).sort((a,b)=>a.lapT-b.lapT)[0];if(g&&g.lapT!==l.t)rs.push({...g,code:'PB '+g.code,color:'#9aa3b5'});battleOpen(s.circuitId,rs,'Replay')},
  'lv-resume':()=>lvWatch(),
  'lv-save':()=>ask('Sessie stoppen en opslaan?').then(ok=>{if(ok)lvSave()}),
- 'lv-cancel':()=>ask('Sessie weggooien zonder opslaan?').then(ok=>{if(ok){lvStopWatch();LV=null;lsSet('e36tc_live',null);render()}}),
+ 'lv-cancel':()=>ask('Sessie weggooien zonder opslaan?').then(ok=>{if(ok){if(OB)obStop(null);lvStopWatch();LV=null;lsSet('e36tc_live',null);render()}}),
  'lv-x':d=>{const l=LV&&LV.laps[+d.i];if(l){if(l.x)delete l.x;else l.x=true;saveLV();render()}},
  'lv-fin':()=>{const L=LV;if(!L||!L.last){toast('Nog geen GPS-positie');return}if(!L.circuitId){toast('Kies eerst een circuit (of rij dichter bij het circuit)');return}const ll={lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6)};patch('circuits',L.circuitId,{finish:ll});const g={x:L.last.x,y:L.last.y,n:null};if(L.prev){const m=Math.hypot(L.last.x-L.prev.x,L.last.y-L.prev.y);if(m>1)g.n={x:(L.last.x-L.prev.x)/m,y:(L.last.y-L.prev.y)/m}}L.gate=g;L.lapStart=null;lvFinish(L.last.t);toast('Finishlijn gezet – ronde 1 gestart')},
  'gpx-dl':d=>{const s=S.sessions.find(x=>x.id===d.id);if(s)sessGPX(s)},
@@ -1182,11 +1275,12 @@ const ACT={
 const _detect=detect;detect=function(P,c){const L=_detect(P,c);if(L&&G&&G.forced)for(const i in G.forced)if(L[i]){if(G.forced[i])L[i].x=true;else delete L[i].x}return L};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t,e)}});
 document.addEventListener('change',async e=>{const t=e.target;const ch=t.dataset&&t.dataset.ch;if(!ch)return;
-  if(ch==='ts'){TS[t.dataset.k]=t.value;lsSet('e36tc_tsetup',TS)}
+  if(ch==='ts'){TS[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;lsSet('e36tc_tsetup',TS)}
   else if(ch==='sf'){sFilt[t.dataset.k]=t.value;render()}
   else if(ch==='g'){G[t.dataset.k]=t.value;if(t.dataset.k==='circuitId'){G.sel=null;G.forced=null;const c=circ(t.value);G.mode=c&&c.finish?'finish':'finish'}render()}
   else if(ch==='ph'){phEv=t.value}
   else if(ch==='phf'){uploadPhotos([...t.files])}
+  else if(ch==='camauto'){const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,camAuto:t.checked}:d);saveCfg(c);toast(t.checked?'Pits mogen je camera direct live zetten':'Pits moeten eerst vragen')}
   else if(ch==='riderphoto'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const av=await makeAvatar(f);const id=await storePhoto(f,{kind:'rider',date:today(),by:t.dataset.d});const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,photoId:id,avatar:av}:d);await saveCfg(c);toast('Foto opgeslagen');setTimeout(()=>profileOpen(t.dataset.d),300)}catch(e){toast('Upload mislukt')}}
   else if(ch==='carphoto'||ch==='cover'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const id=await storePhoto(f,{kind:ch==='carphoto'?'car':'cover',circuitId:ch==='cover'?t.dataset.id:'',date:today(),by:getMe()});if(ch==='carphoto'){const cc=carById(t.dataset.id||myCar());if(S.cars.some(x=>x.id===cc.id))await patch('cars',cc.id,{photoId:id});else await saveCfg({...clone(cfg()),carPhotoId:id})}else{await patch('circuits',t.dataset.id,{coverId:id});setTimeout(()=>circuitOpen(t.dataset.id),300)}toast('Foto opgeslagen')}catch(e){toast('Upload mislukt')}}
   else if(ch==='gpx'){const f=t.files[0];if(!f)return;try{const txt=await f.text();const pts=parseGPX(txt);
