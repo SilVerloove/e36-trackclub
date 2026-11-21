@@ -162,6 +162,37 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .flash.best{color:var(--pur);text-shadow:0 0 40px var(--pur);background:radial-gradient(circle,rgba(180,108,255,.35),transparent 70%)}
 .flash.lap{color:#fff;text-shadow:0 0 30px var(--ac);background:radial-gradient(circle,rgba(42,123,255,.25),transparent 70%)}
 @keyframes fl{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+/* F1 tracker */
+.f1bar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#174da8,#2a7bff);padding:10px 14px;border-radius:10px 10px 0 0;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.f1bar .live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff2e4a;margin-left:7px;box-shadow:0 0 8px #ff2e4a;animation:blink 1.1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.f1c{font-weight:900;font-style:italic;font-size:16px}
+.f1map{background:radial-gradient(130% 90% at 50% 25%,#434957,#1b1e25 72%);border-radius:0 0 10px 10px;padding:4px;margin-bottom:10px;position:relative}
+.tk{display:block;width:100%;height:auto;max-height:64vh}
+.tk-c circle{fill:#2a2e37;stroke:#5a6170;stroke-width:2}.tk-c text{fill:#8e97a8;font:700 17px 'JetBrains Mono',monospace;text-anchor:middle}
+.tk-n{fill:#c9d2e2;font:700 19px 'Titillium Web',sans-serif;text-anchor:middle;paint-order:stroke;stroke:#1b1e25;stroke-width:5px}
+.tk-s{fill:#e5e9f2;font:800 17px 'Titillium Web',sans-serif;letter-spacing:.08em;text-anchor:middle;paint-order:stroke;stroke:#1b1e25;stroke-width:5px}
+.f1tel{background:linear-gradient(180deg,#2b303c,#1a1d25);border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.06)}
+.gwrap{position:relative;max-width:310px;margin:4px auto 0}
+.gauge{display:block;width:100%}
+.g-bg{fill:none;stroke:#1a1e27;stroke-width:24}.g-spd{fill:none;stroke:#2a7bff;stroke-width:24;filter:drop-shadow(0 0 6px rgba(42,123,255,.7));transition:stroke-dashoffset .4s}
+.g-tk{fill:none;stroke:#0d1016;stroke-width:24;stroke-dasharray:.35 4.65}
+.g-bg2{fill:none;stroke:#1a1e27;stroke-width:10;stroke-linecap:round}.g-acc{fill:none;stroke:#5fd0ff;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .4s}.g-brk{fill:none;stroke:#ff2e4a;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.g-lab{fill:#8e97a8;font:800 11px 'Titillium Web';letter-spacing:.2em;text-anchor:middle}.g-sc text{fill:#c9d2e2;font:600 12px 'JetBrains Mono';text-anchor:middle}
+.gcenter{position:absolute;left:0;right:0;top:20%;display:flex;flex-direction:column;align-items:center}
+.gspd{font:300 clamp(56px,18vw,78px)/1 'Titillium Web',sans-serif;letter-spacing:-.02em}
+.gunit{font:800 12px 'Titillium Web';letter-spacing:.2em;color:#c9d2e2}
+.gtime{font:700 22px 'JetBrains Mono',monospace;margin-top:10px}
+.gdelta{font:700 15px 'JetBrains Mono',monospace;margin-top:4px;padding:2px 10px;border-radius:10px}
+.gdelta.grn{background:rgba(22,163,74,.25)}.gdelta.red{background:rgba(255,46,74,.2)}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;text-transform:uppercase;letter-spacing:.04em}
+.tchip{font:600 13px 'JetBrains Mono',monospace;padding:3px 11px;border-radius:12px;background:#3a404c;color:#e5e9f2;min-width:82px;text-align:center}
+.tchip.pur{background:#8b3dff;color:#fff}.tchip.grn{background:#1e9e4a;color:#fff}.tchip.yel{background:#e6b800;color:#141414}.tchip.dim{opacity:.45}
+.tower{background:#15181f;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,.06)}
+.tw-r{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);font-weight:800}
+.tw-r.me{background:rgba(42,123,255,.18)}
+.tw-p{width:22px;text-align:center;color:#c9d2e2;font-family:'JetBrains Mono',monospace}.tw-b{width:4px;height:18px;border-radius:2px}.tw-c{font-size:16px;letter-spacing:.04em}.tw-l{color:var(--mu);font:600 12px 'JetBrains Mono'}
+.tw-t{font:600 13px 'JetBrains Mono',monospace}.tw-t.grn{color:#3ddc84}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -267,6 +298,7 @@ function startSync(){
   const mark=(k,m)=>{if(m&&!m.fromCache){got.add(k);if(got.size>=need){clearTimeout(timer);setStatus('online');if(!S.circuits.length&&!seeded){seeded=true;seedCircuits()}}}};
   const fail=e=>{clearTimeout(timer);setStatus('err');dbErr(e)};
   COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},snap=>{S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));mark(c,snap.metadata);render()},fail)));
+  liveUnsub=null;liveSubscribe();unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
   unsubs.push(db.doc('config/main').onSnapshot({includeMetadataChanges:true},s=>{CFG=s.exists?s.data():null;mark('cfg',s.metadata);render()},fail));
 }
 function loginScreen(msg){$('#view').innerHTML=`<div class="gl" style="padding:26px 20px;margin-top:30px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
@@ -286,7 +318,7 @@ let cur='garage';
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'garage';document.querySelectorAll('.bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 function render(){if(db&&!USER)return;const el=$('#view');el.innerHTML=VIEWS[cur]();afterRender()}
-function afterRender(){if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
+function afterRender(){if(cur==='timing'&&tsub==='live'){setGauge(LV?LV.v||0:0,LV?LV.ag||0:0,240);lvCars()}if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
 
 /* ---------- options ---------- */
 const cOpts=(empty='— kies circuit —')=>[['',empty],...S.circuits.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name])];
@@ -407,7 +439,8 @@ function circuitOpen(id){const c=circ(id);if(!c)return;
   const ev=S.events.filter(e=>e.circuitId===id).sort((a,b)=>b.date.localeCompare(a.date));
   const [t1,t2]=titles(c);const cv=coverSrc(c);
   openModal(`<div class="t1" style="font-size:16px">${esc(t1)}</div><div class="t2" style="font-size:30px;font-style:italic;margin-bottom:10px">${esc(t2)}</div>
-   <div class="cpanel"><span class="badge" style="position:absolute;right:10px;top:10px">${esc(c.country||'')}</span><div class="trkbig">${trackSvg(c,'big')}</div>
+   <div class="cpanel"><span class="badge" style="position:absolute;right:10px;top:10px">${esc(c.country||'')}</span>${(()=>{const t=c.outline?makeTracker(c,llList(c.outline),{id:'ctk',cornersOK:!!c.corners&&c.outlineSrc==='image',geo:geoOK(c)}):null;return t?`<div class="f1map" style="margin:24px -6px 0;border-radius:10px">${t.svg}</div>`:`<div class="trkbig">${trackSvg(c,'big')}</div>`})()}
+   ${ghostRunners(id).length?`<button class="btn pri" style="width:100%;margin-top:10px" data-act="battle" data-id="${id}">⚔ Battle mode</button>`:''}
    <div class="cstats"><div><div class="lbl">Lengte</div><div class="v">${c.lengthKm?String(c.lengthKm).replace('.',','):'–'}<small style="font-size:10px"> km</small></div></div><div><div class="lbl">Hoogte</div><div class="v">${c.elev!=null?c.elev+'<small style="font-size:10px"> m</small>':'–'}</div></div><div><div class="lbl">Record</div><div class="v gold" style="font-size:14px">${all?fmtT(all.t):'–'}</div></div><div><div class="lbl">Trackdays</div><div class="v">${ev.length}</div></div></div></div>
    <div class="hint" style="text-align:center;margin:6px 0 12px;font-size:11px">${c.outline?(c.outlineSrc==='gps'?'Layout uit jullie eigen GPS-rit':c.outlineSrc==='image'?'Layout overgetrokken van het circuitplan (vorm en bochtnamen; na jullie eerste GPX-rit kan je ze vervangen via ‘Layout = beste ronde’)':'Layout © OpenStreetMap-bijdragers (ODbL) · open-racetrack-db'):'Nog geen layout beschikbaar – die wordt getekend bij jullie eerste GPX-import hier.'}</div>
    ${cv?`<div class="gl" style="height:150px;background:url('${esc(cv)}') center/cover;margin-bottom:12px"></div>`:''}
@@ -462,6 +495,51 @@ function manualForm(){const td=S.events.find(e=>e.date===today());
    onSave:v=>{const laps=v.times.split(/[\n,;]+/).map(parseT).filter(x=>x>0).map(t=>({t,s:[]}));if(!laps.length){toast('Geen geldige tijden gevonden (formaat m:ss.000)');return}
     put('sessions',uid(),{date:v.date,driverId:v.driverId,circuitId:v.circuitId,eventId:v.eventId,source:'manual',laps,topSpeed:v.topSpeed||null,notes:v.notes});toast(laps.length+' ronden opgeslagen')}})}
 
+/* ===== F1 TRACKER ===== */
+const drvCode=id=>{const base=x=>((x.name||'?').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,3)||'???').toUpperCase();const ds=drivers();const me=ds.find(d=>d.id===id);if(!me)return '???';const b=base(me);if(ds.filter(d=>base(d)===b).length>1){const i=ds.indexOf(me);return b.slice(0,2)+(i+1)}return b};
+function llList(flat){const o=[];for(let i=0;i+1<flat.length;i+=2)o.push({lat:flat[i],lon:flat[i+1]});return o}
+const geoOK=c=>!!(c&&c.outline&&c.outline.length>8&&c.outlineSrc!=='image');
+function autoCorners(Q){const R=[];let acc=0;for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length];const L=Math.hypot(b.x-a.x,b.y-a.y);let t=acc?12-acc:0;while(t<=L){R.push({x:a.x+(b.x-a.x)*t/L,y:a.y+(b.y-a.y)*t/L});t+=12}acc=(acc+L)%12}
+  const n=R.length;if(n<20)return [];const h=R.map((p,i)=>{const q=R[(i+1)%n];return Math.atan2(q.y-p.y,q.x-p.x)});const w=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+  const tu=h.map((_,i)=>Math.abs(w(h[(i+4)%n]-h[(i-4+n)%n])));const out=[];
+  for(let i=0;i<n;i++){if(tu[i]<0.6)continue;let pk=true;for(let j=-7;j<=7;j++){if(j&&tu[(i+j+n)%n]>tu[i]){pk=false;break}}if(pk&&!out.some(k=>Math.min(Math.abs(k-i),n-Math.abs(k-i))<9))out.push(i)}
+  return out.sort((a,b)=>a-b).map(i=>R[i])}
+function makeTracker(c,base,o={}){const id=o.id||'tk';if(!base||base.length<3)return null;const ref=base[0];const pr=projector(ref);const Q=base.map(pr);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;Q.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
+  const W=1000,asp=(y1-y0)/((x1-x0)||1),H=Math.round(Math.max(560,Math.min(1250,W*asp+170)));const pad=95;const s=Math.min((W-2*pad)/((x1-x0)||1),(H-2*pad)/((y1-y0)||1));const ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  const X=x=>ox+(x-x0)*s,Y=y=>H-(oy+(y-y0)*s);const cx=(X(x0)+X(x1))/2,cy=(Y(y0)+Y(y1))/2;
+  const d='M'+Q.map(p=>X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join('L')+(o.open?'':'Z');
+  const place=(lat,lon)=>{const q=pr({lat,lon});return [X(q.x),Y(q.y)]};
+  const out=(x,y,k)=>{let dx=x-cx,dy=y-cy;const L=Math.hypot(dx,dy)||1;return [x+dx/L*k,y+dy/L*k]};
+  let m='';const sameGeo=o.geo!==false;
+  if(c&&c.corners&&o.cornersOK){c.corners.forEach((k,i)=>{const [x,y]=place(k.lat,k.lon);const [lx,ly]=out(x,y,46);m+=`<g class="tk-c"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="17"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}">${String(i+1).padStart(2,'0')}</text></g><text class="tk-n" x="${lx.toFixed(1)}" y="${(ly+(ly>cy?42:-26)).toFixed(1)}">${esc(k.n)}</text>`})}
+  else if(!o.open){autoCorners(Q).forEach((p,i)=>{const [lx,ly]=out(X(p.x),Y(p.y),44);m+=`<g class="tk-c"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="17"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}">${String(i+1).padStart(2,'0')}</text></g>`})}
+  if(c&&sameGeo){(c.sectors||[]).forEach((sp,i)=>{const [x,y]=place(sp.lat,sp.lon);const [lx,ly]=out(x,y,70);m+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#b46cff"/><text class="tk-s" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">SECTOR ${i+1}</text>`});
+    if(c.finish){const [x,y]=place(c.finish.lat,c.finish.lon);let g='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)g+=`<rect x="${(x-14+i*7).toFixed(1)}" y="${(y-14+j*7).toFixed(1)}" width="7" height="7" fill="${(i+j)%2?'#000':'#fff'}"/>`;m+=g}}
+  const svg=`<svg class="tk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#9aa3b5" stroke-width="34" opacity=".45"/><path d="${d}" stroke="#23272f" stroke-width="27"/><path d="${d}" stroke="#4a5160" stroke-width="2.5" stroke-dasharray="16 14"/>${o.prog?`<polyline id="${id}-prog" stroke="#ffd21f" stroke-width="10" points=""/>`:''}</g>${m}<g id="${id}-cars"></g></svg>`;
+  return {svg,place,W,H}}
+function carSVG(x,y,color,label,big){const w=34+label.length*19;const fx=x>820?-(w+22):22;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${big?34:28}" fill="${color}" opacity=".25"/><circle r="${big?17:14}" fill="${color}" stroke="#fff" stroke-width="4"/><g transform="translate(${fx} -60)"><rect rx="19" width="${w}" height="40" fill="#fff"/><rect x="13" y="9" width="6" height="22" fill="${color}"/><text x="27" y="29" font-size="26" font-weight="900" fill="#0b0f17" font-family="Titillium Web,sans-serif">${esc(label)}</text></g></g>`}
+// sector colours F1: purple overall best, green personal best, yellow slower
+function secBests(cid,did,extra){const all=[],me=[];const add=(l,d)=>{(l.s||[]).forEach((x,i)=>{if(all[i]==null||x<all[i])all[i]=x;if(d===did&&(me[i]==null||x<me[i]))me[i]=x})};allLaps().filter(l=>l.circuitId===cid).forEach(l=>add(l,l.driverId));(extra||[]).forEach(l=>{if(!l.x)add(l,did)});return {all,me}}
+const secCls=(B,i,t)=>t==null?'':(B.all[i]!=null&&t<=B.all[i]?'pur':B.me[i]!=null&&t<=B.me[i]?'grn':'yel');
+// gauge
+function arcP(cx,cy,r,a1,a2,cw){const P=a=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];const [x1,y1]=P(a1),[x2,y2]=P(a2);const large=Math.abs(a2-a1)>180?1:0;return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${large} ${cw?1:0} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+function gaugeSVG(max){let t='';for(let v=0;v<=max;v+=60){const a=-135+270*v/max,r=128;t+=`<text x="${(150+r*Math.sin(a*Math.PI/180)).toFixed(1)}" y="${(146-r*Math.cos(a*Math.PI/180)).toFixed(1)}">${v}</text>`}
+  return `<svg class="gauge" viewBox="0 0 300 270"><path d="${arcP(150,142,108,-135,135,1)}" class="g-bg"/><path id="g-spd" d="${arcP(150,142,108,-135,135,1)}" class="g-spd" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path d="${arcP(150,142,108,-135,135,1)}" class="g-tk" pathLength="100"/>
+   <path d="${arcP(150,142,84,-128,-40,1)}" class="g-bg2"/><path id="g-acc" d="${arcP(150,142,84,-128,-40,1)}" class="g-acc" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+   <path d="${arcP(150,142,84,128,40,0)}" class="g-bg2"/><path id="g-brk" d="${arcP(150,142,84,128,40,0)}" class="g-brk" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+   <text class="g-lab" transform="translate(62 150) rotate(-72)">ACCEL</text><text class="g-lab" transform="translate(238 150) rotate(72)">BRAKE</text><g class="g-sc">${t}</g></svg>`}
+function setGauge(v,acc,max){const e=id=>document.getElementById(id);const sp=e('g-spd');if(sp)sp.setAttribute('stroke-dashoffset',(100-Math.min(100,v/max*100)).toFixed(1));const a=e('g-acc'),b=e('g-brk');if(a)a.setAttribute('stroke-dashoffset',(100-Math.min(100,Math.max(0,acc)/0.8*100)).toFixed(1));if(b)b.setAttribute('stroke-dashoffset',(100-Math.min(100,Math.max(0,-acc)/1.1*100)).toFixed(1))}
+/* ---- multi-car live sharing ---- */
+const DEV=lsGet('e36tc_dev',null)||(()=>{const d=uid();lsSet('e36tc_dev',d);return d})();
+let LIVEC=[],liveUnsub=null;
+function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(cur==='timing'&&tsub==='live'){if(!LV||!LV.running)render();else lvCars()}},()=>{})}
+const liveActive=()=>LIVEC.filter(x=>x.id!==DEV&&Date.now()-(x.updatedAt||0)<45000);
+function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now();if(!force&&n-(L.pubT||0)<3000)return;L.pubT=n;const v=L.laps.filter(l=>!l.x);
+  db.collection('live').doc(DEV).set({driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
+function lvUnpublish(){if(db)db.collection('live').doc(DEV).delete().catch(()=>{})}
+function carLapNow(x){return x.lapStartAgo==null?null:x.lapStartAgo+(Date.now()-x.updatedAt)}
+function towerHTML(rows){return `<div class="tower">${rows.map((r,i)=>`<div class="tw-r ${r.me?'me':''}"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(r.color)}"></span><span class="tw-c">${esc(r.code)}</span><span class="tw-l">${r.lap?'L'+r.lap:''}</span><span class="sp"></span><span class="tw-t ${r.cls||''}">${r.txt!=null?esc(r.txt):r.t!=null?fmtT(r.t):'–'}</span></div>`).join('')}</div>`}
 /* ---- LIVE GPS ---- */
 let LV=lsGet('e36tc_live',null);if(LV){LV.running=false;LV.watch=null}
 let lvRaf=null,lvWake=null;
@@ -478,7 +556,7 @@ function lvFix(pos){const L=LV;if(!L||!L.running)return;const c=pos.coords;const
   L.clk=Date.now()-t;const p={lat:c.latitude,lon:c.longitude,t,...proj({lat:c.latitude,lon:c.longitude})};const prev=L.last;
   let v=(c.speed!=null&&c.speed>=0)?c.speed*3.6:null;
   if(prev){const dd=Math.hypot(p.x-prev.x,p.y-prev.y),dt=(t-prev.t)/1000;if(dt<=0)return;if(dd/dt>110)return;if(v==null)v=dd/dt*3.6;L.dist+=dd;if(L.lapStart!=null)L.lapDist+=dd}
-  p.v=v||0;L.v=p.v;L.acc=c.accuracy;L.fixes.push([+p.lat.toFixed(6),+p.lon.toFixed(6),Math.round(p.v*10)/10,t]);
+  p.v=v||0;if(prev&&prev.v!=null){const ag=((p.v-prev.v)/3.6)/((t-prev.t)/1000)/9.81;L.ag=L.ag==null?ag:L.ag*.5+ag*.5}L.v=p.v;L.acc=c.accuracy;L.fixes.push([+p.lat.toFixed(6),+p.lon.toFixed(6),Math.round(p.v*10)/10,t]);
   if(L.lapStart!=null){L.vmax=Math.max(L.vmax||0,p.v);L.trace.push([Math.round(L.lapDist),t-L.lapStart])}
   let rer=false;
   if(!L.circuitId){const cc=nearestCircuit(p.lat,p.lon);if(cc){L.circuitId=cc.id;rer=true;toast(cc.name+' herkend')}}
@@ -491,18 +569,33 @@ function lvFix(pos){const L=LV;if(!L||!L.running)return;const c=pos.coords;const
     if(L.lapStart!=null&&L.sgates&&L.sgates[L.cur.length]){const tc=lvCross(L.sgates[L.cur.length],prev,p);if(tc!=null&&tc-L.secStart>3000){L.cur.push(Math.round(tc-L.secStart));L.secStart=tc;buzz();rer=true}}
     if(L.gate){const tc=lvCross(L.gate,prev,p);if(tc!=null){L.prev=prev;L.last=p;lvFinish(tc);return}}
   }
-  L.prev=prev;L.last=p;if(L.fixes.length%10===0)saveLV();if(rer)render();else lvUpdate()}
+  L.prev=prev;L.last=p;if(L.fixes.length%10===0)saveLV();lvPublish();if(rer)render();else lvUpdate()}
 function lvFinish(tc){const L=LV;if(L.lapStart!=null&&tc-L.lapStart<15000)return;buzz();let fl=null;
   if(L.lapStart!=null){const s=L.cur.length?[...L.cur,Math.round(tc-L.secStart)]:[];const lap={t:Math.round(tc-L.lapStart),s,vmax:Math.round(L.vmax||0),a:L.lapIdx||0,b:L.fixes.length-1};
     const v=L.laps.filter(l=>!l.x);const best=v.length?Math.min(...v.map(l=>l.t)):Infinity;L.laps.push(lap);
     if(lap.t<best){L.ref=L.trace.slice();fl=['best',v.length?'Beste ronde!':fmtT(lap.t)]}else fl=['lap',fmtT(lap.t)]}
-  L.lapStart=tc;L.secStart=tc;L.cur=[];L.lapDist=0;L.trace=[];L.vmax=0;L.lapIdx=Math.max(0,L.fixes.length-2);saveLV();render();
+  L.lapStart=tc;L.secStart=tc;L.cur=[];L.lapDist=0;L.trace=[];L.vmax=0;L.lapIdx=Math.max(0,L.fixes.length-2);saveLV();render();lvPublish(true);
   if(fl){document.querySelectorAll('.flash').forEach(x=>x.remove());const d=document.createElement('div');d.className='flash '+fl[0];d.textContent=fl[1];document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}}
 function lvDelta(){const L=LV;if(!L||!L.ref||L.ref.length<2||L.lapStart==null||!L.last)return null;const d=L.lapDist,R=L.ref;if(d>R[R.length-1][0])return null;let lo=0,hi=R.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(R[m][0]<=d)lo=m;else hi=m}const a=R[lo],b=R[hi];const f=b[0]>a[0]?(d-a[0])/(b[0]-a[0]):0;return (L.last.t-L.lapStart)-(a[1]+(b[1]-a[1])*f)}
 function lvUpdate(){if(cur!=='timing'||tsub!=='live'||!LV)return;const e=id=>document.getElementById(id);const L=LV;
   if(e('lv-spd'))e('lv-spd').textContent=Math.round(L.v||0);
   if(e('lv-acc')){const a=L.acc||99;e('lv-acc').textContent='GPS ±'+Math.round(a)+' m';e('lv-acc').className='lvacc '+(a<8?'ok':a<20?'mid':'bad')}
-  const d=lvDelta();if(e('lv-delta')){e('lv-delta').textContent=d==null?'':fmtD(d);e('lv-delta').className='lvdelta '+(d==null?'':d<=0?'grn':'red')}}
+  const d=lvDelta();if(e('lv-delta')){e('lv-delta').textContent=d==null?'':fmtD(d);e('lv-delta').className='gdelta '+(d==null?'':d<=0?'grn':'red')}
+  setGauge(L.v||0,L.ag||0,240);lvCars()}
+let LVT=null;
+function spectatorHTML(){const act=liveActive();if(!act.length){LVT=null;return db?'<div class="hint" style="margin-bottom:10px">Niemand rijdt op dit moment live. Zodra iemand Live GPS start, zie je hier alle auto\'s op de kaart.</div>':''}
+  const cid=act[0].circuitId;const c=circ(cid);const here=act.filter(x=>x.circuitId===cid);const tr=geoOK(c)?makeTracker(c,llList(c.outline),{id:'lvt',geo:true}):null;LVT=tr;
+  const rows=here.map(x=>({code:drvCode(x.driverId),color:drv(x.driverId).color,lap:x.lap||'',t:x.best,txt:x.best==null?(x.v+' km/u'):null})).sort((a,b)=>(a.t??1e12)-(b.t??1e12));
+  setTimeout(lvCars,0);
+  return `<div class="f1bar"><span class="live">Live<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?'\'s':''}</span></div><div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div><div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}`}
+function lvCars(){const g=document.getElementById('lvt-cars');if(!g||!LVT||!LVT.place)return;let h='';
+  liveActive().filter(x=>!LV||!LV.circuitId||x.circuitId===LV.circuitId).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,drv(x.driverId).color,drvCode(x.driverId))});
+  if(LV&&LV.last){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,drv(LV.driverId).color,drvCode(LV.driverId),true)}g.innerHTML=h;
+  const pl=document.getElementById('lvt-prog');if(pl&&LV&&LV.lapStart!=null){const F=LV.fixes.slice(Math.max(LV.lapIdx||0,LV.fixes.length-900));pl.setAttribute('points',F.map(f=>LVT.place(f[0],f[1]).map(v=>v.toFixed(1)).join(',')).join(' '))}}
+function liveBase(L,c){if(geoOK(c))return {base:llList(c.outline),geo:true};
+  if(L&&L.laps.length){let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});if(bi>=0){const l=L.laps[bi];const F=L.fixes.slice(l.a,l.b+1);if(F.length>10)return {base:F.map(f=>({lat:f[0],lon:f[1]})),geo:true}}}
+  if(c&&c.outline)return {base:llList(c.outline),geo:false,cornersOK:!!c.corners,nogps:true};
+  if(L&&L.fixes.length>20)return {base:L.fixes.slice(-600).map(f=>({lat:f[0],lon:f[1]})),geo:true,open:true};return null}
 function lvTick(){if(!(cur==='timing'&&tsub==='live'&&LV&&LV.running)){lvRaf=null;return}const e=document.getElementById('lv-time');if(e&&LV.lapStart!=null)e.textContent=fmtT(Math.max(0,Date.now()-(LV.clk||0)-LV.lapStart));lvRaf=requestAnimationFrame(lvTick)}
 async function lvWakeOn(){try{if('wakeLock' in navigator)lvWake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LV&&LV.running)lvWakeOn()});
@@ -510,7 +603,7 @@ window.addEventListener('beforeunload',e=>{if(LV&&LV.running){saveLV();e.prevent
 function lvWatch(){if(!navigator.geolocation){toast('GPS niet beschikbaar op dit toestel');return}LV.running=true;LV.last=null;
   LV.watch=navigator.geolocation.watchPosition(lvFix,er=>{toast(er.code===1?'GPS-toestemming geweigerd – sta locatie toe voor deze site':'GPS: '+er.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});lvWakeOn();render()}
 function lvStart(){const td=S.events.find(e=>e.date===today());LV={running:false,driverId:TS.driverId||getMe(),circuitId:TS.lvCircuitId||'',eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),fixes:[],laps:[],cur:[],trace:[],dist:0,lapDist:0,lapStart:null,secStart:null,gate:null,sgates:null,origin:null,last:null,ref:null};lvWatch()}
-function lvStopWatch(){if(LV&&LV.watch!=null)navigator.geolocation.clearWatch(LV.watch);if(LV){LV.watch=null;LV.running=false}try{lvWake&&lvWake.release()}catch(e){}lvWake=null}
+function lvStopWatch(){lvUnpublish();if(LV&&LV.watch!=null)navigator.geolocation.clearWatch(LV.watch);if(LV){LV.watch=null;LV.running=false}try{lvWake&&lvWake.release()}catch(e){}lvWake=null}
 function lvSave(){const L=LV;lvStopWatch();const F=L.fixes;if(!L.laps.length&&F.length<20){LV=null;lsSet('e36tc_live',null);render();toast('Niets om op te slaan');return}
   const k=Math.max(1,Math.ceil(F.length/1500));const t0=F.length?F[0][3]:L.start;const tr=[];for(let i=0;i<F.length;i+=k){const f=F[i];tr.push(f[0],f[1],f[2],Math.round((f[3]-t0)/100)/10)}
   const n=tr.length/4;const laps=L.laps.map(l=>{const o={t:l.t,s:l.s,vmax:l.vmax,a:Math.min(n-1,Math.floor(l.a/k)),b:Math.min(n-1,Math.ceil(l.b/k))};if(l.x)o.x=true;return o});
@@ -521,7 +614,7 @@ function lvSave(){const L=LV;lvStopWatch();const F=L.fixes;if(!L.laps.length&&F.
   LV=null;lsSet('e36tc_live',null);tsub='sessions';lsSet('e36tc_tsub',tsub);render();toast(laps.length+' ronden opgeslagen')}
 function liveView(){const L=LV;
   if(!L){const me=getMe();const td=S.events.find(e=>e.date===today());
-    return `<div class="pn"><div class="lbl" style="margin-bottom:8px">Live GPS-laptimer</div><div class="form">
+    return spectatorHTML()+`<div class="pn"><div class="lbl" style="margin-bottom:8px">Live GPS-laptimer</div><div class="form">
      <div class="fld half"><label>Rijder</label><select data-ch="ts" data-k="driverId">${opts(dOpts(),TS.driverId||me)}</select></div>
      <div class="fld half"><label>Circuit</label><select data-ch="ts" data-k="lvCircuitId">${opts(cOpts('Automatisch herkennen'),TS.lvCircuitId||'')}</select></div>
      <div class="fld"><label>Trackday</label><select data-ch="ts" data-k="eventId">${opts(eOpts(),TS.eventId||(td&&td.id)||'')}</select></div></div>
@@ -531,19 +624,38 @@ function liveView(){const L=LV;
   const c=circ(L.circuitId);const v=L.laps.filter(l=>!l.x);const best=v.length?Math.min(...v.map(l=>l.t)):null;const last=L.laps[L.laps.length-1];
   const bs=[];v.forEach(l=>(l.s||[]).forEach((x,i)=>{if(bs[i]==null||x<bs[i])bs[i]=x}));const d=lvDelta();const a=L.acc||99;
   if(!L.running)return `<div class="pn"><div class="lbl">Onderbroken sessie</div><div style="margin:8px 0" class="mu">${esc(c?c.name:'')} · ${L.laps.length} ronden · ${L.fixes.length} GPS-punten</div><div class="row"><button class="btn pri" data-act="lv-resume">▶ Hervat</button><button class="btn" style="background:#1c5a3e" data-act="lv-save">Opslaan</button><span class="sp"></span><button class="btn red sm" data-act="lv-cancel">Weggooien</button></div></div>`;
-  return `<div class="pn"><div class="row">${chip(L.driverId)}<span class="mu">${c?esc(c.name):'Circuit zoeken…'}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS zoeken…'}</span></div>
-   ${L.lapStart==null?`<div class="lvmsg">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn – druk 🏁 als je ze passeert'}</div>`:''}
-   <div id="lv-time" class="tm-big">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div>
-   <div id="lv-delta" class="lvdelta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div>
-   <div class="lvspd"><span id="lv-spd">${Math.round(L.v||0)}</span><small>km/u</small></div>
-   <div class="tm-mid"><div><div class="lbl">Ronde</div><div class="v">${L.lapStart!=null?L.laps.length+1:'–'}</div></div><div><div class="lbl">Laatste</div><div class="v ${last&&last.t===best?'pur':''}">${last?fmtT(last.t):'–'}</div></div><div><div class="lbl">Beste</div><div class="v gold">${best!=null?fmtT(best):'–'}</div></div></div>
-   <div class="secs">${L.cur.map((x,i)=>`<span class="${bs[i]==null||x<=bs[i]?'pur':''}">S${i+1} ${fmtS(x)}</span>`).join('')}</div>
-   ${!L.gate?`<button class="btn pri big" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
-   <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="lv-cancel">Annuleer</button><span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="lv-save">■ Stop &amp; opslaan</button></div></div>
+  const lb=liveBase(L,c);const tr=lb?makeTracker(c,lb.base,{id:'lvt',prog:lb.geo,cornersOK:lb.cornersOK,geo:lb.geo,open:lb.open}):null;LVT=tr?{...tr,place:lb.geo?tr.place:null}:null;
+  const B=secBests(L.circuitId,L.driverId,L.laps);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;
+  const rows=[{code:drvCode(L.driverId),color:drv(L.driverId).color,lap:L.lapStart!=null?L.laps.length+1:'',t:best,me:true}].concat(liveActive().filter(x=>x.circuitId===L.circuitId).map(x=>({code:drvCode(x.driverId),color:drv(x.driverId).color,lap:x.lap||'',t:x.best}))).sort((a,b)=>(a.t??1e12)-(b.t??1e12));
+  return `<div class="f1bar"><span class="live">Live<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'Circuit zoeken…')}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS zoeken…'}</span></div>
+   <div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:40px 10px"><b>Kaart volgt</b>zodra er GPS-punten binnenkomen</div>'}${lb&&lb.nogps?'<div class="hint" style="text-align:center;font-size:11px;padding:0 10px 8px">Je stip verschijnt op de kaart na ronde 1 (dit circuitplan heeft geen GPS-coördinaten).</div>':''}</div>
+   ${L.lapStart==null?`<div class="lvmsg" style="margin:0 0 10px">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn – druk 🏁 als je ze passeert'}</div>`:''}
+   ${!L.gate?`<button class="btn pri big" style="margin-bottom:10px" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
+   <div class="f1tel"><div class="row">${chip(L.driverId)}<span class="sp"></span><span class="lbl">Lap</span><b class="mono" style="font-size:20px">${L.lapStart!=null?L.laps.length+1:'–'}</b></div>
+    <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div id="lv-spd" class="gspd">${Math.round(L.v||0)}</div><div class="gunit">KM/U</div><div id="lv-time" class="gtime">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div><div id="lv-delta" class="gdelta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div></div></div>
+    ${Array.from({length:nS},(_,i)=>{const t=L.cur[i];return `<div class="srow"><span>Sector ${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):''}</span></div>`}).join('')}
+    <div class="srow"><span>Laatste ronde</span><span class="tchip ${last&&!last.x&&last.t===best?'pur':''}">${last?fmtT(last.t):'–'}</span></div>
+    <div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${best!=null?fmtT(best):'–'}</span></div></div>
+   <div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}
+   <div class="row" style="margin:4px 0 12px"><button class="btn ghost sm" data-act="lv-cancel">Annuleer</button><span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="lv-save">■ Stop &amp; opslaan</button></div>
    ${L.laps.length?`<div class="pn tw"><table class="t"><tr><th>#</th><th>Tijd</th><th>Δ</th><th>Sectoren</th><th>Vmax</th><th></th></tr>${L.laps.map((l,i)=>`<tr class="${l.x?'inv':''}"><td class="mono">${i+1}</td><td class="mono ${!l.x&&l.t===best?'gold':''}">${fmtT(l.t)}</td><td class="mono mu">${!l.x&&best!=null&&l.t!==best?fmtD(l.t-best):''}</td><td class="mono mu" style="font-size:12px">${(l.s||[]).map((x,j)=>`<span class="${!l.x&&x===bs[j]?'pur':''}">${fmtS(x)}</span>`).join(' · ')}</td><td class="mono">${l.vmax||''}</td><td><button class="icb" data-act="lv-x" data-i="${i}">${l.x?'↺':'✕'}</button></td></tr>`).reverse().join('')}</table></div>`:''}`}
 function sessGPX(s){const f=s.trace||[];const t0=s.start||Date.parse((s.date||today())+'T10:00:00');let x='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="E36 Track Club" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+esc((circ(s.circuitId)||{}).name||'sessie')+' '+esc(s.date||'')+'</name><trkseg>\n';
   for(let i=0;i+3<f.length;i+=4)x+=`<trkpt lat="${f[i]}" lon="${f[i+1]}"><time>${new Date(t0+f[i+3]*1000).toISOString()}</time><extensions><speed>${(f[i+2]/3.6).toFixed(2)}</speed></extensions></trkpt>\n`;
   x+='</trkseg></trk></gpx>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=`E36_${s.date||''}_${((circ(s.circuitId)||{}).name||'sessie').replace(/[^a-z0-9]+/gi,'-')}.gpx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+/* ---- battle / replay ---- */
+function runnerFrom(s,l,code,color){const P=traceFromFlat(s.trace).slice(l.a,l.b+1);if(P.length<5)return null;const t0=P[0].t,d0=P[0].d;return {code,color,lapT:l.t,pts:P.map(p=>({lat:p.lat,lon:p.lon,t:p.t-t0,d:p.d-d0,v:p.v}))}}
+function ghostRunners(cid){const out=[];drivers().forEach(d=>{let best=null;S.sessions.filter(s=>s.circuitId===cid&&s.driverId===d.id&&s.trace&&s.trace.length>8).forEach(s=>(s.laps||[]).forEach(l=>{if(!l.x&&l.a!=null&&l.b>l.a&&(!best||l.t<best.l.t))best={s,l}}));if(best){const r=runnerFrom(best.s,best.l,drvCode(d.id),d.color);if(r)out.push(r)}});return out}
+let BT=null;
+function battleOpen(cid,runners,title){const c=circ(cid);if(!runners.length)return;const fastest=runners.slice().sort((a,b)=>a.lapT-b.lapT)[0];const base=geoOK(c)?llList(c.outline):fastest.pts.map(p=>({lat:p.lat,lon:p.lon}));const tr=makeTracker(c,base,{id:'btk',geo:true});
+  openModal(`<div class="f1bar"><span class="live">${esc(title||'Battle mode')}<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span id="bt-clock" class="mono">0:00.000</span></div><div class="f1map">${tr.svg}</div><div id="bt-tower"></div><div class="row" style="margin-top:6px"><div class="seg" style="margin:0" id="bt-seg">${[1,2,4,8].map(x=>`<button data-act="bt-spd" data-x="${x}" class="${x===2?'on':''}">${x}×</button>`).join('')}</div><span class="sp"></span><button class="btn sm" data-act="c-open" data-id="${cid}">Terug</button></div>`,
+  ()=>{BT={tr,runners,tau:0,last:performance.now(),x:2,maxT:Math.max(...runners.map(r=>r.lapT))};requestAnimationFrame(btFrame)})}
+function btPos(r,tau){const P=r.pts;if(tau>=P[P.length-1].t)return {...P[P.length-1],done:true};let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m].t<=tau)lo=m;else hi=m}const a=P[lo],b=P[hi],f=(tau-a.t)/((b.t-a.t)||1);return {lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,d:a.d+(b.d-a.d)*f,v:a.v+(b.v-a.v)*f}}
+function btFrame(now){if(!BT)return;const g=document.getElementById('btk-cars');if(!g){BT=null;return}const dt=Math.min(100,now-BT.last);BT.last=now;BT.tau+=dt*BT.x;if(BT.tau>BT.maxT+3000)BT.tau=0;
+  const st=BT.runners.map(r=>{const p=btPos(r,BT.tau);const L=r.pts[r.pts.length-1].d||1;return {r,p,prog:p.done?2-r.lapT/1e7:p.d/L}});
+  g.innerHTML=st.map(x=>{const [px,py]=BT.tr.place(x.p.lat,x.p.lon);return carSVG(px,py,x.r.color,x.r.code)}).join('');
+  const ord=st.slice().sort((a,b)=>b.prog-a.prog);const lead=ord[0];
+  document.getElementById('bt-tower').innerHTML=towerHTML(ord.map((x,i)=>({code:x.r.code,color:x.r.color,cls:x.p.done?'grn':'',t:x.p.done?x.r.lapT:null,txt:x.p.done?null:(i?'+'+Math.max(0,((lead.prog-x.prog)*(x.r.pts[x.r.pts.length-1].d)/Math.max(10,x.p.v/3.6))).toFixed(1)+'s':'')+' · '+Math.round(x.p.v)+' km/u'})));
+  const ck=document.getElementById('bt-clock');if(ck)ck.textContent=fmtT(Math.min(BT.tau,BT.maxT));requestAnimationFrame(btFrame)}
 /* ---- sessions ---- */
 let sFilt={c:'',d:''};
 function sessRow(s){const v=(s.laps||[]).filter(l=>!l.x);const b=v.length?Math.min(...v.map(l=>l.t)):null;const c=circ(s.circuitId);const rec=b!=null&&pb(s.circuitId,s.driverId)&&pb(s.circuitId,s.driverId).t===b;
@@ -565,7 +677,7 @@ function sessOpen(id,sel){const s=S.sessions.find(x=>x.id===id);if(!s){closeModa
    <div class="tw"><table class="t"><tr><th>#</th><th>Tijd</th><th>Δ</th><th>Sectoren</th><th>Vmax</th><th></th></tr>
    ${laps.map((l,i)=>`<tr class="${l.x?'inv':''} ${i===sel&&hasTr?'sel':''}" ${hasTr?`data-act="s-sel" data-id="${id}" data-i="${i}"`:''}><td class="mono">${i+1}</td><td class="mono ${i===bi?'gold':''}">${fmtT(l.t)}</td><td class="mono mu">${!l.x&&best!=null&&i!==bi?fmtD(l.t-best):''}</td><td class="mono mu" style="font-size:12px">${(l.s||[]).map((x,j)=>`<span class="${!l.x&&x===bs[j]?'pur':''}">${fmtS(x)}</span>`).join(' · ')}</td><td class="mono">${l.vmax||''}</td><td><button class="icb" data-act="s-lapx" data-id="${id}" data-i="${i}" title="Ronde (on)geldig">${l.x?'↺':'✕'}</button></td></tr>`).join('')}</table></div>
    ${s.notes?`<div class="pn" style="margin-top:10px">${esc(s.notes)}</div>`:''}
-   <div class="mact" style="margin-top:14px"><button class="btn red sm" data-act="s-del" data-id="${id}">Verwijder sessie</button><span class="sp"></span>${hasTr?`<button class="btn sm ghost" data-act="gpx-dl" data-id="${id}">GPX ↓</button>`:''}<button class="btn sm" data-act="s-edit" data-id="${id}">Bewerk</button></div>`,
+   <div class="mact" style="margin-top:14px"><button class="btn red sm" data-act="s-del" data-id="${id}">Verwijder sessie</button><span class="sp"></span>${hasTr?`<button class="btn sm ghost" data-act="gpx-dl" data-id="${id}">GPX ↓</button><button class="btn sm pri" data-act="replay" data-id="${id}" data-i="${sel}">▶ Replay</button>`:''}<button class="btn sm" data-act="s-edit" data-id="${id}">Bewerk</button></div>`,
   hasTr?()=>{const P=traceFromFlat(s.trace);const sl=laps[sel],bl=laps[bi];const cc=circ(s.circuitId)||{};const proj=projector(P[0]);
     drawTrace(document.getElementById('s-trace'),P,{hl:sl&&sl.a!=null?[sl.a,sl.b]:null,finish:cc.finish&&proj(cc.finish),sectors:(cc.sectors||[]).map(proj)});
     const ser=[];if(bl&&bl.a!=null)ser.push({pts:lapPts(P,bl),color:'#f5c542',w:2});if(sl&&sl!==bl&&sl.a!=null)ser.push({pts:lapPts(P,sl),color:'#5fd0ff',w:1.6});drawSpeed(document.getElementById('s-speed'),ser)}:null)}
@@ -736,6 +848,9 @@ const ACT={
  'c-clrsec':d=>{patch('circuits',d.id,{sectors:[]});if(G)G.sel=null;if($('#ov').classList.contains('on'))setTimeout(()=>circuitOpen(d.id),150)},
  'c-clrfin':d=>ask('Finish en sectoren wissen?').then(ok=>{if(ok){patch('circuits',d.id,{finish:null,sectors:[]});setTimeout(()=>circuitOpen(d.id),150)}}),
  'lv-start':()=>lvStart(),
+ battle:d=>battleOpen(d.id,ghostRunners(d.id),'Battle mode'),
+ 'bt-spd':d=>{if(BT)BT.x=+d.x;document.querySelectorAll('#bt-seg button').forEach(b=>b.classList.toggle('on',b.dataset.x===d.x))},
+ replay:d=>{const s=S.sessions.find(x=>x.id===d.id);if(!s)return;const l=s.laps[+d.i];if(!l||l.a==null){toast('Kies eerst een geldige ronde');return}const rs=[];const r1=runnerFrom(s,l,drvCode(s.driverId),drv(s.driverId).color);if(r1)rs.push(r1);const g=ghostRunners(s.circuitId).sort((a,b)=>a.lapT-b.lapT)[0];if(g&&g.lapT!==l.t)rs.push({...g,code:'PB '+g.code,color:'#9aa3b5'});battleOpen(s.circuitId,rs,'Replay')},
  'lv-resume':()=>lvWatch(),
  'lv-save':()=>ask('Sessie stoppen en opslaan?').then(ok=>{if(ok)lvSave()}),
  'lv-cancel':()=>ask('Sessie weggooien zonder opslaan?').then(ok=>{if(ok){lvStopWatch();LV=null;lsSet('e36tc_live',null);render()}}),
