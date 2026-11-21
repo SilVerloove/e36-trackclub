@@ -201,11 +201,43 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .bnav a.race{position:relative}.bnav a.race .rbtn{width:56px;height:56px;margin-top:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#4a8bf0,#174da8);border:3px solid #03060d;box-shadow:0 0 0 2px rgba(95,208,255,.5),0 6px 18px rgba(42,123,255,.6)}
 .bnav a.race .rbtn svg{width:26px;height:26px;stroke:#fff;stroke-width:2.2}.bnav a.race.on:before{display:none}.bnav a.race.on .rbtn{background:linear-gradient(180deg,#ffd76a,#e09b00)}.bnav a.race.on .rbtn svg{stroke:#1a1000}
 .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.pcard{position:relative;cursor:pointer;padding:12px 8px 8px;border-radius:10px;text-align:center;background:linear-gradient(180deg,#1b2438,#0c1220);border:1px solid rgba(160,200,255,.18);transition:.15s;overflow:hidden}
-.pcard:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--pc)}
-.pcard.on{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc),0 0 22px color-mix(in srgb,var(--pc) 45%,transparent);transform:translateY(-3px)}
-.pav{width:54px;height:54px;margin:2px auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 italic 17px 'Titillium Web';background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 80%,#fff),var(--pc) 60%,color-mix(in srgb,var(--pc) 50%,#000));border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.6);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.pav.big{width:86px;height:86px;font-size:26px;margin:0}
+.pcards{perspective:900px}
+.pcard{position:relative;cursor:pointer;aspect-ratio:3/4.5;border-radius:12px;overflow:hidden;background:#0c1220;border:2px solid rgba(160,200,255,.18);transform:rotateX(calc(var(--rx,0deg) + var(--gx,0deg))) rotateY(calc(var(--ry,0deg) + var(--gy,0deg)));transition:transform .15s ease-out,box-shadow .2s,border-color .2s;transform-style:preserve-3d;animation:pcin .5s backwards}
+.pcard:nth-child(2){animation-delay:.08s}.pcard:nth-child(3){animation-delay:.16s}
+@keyframes pcin{from{opacity:0;transform:translateY(24px) rotateX(20deg)}}
+.pcard.on{border-color:var(--pc);animation:pcin .5s backwards,pglow 2.4s ease-in-out infinite}
+@keyframes pglow{0%,100%{box-shadow:0 0 0 1px var(--pc),0 0 18px color-mix(in srgb,var(--pc) 40%,transparent)}50%{box-shadow:0 0 0 2px var(--pc),0 0 34px color-mix(in srgb,var(--pc) 70%,transparent)}}
+.pimg{position:absolute;inset:0;background-size:cover;background-position:50% 12%;transition:transform .4s}.pcard:hover .pimg{transform:scale(1.06)}
+.pimg.ini{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pc) 70%,#000),#0c1220 70%)}.pimg.ini span{font:900 italic 34px 'Titillium Web'}
+.pcard:not(.on) .pimg{filter:saturate(.75) brightness(.8)}
+.pshine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%);background-size:250% 100%;animation:shine 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes shine{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+.pyou{position:absolute;top:8px;right:8px;z-index:3;font:900 italic 11px 'Titillium Web';letter-spacing:.12em;background:var(--pc);color:#fff;padding:2px 8px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.pbot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 8px 8px;background:linear-gradient(180deg,transparent,rgba(3,6,13,.85) 40%,#03060d);border-top:0}
+.pbot:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--pc)}
+.pbot .pnm{font:900 italic 17px 'Titillium Web';text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 4px #000;text-align:left}
+.pbot .prk{text-align:left}
+.av-i{display:inline-block;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background-size:cover;background-position:center;border:2px solid var(--pc);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.av-i.sm{width:24px;height:24px}.av-i.md{width:34px;height:34px}
+.phero{position:relative;height:360px;margin:-18px -18px 0;overflow:hidden;border-bottom:3px solid var(--pc)}
+.phimg{position:absolute;inset:0;background-size:cover;background-position:50% 10%;animation:phin .7s ease-out}
+.phimg.ini{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 60%,#000),#070c16 70%)}.phimg.ini span{font:900 italic 80px 'Titillium Web'}
+@keyframes phin{from{transform:scale(1.15);filter:brightness(1.8) blur(4px)}}
+.phero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,12,20,.95))}
+.phtxt{position:absolute;left:18px;bottom:16px;z-index:2;animation:vin .6s .2s backwards}
+.reveal{position:fixed;inset:0;z-index:96;overflow:hidden;background:rgba(3,6,13,.88);cursor:pointer;transition:opacity .45s}
+.reveal.out{opacity:0}
+.rv-bg i{position:absolute;top:-20%;bottom:-20%;width:22%;transform:skewX(-18deg);animation:rvbar .55s cubic-bezier(.2,.8,.2,1) backwards}
+.rv-bg i:nth-child(1){left:2%;background:var(--pc);opacity:.85}.rv-bg i:nth-child(2){left:30%;background:#fff;opacity:.15;animation-delay:.06s}.rv-bg i:nth-child(3){left:58%;background:var(--pc);opacity:.45;animation-delay:.12s}
+@keyframes rvbar{from{transform:skewX(-18deg) translateX(-160vw)}}
+.rv-img{position:absolute;right:-4%;bottom:0;width:78%;height:88%;background-size:cover;background-position:50% 8%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:rvimg .7s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.rv-img.rv-ini{display:flex;align-items:center;justify-content:center;font:900 italic 120px 'Titillium Web';-webkit-mask-image:none;mask-image:none}
+@keyframes rvimg{from{transform:translateX(60%);opacity:0}}
+.rv-txt{position:absolute;left:6%;bottom:14%;z-index:2}
+.rv-k{font:800 13px 'JetBrains Mono';letter-spacing:.3em;text-transform:uppercase;color:#ffc94a;animation:vin .4s .35s backwards}
+.rv-n{font:900 italic clamp(56px,18vw,120px)/1 'Titillium Web';text-transform:uppercase;text-shadow:0 6px 24px #000,0 0 30px var(--pc);animation:rvn .5s .4s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes rvn{from{transform:scale(2.2);opacity:0}}
+.rv-s{font:700 14px 'JetBrains Mono';color:#dbe9ff;margin-top:6px;animation:vin .4s .6s backwards}
 .pnm{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prk{font:700 10px 'JetBrains Mono';color:#ffb21e;letter-spacing:.04em}
 .pxp{height:5px;background:#0a0f19;border-radius:3px;margin:6px 4px 6px;overflow:hidden}.pxp i{display:block;height:100%;background:linear-gradient(90deg,var(--pc),#fff)}
@@ -370,7 +402,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 const COLS=['circuits','events','sessions','costs','photos','cars'];
 const S={circuits:[],events:[],sessions:[],costs:[],photos:[],cars:[]};
 let CFG=null,db=null,canWrite=true,USER=null;const canUpload=()=>!!(db&&USER);
-const DEF_CFG={car:'Beemerfun',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
+const DEF_CFG={car:'Beemerfun',drivers:(window.PRESET&&PRESET.drivers)||[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
 const carName=()=>{const c=(cfg().car||'').trim();return !c||/^bmw\s*e36(\s*sedan)?$/i.test(c)?'Beemerfun':c};
 const DEFCAR='beemerfun';
 const carsList=()=>S.cars&&S.cars.length?S.cars.slice().sort((a,b)=>(a.order||0)-(b.order||0)||(a.name||'').localeCompare(b.name||'')):[{id:DEFCAR,name:carName(),number:'36',color:'#5b3df5',virtual:true}];
@@ -609,6 +641,19 @@ function manualForm(){const td=S.events.find(e=>e.date===today());
    onSave:v=>{const laps=v.times.split(/[\n,;]+/).map(parseT).filter(x=>x>0).map(t=>({t,s:[]}));if(!laps.length){toast('Geen geldige tijden gevonden (formaat m:ss.000)');return}
     put('sessions',uid(),{date:v.date,carId:v.carId||myCar(),driverId:v.driverId,circuitId:v.circuitId,eventId:v.eventId,source:'manual',laps,topSpeed:v.topSpeed||null,notes:v.notes});toast(laps.length+' ronden opgeslagen')}})}
 
+/* ===== RIDERS ===== */
+const drvCard=id=>{const d=drv(id);return d.photoId&&phById(d.photoId)?phSrc(phById(d.photoId)):(d.photo||'')};
+const drvFull=id=>{const d=drv(id);return d.photoId&&phById(d.photoId)?phSrc(phById(d.photoId)):(d.full||d.photo||'')};
+const drvAvatar=id=>drv(id).avatar||'';
+const avHTML=(id,cls)=>{const a=drvAvatar(id);return a?`<span class="av-i ${cls||''}" style="background-image:url('${esc(a)}');--pc:${esc(drv(id).color)}"></span>`:''};
+async function makeAvatar(file){const bmp=await createImageBitmap(file);const s=Math.min(bmp.width,bmp.height*0.55);const sx=(bmp.width-s)/2,sy=Math.max(0,bmp.height*0.05);const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(bmp,sx,sy,s,s,0,0,160,160);return c.toDataURL('image/jpeg',.8)}
+function reveal(id){const d=drv(id);const st=drvStats(id);const img=drvCard(id);sfx('best');document.querySelectorAll('.reveal').forEach(x=>x.remove());const o=document.createElement('div');o.className='reveal';o.style.setProperty('--pc',d.color);
+  o.innerHTML=`<div class="rv-bg"><i></i><i></i><i></i></div>${img?`<div class="rv-img" style="background-image:url('${esc(img)}')"></div>`:`<div class="rv-img rv-ini">${esc(drvCode(id))}</div>`}<div class="rv-txt"><div class="rv-k">Driver selected</div><div class="rv-n">${esc(d.name)}</div><div class="rv-s">LV ${st.lvl} · ${esc(st.rank)} · ${st.laps} ronden</div></div>`;
+  o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),450)},2000)}
+function countUp(root){(root||document).querySelectorAll('[data-to]').forEach(e=>{const to=+e.dataset.to,dec=+(e.dataset.dec||0),t0=performance.now(),D=900;const f=n=>{const k=Math.min(1,(n-t0)/D),v=to*(1-Math.pow(1-k,3));e.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+let tiltEl=null;
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.pcard');if(tiltEl&&tiltEl!==c){tiltEl.style.removeProperty('--rx');tiltEl.style.removeProperty('--ry');tiltEl=null}if(!c||e.pointerType==='touch')return;tiltEl=c;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*16).toFixed(1)+'deg');c.style.setProperty('--rx',(-y*16).toFixed(1)+'deg');c.style.setProperty('--mx',((x+.5)*100).toFixed(0)+'%')});
+window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const g=document.querySelector('.pcards');if(!g)return;g.style.setProperty('--gy',Math.max(-8,Math.min(8,e.gamma/4)).toFixed(1)+'deg');g.style.setProperty('--gx',Math.max(-6,Math.min(6,(e.beta-45)/6)).toFixed(1)+'deg')});
 /* ===== GAME LAYER ===== */
 const RANKS=[[1,'Rookie'],[3,'Clubman'],[6,'Pro'],[10,'Ace'],[15,'Legend']];
 function drvStats(did){const L=allLaps().filter(l=>l.driverId===did);const km=L.reduce((a,l)=>a+(+((circ(l.circuitId)||{}).lengthKm)||0),0);
@@ -635,14 +680,17 @@ let achInit=false;
 function checkAchievements(){if(db&&!USER)return;if(!S.sessions)return;drivers().forEach(d=>{const key='e36tc_ach_'+d.id;const got=achFor(d.id).filter(a=>a.ok).map(a=>a.id);const seen=lsGet(key,null);
   if(seen===null){lsSet(key,got);return}const nw=got.filter(x=>!seen.includes(x));if(nw.length){lsSet(key,got);if(d.id===getMe()&&achInit)nw.forEach((id,i)=>setTimeout(()=>achPop(ACH.find(a=>a[0]===id)),i*2600))}});achInit=true}
 function achPop(a){if(!a)return;sfx('ach');const d=document.createElement('div');d.className='achpop';d.innerHTML=`<div class="achb"><div class="achi">${a[1]}</div><div><div class="lbl" style="color:#ffb21e">Achievement unlocked</div><div class="achn">${esc(a[2])}</div><div class="mu" style="font-size:12px">${esc(a[3])}</div></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}
-function playerCard(d,me){const st=drvStats(d.id);const n=achFor(d.id).filter(a=>a.ok).length;
-  return `<div class="pcard ${d.id===me?'on':''}" data-act="me" data-d="${d.id}" style="--pc:${esc(d.color)}"><div class="pav">${esc(drvCode(d.id))}</div><div class="pnm">${esc(d.name)}</div><div class="prk">LV ${st.lvl} · ${st.rank}</div><div class="pxp"><i style="width:${Math.round(st.xp*100)}%"></i></div><div class="pft"><span>🏆 ${n}</span><button class="pinfo" data-act="profile" data-d="${d.id}">INFO</button></div></div>`}
+function playerCard(d,me){const st=drvStats(d.id);const n=achFor(d.id).filter(a=>a.ok).length;const img=drvCard(d.id);
+  return `<div class="pcard ${d.id===me?'on':''}" data-act="me" data-d="${d.id}" style="--pc:${esc(d.color)}">${img?`<div class="pimg" style="background-image:url('${esc(img)}')"></div>`:`<div class="pimg ini"><span>${esc(drvCode(d.id))}</span></div>`}<div class="pshine"></div>${d.id===me?'<div class="pyou">JIJ</div>':''}
+   <div class="pbot"><div class="pnm">${esc(d.name)}</div><div class="prk">LV ${st.lvl} · ${esc(st.rank)}</div><div class="pxp"><i style="width:${Math.round(st.xp*100)}%"></i></div><div class="pft"><span>🏆 ${n}</span><button class="pinfo" data-act="profile" data-d="${d.id}">INFO</button></div></div></div>`}
 function profileOpen(did){const d=drv(did);const st=drvStats(did);const A=achFor(did);
   const rows=[...st.cids].map(c=>({c:circ(c),p:pb(c,did),a:pb(c)})).filter(x=>x.c&&x.p);
-  openModal(`<div class="pbig" style="--pc:${esc(d.color)}"><div class="pav big">${esc(drvCode(did))}</div><div><div class="t1">${esc(st.rank)}</div><div class="t2" style="font-style:italic">${esc(d.name)}</div><div class="prk" style="margin-top:4px">LEVEL ${st.lvl} · ${Math.round(st.km)} km</div><div class="pxp" style="margin-top:6px;width:200px"><i style="width:${Math.round(st.xp*100)}%"></i></div></div></div>
-   <div class="grid g3" style="margin:14px 0"><div class="stat"><div class="lbl">Ronden</div><div class="v">${st.laps}</div></div><div class="stat"><div class="lbl">Top</div><div class="v">${st.top||'–'}<small> km/u</small></div></div><div class="stat"><div class="lbl">Records</div><div class="v">${st.recs}</div></div></div>
+  const full=drvFull(did);
+  openModal(`<div class="phero" style="--pc:${esc(d.color)}">${full?`<div class="phimg" style="background-image:url('${esc(full)}')"></div>`:`<div class="phimg ini"><span>${esc(drvCode(did))}</span></div>`}${canUpload()?`<div class="file icb uplbtn">📷 Foto<input type="file" accept="image/*" data-ch="riderphoto" data-d="${esc(did)}"></div>`:''}
+   <div class="phtxt"><div class="t1">${esc(st.rank)}</div><div class="t2" style="font-style:italic;font-size:34px">${esc(d.name)}</div><div class="prk" style="margin-top:4px">LEVEL ${st.lvl} · ${Math.round(st.km)} KM</div><div class="pxp" style="margin-top:6px;width:200px"><i style="width:${Math.round(st.xp*100)}%"></i></div></div></div>
+   <div class="grid g3" style="margin:14px 0"><div class="stat"><div class="lbl">Ronden</div><div class="v" data-to="${st.laps}">0</div></div><div class="stat"><div class="lbl">Top</div><div class="v"><span data-to="${st.top||0}">0</span><small> km/u</small></div></div><div class="stat"><div class="lbl">Records</div><div class="v" data-to="${st.recs}">0</div></div></div>
    <div class="lbl" style="margin-bottom:6px">Persoonlijke records</div>${rows.length?rows.map(x=>`<div class="srow"><span>${esc(titles(x.c)[1])}</span><span class="tchip ${x.a&&x.a.t===x.p.t?'pur':'grn'}">${fmtT(x.p.t)}</span></div>`).join(''):'<div class="mu">Nog geen ronden.</div>'}
-   <div class="lbl" style="margin:14px 0 8px">Achievements · ${A.filter(a=>a.ok).length}/${A.length}</div><div class="achg">${A.map(a=>`<div class="acht ${a.ok?'ok':''}"><div class="achi">${a.ok?a.ic:'🔒'}</div><div class="achn">${esc(a.n)}</div><div class="achd">${esc(a.d)}</div></div>`).join('')}</div>`)}
+   <div class="lbl" style="margin:14px 0 8px">Achievements · ${A.filter(a=>a.ok).length}/${A.length}</div><div class="achg">${A.map(a=>`<div class="acht ${a.ok?'ok':''}"><div class="achi">${a.ok?a.ic:'🔒'}</div><div class="achn">${esc(a.n)}</div><div class="achd">${esc(a.d)}</div></div>`).join('')}</div>`,()=>countUp($('#md')))}
 /* sound */
 let AC=null;const sndOn=()=>lsGet('e36tc_snd',true);
 function tone(f,t0,dur,type='square',vol=.08){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+dur+.02)}
@@ -661,12 +709,12 @@ function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('ra
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
 function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
   sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
-  d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
+  d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh">${avHTML(m.from,'md')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
   d.onclick=()=>{d.remove();openRadio()};document.body.appendChild(d);setTimeout(()=>d.remove(),m.type==='pit'?9000:6000);
   if(m.type==='voice'&&m.audio){try{const a=new Audio(m.audio);a.play().catch(()=>{})}catch(e){}}}
 async function radioSend(type,text,audio,to){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now(),to:to||'all'};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
 function radioRender(){const box=$('#radlist');if(!box)return;box.innerHTML=RADIO.slice().reverse().map(m=>{const mine=m.dev===DEV;const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b>${m.to&&m.to!=='all'?`<span class="mu" style="font-size:11px">→ ${esc(liveLabel(m.to))}</span>`:''}<span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
+  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh">${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b>${m.to&&m.to!=='all'?`<span class="mu" style="font-size:11px">→ ${esc(liveLabel(m.to))}</span>`:''}<span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
 function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="live">Team Radio<i></i></span><span class="sp"></span><span class="mono" style="font-size:12px">als ${esc(drvCode(getMe()))}</span></div>
   <div id="radlist" class="radlist"></div>
   <div class="lbl" style="margin:10px 0 6px">Pitbord</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}">${esc(p)}</button>`).join('')}</div>
@@ -700,7 +748,7 @@ function makeTracker(c,base,o={}){const id=o.id||'tk';if(!base||base.length<3)re
     if(c.finish){const [x,y]=place(c.finish.lat,c.finish.lon);let g='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)g+=`<rect x="${(x-14+i*7).toFixed(1)}" y="${(y-14+j*7).toFixed(1)}" width="7" height="7" fill="${(i+j)%2?'#000':'#fff'}"/>`;m+=g}}
   const svg=`<svg class="tk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#9aa3b5" stroke-width="34" opacity=".45"/><path d="${d}" stroke="#23272f" stroke-width="27"/><path d="${d}" stroke="#4a5160" stroke-width="2.5" stroke-dasharray="16 14"/>${o.prog?`<polyline id="${id}-prog" stroke="#ffd21f" stroke-width="10" points=""/>`:''}</g>${m}<g id="${id}-cars"></g></svg>`;
   return {svg,place,W,H}}
-function carSVG(x,y,color,label,big){const w=34+label.length*19;const fx=x>820?-(w+22):22;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${big?34:28}" fill="${color}" opacity=".25"/><circle r="${big?17:14}" fill="${color}" stroke="#fff" stroke-width="4"/><g transform="translate(${fx} -60)"><rect rx="19" width="${w}" height="40" fill="#fff"/><rect x="13" y="9" width="6" height="22" fill="${color}"/><text x="27" y="29" font-size="26" font-weight="900" fill="#0b0f17" font-family="Titillium Web,sans-serif">${esc(label)}</text></g></g>`}
+let cpN=0;function carSVG(x,y,color,label,big,av){const w=34+label.length*19;const fx=x>820?-(w+22):22;const R=big?27:23;const cid='cp'+(++cpN);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${big?44:38}" fill="${color}" opacity=".25"/>${av?`<clipPath id="${cid}"><circle r="${R}"/></clipPath><image href="${esc(av)}" x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" clip-path="url(#${cid})" preserveAspectRatio="xMidYMid slice"/><circle r="${R}" fill="none" stroke="${color}" stroke-width="6"/>`:`<circle r="${big?17:14}" fill="${color}" stroke="#fff" stroke-width="4"/>`}<g transform="translate(${fx} -60)"><rect rx="19" width="${w}" height="40" fill="#fff"/><rect x="13" y="9" width="6" height="22" fill="${color}"/><text x="27" y="29" font-size="26" font-weight="900" fill="#0b0f17" font-family="Titillium Web,sans-serif">${esc(label)}</text></g></g>`}
 // sector colours F1: purple overall best, green personal best, yellow slower
 function secBests(cid,did,extra){const all=[],me=[];const add=(l,d)=>{(l.s||[]).forEach((x,i)=>{if(all[i]==null||x<all[i])all[i]=x;if(d===did&&(me[i]==null||x<me[i]))me[i]=x})};allLaps().filter(l=>l.circuitId===cid).forEach(l=>add(l,l.driverId));(extra||[]).forEach(l=>{if(!l.x)add(l,did)});return {all,me}}
 const secCls=(B,i,t)=>t==null?'':(B.all[i]!=null&&t<=B.all[i]?'pur':B.me[i]!=null&&t<=B.me[i]?'grn':'yel');
@@ -721,7 +769,7 @@ function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now
   db.collection('live').doc(DEV).set({dev:DEV,carId:L.carId||myCar(),driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
 function lvUnpublish(){if(db)db.collection('live').doc(DEV).delete().catch(()=>{})}
 function carLapNow(x){return x.lapStartAgo==null?null:x.lapStartAgo+(Date.now()-x.updatedAt)}
-function towerHTML(rows){return `<div class="tower">${rows.map((r,i)=>`<div class="tw-r ${r.me?'me':''}"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(r.color)}"></span><span class="tw-c">${esc(r.code)}</span><span class="tw-l">${r.lap?'L'+r.lap:''}</span><span class="sp"></span><span class="tw-t ${r.cls||''}">${r.txt!=null?esc(r.txt):r.t!=null?fmtT(r.t):'–'}</span></div>`).join('')}</div>`}
+function towerHTML(rows){return `<div class="tower">${rows.map((r,i)=>`<div class="tw-r ${r.me?'me':''}"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(r.color)}"></span>${r.did?avHTML(r.did,'sm'):''}<span class="tw-c">${esc(r.code)}</span><span class="tw-l">${r.lap?'L'+r.lap:''}</span><span class="sp"></span><span class="tw-t ${r.cls||''}">${r.txt!=null?esc(r.txt):r.t!=null?fmtT(r.t):'–'}</span></div>`).join('')}</div>`}
 /* ===== CARS / HUD / PITS ===== */
 function carForm(c){const isNew=!c;c=c||{color:'#2a7bff'};const sp=c.specs||{};
   openForm({title:isNew?'Nieuwe auto':'Auto bewerken',values:{...c,pk:sp.pk,kg:sp.kg,banden:sp.banden},required:['name'],fields:[
@@ -737,7 +785,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
   const B=secBests(L.circuitId,L.driverId,L.laps);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;
   let map='';LVT=null;if(hudMap){const lb=liveBase(L,c);const tr=lb?makeTracker(c,lb.base,{id:'lvt',prog:lb.geo,geo:lb.geo,open:lb.open,cornersOK:lb.cornersOK}):null;if(tr){LVT={...tr,place:lb.geo?tr.place:null};map=`<div class="hud-map">${tr.svg}</div>`}}
   return `<div class="hud" style="--cc:${esc(car.color||'#2a7bff')}">
-   <div class="hud-top"><span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span><b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span><span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
+   <div class="hud-top">${avHTML(L.driverId,'md')||`<span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span>`}<b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span><span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
    ${L.lapStart==null?`<div class="lvmsg">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn op dit circuit'}</div>`:''}
    ${!L.gate?`<button class="btn pri big" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
    <div class="hud-main"><div class="hud-l"><div id="lv-time" class="hud-time">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div><div id="lv-delta" data-base="hud-delta" class="hud-delta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div></div>
@@ -750,7 +798,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
     <button class="hr-mic" data-act="r-mic" data-lbl="🎙️ Inspreken">${rec?'■ Stop':'🎙️ Inspreken'}</button></div>
    <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
 function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
-  return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
+  return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
 function pitTick(){if(!(cur==='timing'&&tsub==='pits')){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
 function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
@@ -765,8 +813,8 @@ function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto'
   return `${circs.length>1?`<div class="seg">${circs.map(id=>`<button class="${id===pitCirc?'on':''}" data-act="pit-c" data-id="${esc(id)}">${esc(id&&circ(id)?titles(circ(id))[1]:'Onbekend')}</button>`).join('')}</div>`:''}
    <div class="f1bar"><span class="live">Pits<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'Circuit?')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?"'s":''}</span></div>
    <div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div>
-   <div class="tower">${sorted.map((x,i)=>{const cr=carById(x.carId);return `<div class="tw-r ${key(x)===PSEL?'me':''}" data-act="psel" data-dev="${esc(key(x))}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span><span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span></div>`}).join('')}</div>
-   <div class="f1tel"><div class="row"><span class="tw-b" style="background:${esc(car.color)};height:22px"></span><b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><span class="lbl">Lap</span><b class="mono" style="font-size:20px">${sel.lap||'–'}</b></div>
+   <div class="tower">${sorted.map((x,i)=>{const cr=carById(x.carId);return `<div class="tw-r ${key(x)===PSEL?'me':''}" data-act="psel" data-dev="${esc(key(x))}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span>${avHTML(x.driverId,'sm')}<span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span></div>`}).join('')}</div>
+   <div class="f1tel"><div class="row">${avHTML(sel.driverId,'md')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><span class="lbl">Lap</span><b class="mono" style="font-size:20px">${sel.lap||'–'}</b></div>
     <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div class="gspd">${sel.v||0}</div><div class="gunit">KM/U</div><div class="gtime" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</div></div></div>
     ${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div class="srow"><span>Sector ${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):''}</span></div>`}).join('')}
     <div class="srow"><span>Laatste ronde</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div>
@@ -822,8 +870,8 @@ function spectatorHTML(){const act=liveActive();if(!act.length){LVT=null;return 
   return `<div class="f1bar"><span class="live">Live<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?'\'s':''}</span></div><div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div><div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}`}
 function lvCars(){const g=document.getElementById('lvt-cars');if(!g||!LVT||!LVT.place)return;let h='';
   const multi=carsList().length>1;const col=x=>multi?carById(x.carId).color:drv(x.driverId).color;const lab=x=>drvCode(x.driverId)+(multi&&carById(x.carId).number?' #'+carById(x.carId).number:'');
-  liveActive().filter(x=>tsub==='pits'?(x.circuitId||'')===pitCirc:(!LV||!LV.circuitId||x.circuitId===LV.circuitId)).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,col(x),lab(x),tsub==='pits'&&(x.dev||x.id)===PSEL)});
-  if(LV&&LV.last&&(tsub!=='pits'||(LV.circuitId||'')===pitCirc)){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,col(LV),lab(LV),true)}g.innerHTML=h;
+  liveActive().filter(x=>tsub==='pits'?(x.circuitId||'')===pitCirc:(!LV||!LV.circuitId||x.circuitId===LV.circuitId)).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,col(x),lab(x),tsub==='pits'&&(x.dev||x.id)===PSEL,drvAvatar(x.driverId))});
+  if(LV&&LV.last&&(tsub!=='pits'||(LV.circuitId||'')===pitCirc)){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,col(LV),lab(LV),true,drvAvatar(LV.driverId))}g.innerHTML=h;
   const pl=document.getElementById('lvt-prog');if(pl&&LV&&LV.lapStart!=null){const F=LV.fixes.slice(Math.max(LV.lapIdx||0,LV.fixes.length-900));pl.setAttribute('points',F.map(f=>LVT.place(f[0],f[1]).map(v=>v.toFixed(1)).join(',')).join(' '))}}
 function liveBase(L,c){if(geoOK(c))return {base:llList(c.outline),geo:true};
   if(L&&L.laps.length){let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});if(bi>=0){const l=L.laps[bi];const F=L.fixes.slice(l.a,l.b+1);if(F.length>10)return {base:F.map(f=>({lat:f[0],lon:f[1]})),geo:true}}}
@@ -876,18 +924,18 @@ function sessGPX(s){const f=s.trace||[];const t0=s.start||Date.parse((s.date||to
   for(let i=0;i+3<f.length;i+=4)x+=`<trkpt lat="${f[i]}" lon="${f[i+1]}"><time>${new Date(t0+f[i+3]*1000).toISOString()}</time><extensions><speed>${(f[i+2]/3.6).toFixed(2)}</speed></extensions></trkpt>\n`;
   x+='</trkseg></trk></gpx>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=`E36_${s.date||''}_${((circ(s.circuitId)||{}).name||'sessie').replace(/[^a-z0-9]+/gi,'-')}.gpx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 /* ---- battle / replay ---- */
-function runnerFrom(s,l,code,color){const P=traceFromFlat(s.trace).slice(l.a,l.b+1);if(P.length<5)return null;const t0=P[0].t,d0=P[0].d;return {code,color,lapT:l.t,pts:P.map(p=>({lat:p.lat,lon:p.lon,t:p.t-t0,d:p.d-d0,v:p.v}))}}
+function runnerFrom(s,l,code,color,did){const P=traceFromFlat(s.trace).slice(l.a,l.b+1);if(P.length<5)return null;const t0=P[0].t,d0=P[0].d;return {code,color,did:did||s.driverId,lapT:l.t,pts:P.map(p=>({lat:p.lat,lon:p.lon,t:p.t-t0,d:p.d-d0,v:p.v}))}}
 function ghostRunners(cid){const out=[];drivers().forEach(d=>{let best=null;S.sessions.filter(s=>s.circuitId===cid&&s.driverId===d.id&&s.trace&&s.trace.length>8).forEach(s=>(s.laps||[]).forEach(l=>{if(!l.x&&l.a!=null&&l.b>l.a&&(!best||l.t<best.l.t))best={s,l}}));if(best){const r=runnerFrom(best.s,best.l,drvCode(d.id),d.color);if(r)out.push(r)}});return out}
 let BT=null;
 function battleOpen(cid,runners,title){const c=circ(cid);if(!runners.length)return;const fastest=runners.slice().sort((a,b)=>a.lapT-b.lapT)[0];const base=geoOK(c)?llList(c.outline):fastest.pts.map(p=>({lat:p.lat,lon:p.lon}));const tr=makeTracker(c,base,{id:'btk',geo:true});
   openModal(`<div class="f1bar"><span class="live">${esc(title||'Battle mode')}<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span id="bt-clock" class="mono">0:00.000</span></div><div class="f1map">${tr.svg}</div><div id="bt-tower"></div><div class="row" style="margin-top:6px"><div class="seg" style="margin:0" id="bt-seg">${[1,2,4,8].map(x=>`<button data-act="bt-spd" data-x="${x}" class="${x===2?'on':''}">${x}×</button>`).join('')}</div><span class="sp"></span><button class="btn sm" data-act="c-open" data-id="${cid}">Terug</button></div>`,
-  ()=>{BT={tr,runners,tau:0,last:performance.now(),x:2,maxT:Math.max(...runners.map(r=>r.lapT))};requestAnimationFrame(btFrame)})}
+  ()=>{BT={tr,runners,tau:0,last:performance.now(),x:2,maxT:Math.max(...runners.map(r=>r.lapT))};const g=document.getElementById('btk-cars');if(g)g.innerHTML=runners.map((r,i)=>`<g id="btc${i}">${carSVG(0,0,r.color,r.code,false,drvAvatar(r.did))}</g>`).join('');requestAnimationFrame(btFrame)})}
 function btPos(r,tau){const P=r.pts;if(tau>=P[P.length-1].t)return {...P[P.length-1],done:true};let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m].t<=tau)lo=m;else hi=m}const a=P[lo],b=P[hi],f=(tau-a.t)/((b.t-a.t)||1);return {lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,d:a.d+(b.d-a.d)*f,v:a.v+(b.v-a.v)*f}}
 function btFrame(now){if(!BT)return;const g=document.getElementById('btk-cars');if(!g){BT=null;return}const dt=Math.min(100,now-BT.last);BT.last=now;BT.tau+=dt*BT.x;if(BT.tau>BT.maxT+3000)BT.tau=0;
   const st=BT.runners.map(r=>{const p=btPos(r,BT.tau);const L=r.pts[r.pts.length-1].d||1;return {r,p,prog:p.done?2-r.lapT/1e7:p.d/L}});
-  g.innerHTML=st.map(x=>{const [px,py]=BT.tr.place(x.p.lat,x.p.lon);return carSVG(px,py,x.r.color,x.r.code)}).join('');
+  st.forEach((x,i)=>{const el=document.getElementById('btc'+i);if(el){const [px,py]=BT.tr.place(x.p.lat,x.p.lon);el.setAttribute('transform',`translate(${px.toFixed(1)} ${py.toFixed(1)})`)}});
   const ord=st.slice().sort((a,b)=>b.prog-a.prog);const lead=ord[0];
-  document.getElementById('bt-tower').innerHTML=towerHTML(ord.map((x,i)=>({code:x.r.code,color:x.r.color,cls:x.p.done?'grn':'',t:x.p.done?x.r.lapT:null,txt:x.p.done?null:(i?'+'+Math.max(0,((lead.prog-x.prog)*(x.r.pts[x.r.pts.length-1].d)/Math.max(10,x.p.v/3.6))).toFixed(1)+'s':'')+' · '+Math.round(x.p.v)+' km/u'})));
+  document.getElementById('bt-tower').innerHTML=towerHTML(ord.map((x,i)=>({code:x.r.code,did:x.r.did,color:x.r.color,cls:x.p.done?'grn':'',t:x.p.done?x.r.lapT:null,txt:x.p.done?null:(i?'+'+Math.max(0,((lead.prog-x.prog)*(x.r.pts[x.r.pts.length-1].d)/Math.max(10,x.p.v/3.6))).toFixed(1)+'s':'')+' · '+Math.round(x.p.v)+' km/u'})));
   const ck=document.getElementById('bt-clock');if(ck)ck.textContent=fmtT(Math.min(BT.tau,BT.maxT));requestAnimationFrame(btFrame)}
 /* ---- sessions ---- */
 let sFilt={c:'',d:''};
@@ -1060,7 +1108,7 @@ function photoOpen(id){const p=S.photos.find(x=>x.id===id);if(!p)return;const e=
 /* ================= SETTINGS ================= */
 function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform');if(f)f.insertAdjacentHTML('afterbegin',`<div class="fld"><label class="ck" style="border:0;padding:0"><input type="checkbox" id="sndck" ${sndOn()?'checked':''} onchange="lsSet('e36tc_snd',this.checked)"> Geluidseffecten (ronde, record, countdown)</label></div>`);if(f&&db&&USER)f.insertAdjacentHTML('afterbegin',`<div class="fld"><div class="row"><span class="mu">Ingelogd als ${esc(USER.email||'')}</span><span class="sp"></span><button type="button" class="icb" data-act="logout">Uitloggen</button></div></div>`)},0);const c=cfg();const v={car:carName()};c.drivers.forEach((d,i)=>{v['n'+i]=d.name;v['c'+i]=d.color});
   const f=[{k:'car',label:'Auto'}];c.drivers.forEach((d,i)=>{f.push({k:'n'+i,label:'Rijder '+(i+1),half:1},{k:'c'+i,label:'Kleur',type:'color',half:1})});
-  openForm({title:'Instellingen',values:v,fields:f,onSave:o=>{saveCfg({...clone(cfg()),car:o.car||'Beemerfun',drivers:c.drivers.map((d,i)=>({id:d.id,name:o['n'+i]||d.name,color:o['c'+i]||d.color}))})}})}
+  openForm({title:'Instellingen',values:v,fields:f,onSave:o=>{saveCfg({...clone(cfg()),car:o.car||'Beemerfun',drivers:c.drivers.map((d,i)=>({...d,name:o['n'+i]||d.name,color:o['c'+i]||d.color}))})}})}
 
 /* ================= EVENTS ================= */
 const ACT={
@@ -1077,7 +1125,7 @@ const ACT={
  logout:()=>ask('Uitloggen?').then(ok=>{if(ok){closeModal();firebase.auth().signOut()}}),
  seed:()=>seedCircuits(),
  settings:()=>settingsForm(),
- me:d=>{sfx('click');lsSet('e36tc_me',d.d);render()},
+ me:d=>{const ch=getMe()!==d.d;lsSet('e36tc_me',d.d);render();if(ch)reveal(d.d);else sfx('click')},
  'ag-sub':d=>{agSub=d.s;render()},
  'ev-new':()=>{if(!S.circuits.length){toast('Voeg eerst een circuit toe');location.hash='circuits';return}evForm()},
  'ev-edit':d=>evForm(evById(d.id)),
@@ -1139,6 +1187,7 @@ document.addEventListener('change',async e=>{const t=e.target;const ch=t.dataset
   else if(ch==='g'){G[t.dataset.k]=t.value;if(t.dataset.k==='circuitId'){G.sel=null;G.forced=null;const c=circ(t.value);G.mode=c&&c.finish?'finish':'finish'}render()}
   else if(ch==='ph'){phEv=t.value}
   else if(ch==='phf'){uploadPhotos([...t.files])}
+  else if(ch==='riderphoto'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const av=await makeAvatar(f);const id=await storePhoto(f,{kind:'rider',date:today(),by:t.dataset.d});const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,photoId:id,avatar:av}:d);await saveCfg(c);toast('Foto opgeslagen');setTimeout(()=>profileOpen(t.dataset.d),300)}catch(e){toast('Upload mislukt')}}
   else if(ch==='carphoto'||ch==='cover'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const id=await storePhoto(f,{kind:ch==='carphoto'?'car':'cover',circuitId:ch==='cover'?t.dataset.id:'',date:today(),by:getMe()});if(ch==='carphoto'){const cc=carById(t.dataset.id||myCar());if(S.cars.some(x=>x.id===cc.id))await patch('cars',cc.id,{photoId:id});else await saveCfg({...clone(cfg()),carPhotoId:id})}else{await patch('circuits',t.dataset.id,{coverId:id});setTimeout(()=>circuitOpen(t.dataset.id),300)}toast('Foto opgeslagen')}catch(e){toast('Upload mislukt')}}
   else if(ch==='gpx'){const f=t.files[0];if(!f)return;try{const txt=await f.text();const pts=parseGPX(txt);
     // guess circuit: nearest finish within 3 km
