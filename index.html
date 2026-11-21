@@ -535,7 +535,7 @@ const DEV=lsGet('e36tc_dev',null)||(()=>{const d=uid();lsSet('e36tc_dev',d);retu
 let LIVEC=[],liveUnsub=null;
 function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(cur==='timing'&&tsub==='live'){if(!LV||!LV.running)render();else lvCars()}},()=>{})}
 const liveActive=()=>LIVEC.filter(x=>x.id!==DEV&&Date.now()-(x.updatedAt||0)<45000);
-function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now();if(!force&&n-(L.pubT||0)<3000)return;L.pubT=n;const v=L.laps.filter(l=>!l.x);
+function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now();if(!force&&n-(L.pubT||0)<((L.v||0)<15?30000:3000))return;L.pubT=n;const v=L.laps.filter(l=>!l.x);
   db.collection('live').doc(DEV).set({driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
 function lvUnpublish(){if(db)db.collection('live').doc(DEV).delete().catch(()=>{})}
 function carLapNow(x){return x.lapStartAgo==null?null:x.lapStartAgo+(Date.now()-x.updatedAt)}
