@@ -150,7 +150,7 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .hero2 .car{font-size:clamp(28px,7vw,44px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;text-shadow:0 3px 8px #000}
 .hero2.noimg{background:url(img/e36-hero-m.jpg) 28% center/cover no-repeat!important}
 @media(min-width:700px){.hero2.noimg{background-image:url(img/e36-hero.jpg)!important}}
-.hero2.noimg-old{background:linear-gradient(115deg,transparent 0 58%,rgba(42,123,255,.5) 58% 63%,transparent 63% 66%,rgba(95,208,255,.45) 66% 70%,transparent 70% 73%,rgba(255,255,255,.35) 73% 75%,transparent 75%),radial-gradient(80% 90% at 70% 30%,#1c3360,#060b15)}
+.hero2.noimg2{background:linear-gradient(115deg,transparent 0 58%,rgba(42,123,255,.5) 58% 63%,transparent 63% 66%,rgba(95,208,255,.45) 66% 70%,transparent 70% 73%,rgba(255,255,255,.35) 73% 75%,transparent 75%),radial-gradient(80% 90% at 70% 30%,#1c3360,#060b15)}
 .hero2.noimg .big{position:absolute;right:4%;top:6%;z-index:2;font:900 italic clamp(80px,26vw,180px)/1 'Titillium Web';color:transparent;-webkit-text-stroke:2px rgba(160,205,255,.35)}
 .uplbtn{position:absolute!important;top:12px;right:12px;z-index:6}
 /* live */
@@ -263,6 +263,28 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .radt{padding:14px 14px 16px;font:800 italic 20px 'Titillium Web';text-transform:uppercase;line-height:1.25}
 .pitb{max-width:520px;margin:0 auto;background:repeating-linear-gradient(-45deg,#ffc94a 0 22px,#f5b400 22px 44px);color:#111;border:4px solid #111;border-radius:6px;padding:16px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.8)}
 .pitt{font:900 italic clamp(40px,13vw,72px)/1 'Titillium Web';text-transform:uppercase;margin-top:6px}
+/* cars + HUD */
+.ctag{display:inline-flex;align-items:center;gap:5px;font:700 11px 'Titillium Web';padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.08);border-left:3px solid var(--cc);white-space:nowrap}
+.carsel{display:flex;gap:8px;overflow-x:auto;margin:-2px 0 14px;padding:2px 2px 6px}
+.cs{appearance:none;flex:0 0 auto;min-width:92px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:9px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#1b2438,#0c1220);border:1px solid rgba(160,200,255,.18);border-bottom:3px solid var(--cc,#555)}
+.cs.on{box-shadow:0 0 0 2px var(--cc),0 0 18px color-mix(in srgb,var(--cc) 50%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 35%,#1b2438),#0c1220)}
+.cs.add{border-style:dashed;border-bottom-style:dashed;opacity:.8;align-items:center}
+.csn{font:900 italic 18px 'Titillium Web';line-height:1}.csm{font:700 12px 'Titillium Web';opacity:.85;white-space:nowrap}
+.tw-car{font:600 12px 'Titillium Web';color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+body.hudon .top,body.hudon .bnav{display:none}body.hudon{padding-bottom:0;background:#000}body.hudon main{max-width:none;padding:8px 10px}body.hudon .bgfx{display:none}
+.hud{min-height:calc(100vh - 16px);display:flex;flex-direction:column;gap:10px}
+.hud-top{display:flex;align-items:center;gap:8px;font-size:18px;padding:8px 10px;border-radius:10px;background:#11151d;border-left:6px solid var(--cc)}
+.hud-car{color:var(--mu);font-weight:700;font-size:14px}.hud-lap{font:700 14px 'JetBrains Mono';letter-spacing:.1em}.hud-lap b{font-size:22px;color:#fff}
+.hud-main{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.hud-time{font:700 clamp(62px,19vw,170px)/1 'JetBrains Mono',monospace;text-align:center;letter-spacing:-.03em}
+.hud-delta{font:800 clamp(38px,12vw,96px)/1.1 'JetBrains Mono',monospace;text-align:center;border-radius:14px;padding:8px;min-height:1.3em;background:#11151d}
+.hud-delta.grn{background:#0f6e35;color:#fff!important}.hud-delta.red{background:#9b1028;color:#fff!important}
+.hud-spd{text-align:center;font:700 clamp(64px,20vw,170px)/1 'JetBrains Mono',monospace;color:#fff}.hud-spd small{display:block;font-size:16px;letter-spacing:.3em;color:var(--mu);margin-top:4px}
+.hud-lb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hud-lb>div{background:#11151d;border-radius:10px;padding:10px;text-align:center}.hud-lb .v{font:700 clamp(24px,7vw,44px) 'JetBrains Mono',monospace}
+.hud-secs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.hud-secs .tchip{font-size:18px;padding:6px 14px;min-width:0}
+.hud-map{background:radial-gradient(130% 90% at 50% 25%,#434957,#1b1e25 72%);border-radius:10px}.hud-map .tk{max-height:32vh}
+.hud-btns{display:flex;gap:8px;align-items:center;padding-bottom:6px}
+@media (orientation:landscape) and (max-height:600px){.hud-main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}.hud-time{font-size:clamp(54px,11vw,140px)}.hud-spd{font-size:clamp(54px,11vw,140px)}.hud-delta{font-size:clamp(30px,6vw,70px)}}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -333,11 +355,18 @@ function deepMerge(t,s){for(const k in s){const v=s[k];if(v&&typeof v==='object'
 function buzz(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 
 /* ---------- state & store ---------- */
-const COLS=['circuits','events','sessions','costs','photos'];
-const S={circuits:[],events:[],sessions:[],costs:[],photos:[]};
+const COLS=['circuits','events','sessions','costs','photos','cars'];
+const S={circuits:[],events:[],sessions:[],costs:[],photos:[],cars:[]};
 let CFG=null,db=null,canWrite=true,USER=null;const canUpload=()=>!!(db&&USER);
 const DEF_CFG={car:'Beemerfun',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
 const carName=()=>{const c=(cfg().car||'').trim();return !c||/^bmw\s*e36(\s*sedan)?$/i.test(c)?'Beemerfun':c};
+const DEFCAR='beemerfun';
+const carsList=()=>S.cars&&S.cars.length?S.cars.slice().sort((a,b)=>(a.order||0)-(b.order||0)||(a.name||'').localeCompare(b.name||'')):[{id:DEFCAR,name:carName(),number:'36',color:'#5b3df5',virtual:true}];
+const carById=id=>carsList().find(c=>c.id===(id||DEFCAR))||{id:id||DEFCAR,name:'?',number:'',color:'#888'};
+const myCar=()=>{const id=lsGet('e36tc_car',null);return carsList().some(c=>c.id===id)?id:carsList()[0].id};
+const carOpts=()=>carsList().map(c=>[c.id,c.name+(c.number?' #'+c.number:'')]);
+const carTag=id=>{const c=carById(id);return `<span class="ctag" style="--cc:${esc(c.color||'#888')}">${esc(c.name)}${c.number?' #'+esc(c.number):''}</span>`};
+function ensureCar(){if(S.cars.length)return;const b={name:carName(),number:'36',color:'#5b3df5',photoId:(cfg().carPhotoId||''),order:0};if(db)db.collection('cars').doc(DEFCAR).set({...b,updatedAt:Date.now()}).catch(()=>{});else{S.cars.push({...b,id:DEFCAR});saveLocal()}}
 const cfg=()=>CFG&&CFG.drivers?CFG:DEF_CFG;
 const drivers=()=>cfg().drivers;
 const drv=id=>drivers().find(d=>d.id===id)||{id,name:'?',color:'#666'};
@@ -365,7 +394,7 @@ function startSync(){
   unsubs.forEach(u=>u());unsubs=[];COLS.forEach(c=>S[c]=[]);CFG=null;setStatus('sync');render();
   const need=COLS.length+1,got=new Set();let seeded=false;
   const timer=setTimeout(()=>{if(got.size<need)setStatus('slow')},10000);
-  const mark=(k,m)=>{if(m&&!m.fromCache){got.add(k);if(got.size>=need){clearTimeout(timer);setStatus('online');if(!S.circuits.length&&!seeded){seeded=true;seedCircuits()}}}};
+  const mark=(k,m)=>{if(m&&!m.fromCache){got.add(k);if(got.size>=need){clearTimeout(timer);setStatus('online');if(!S.circuits.length&&!seeded){seeded=true;seedCircuits()}if(!S.cars.length)ensureCar()}}};
   const fail=e=>{clearTimeout(timer);setStatus('err');dbErr(e)};
   COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},snap=>{S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));mark(c,snap.metadata);render()},fail)));
   liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
@@ -374,7 +403,7 @@ function startSync(){
 function loginScreen(msg){$('#view').innerHTML=`<div class="gl hero2 noimg" style="margin-top:10px"></div><div class="gl" style="padding:26px 20px;margin-top:-60px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
 async function init(){
   const C=window.FIREBASE_CONFIG;
-  if(!(window.firebase&&C&&C.apiKey)){loadLocal();setStatus('local');route();if(!S.circuits.length)seedCircuits();return}
+  if(!(window.firebase&&C&&C.apiKey)){loadLocal();setStatus('local');ensureCar();route();if(!S.circuits.length)seedCircuits();return}
   firebase.initializeApp(C);db=firebase.firestore();
   try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
   const auth=firebase.auth();
@@ -387,8 +416,8 @@ const VIEWS={garage:vGarage,agenda:vAgenda,timing:vTiming,circuits:vCircuits,cos
 let cur='garage';
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'garage';document.querySelectorAll('.bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(cur==='costs'?'garage':cur)));render();const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-function render(){if(db&&!USER)return;clearTimeout(render._a);render._a=setTimeout(checkAchievements,800);const el=$('#view');el.innerHTML=VIEWS[cur]();afterRender()}
-function afterRender(){if(cur==='timing'&&tsub==='live'){setGauge(LV?LV.v||0:0,LV?LV.ag||0:0,240);lvCars()}if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
+function render(){if(db&&!USER)return;document.body.classList.toggle('hudon',cur==='timing'&&tsub==='live'&&!!LV&&!!LV.running);clearTimeout(render._a);render._a=setTimeout(checkAchievements,800);const el=$('#view');el.innerHTML=VIEWS[cur]();afterRender()}
+function afterRender(){if(cur==='timing'&&tsub==='pits'){setGauge(PSV,0,240);lvCars();if(!ptRaf)ptRaf=requestAnimationFrame(pitTick)}if(cur==='timing'&&tsub==='live'){setGauge(LV?LV.v||0:0,LV?LV.ag||0:0,240);lvCars()}if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
 
 /* ---------- options ---------- */
 const cOpts=(empty='— kies circuit —')=>[['',empty],...S.circuits.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name])];
@@ -398,8 +427,8 @@ const opts=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===
 const chip=id=>{const d=drv(id);return `<span class="chip"><i style="background:${esc(d.color)}"></i>${esc(d.name)}</span>`};
 
 /* ---------- lap stats ---------- */
-function allLaps(){const o=[];S.sessions.forEach(s=>(s.laps||[]).forEach((l,i)=>{if(l&&l.t>0&&!l.x)o.push({...l,i,sid:s.id,driverId:s.driverId,circuitId:s.circuitId,date:s.date})}));return o}
-function pb(cid,did){let b=null;allLaps().forEach(l=>{if(l.circuitId===cid&&(!did||l.driverId===did)&&(!b||l.t<b.t))b=l});return b}
+function allLaps(){const o=[];S.sessions.forEach(s=>(s.laps||[]).forEach((l,i)=>{if(l&&l.t>0&&!l.x)o.push({...l,i,sid:s.id,driverId:s.driverId,carId:s.carId||DEFCAR,circuitId:s.circuitId,date:s.date})}));return o}
+function pb(cid,did,car){let b=null;allLaps().forEach(l=>{if(l.circuitId===cid&&(!did||l.driverId===did)&&(!car||l.carId===car)&&(!b||l.t<b.t))b=l});return b}
 
 /* ---------- modal ---------- */
 function openModal(html,mount){$('#md').innerHTML='<button class="mx" data-act="close">×</button>'+html;$('#ov').classList.add('on');if(mount)requestAnimationFrame(mount)}
@@ -426,10 +455,12 @@ function vGarage(){
   const km=laps.reduce((a,l)=>a+(+((circ(l.circuitId)||{}).lengthKm)||0),0);
   const top=S.sessions.reduce((a,s)=>Math.max(a,+s.topSpeed||0),0);
   const t=today();const next=S.events.filter(e=>(e.date||'')>=t&&e.status!=='geannuleerd').sort((a,b)=>a.date.localeCompare(b.date))[0];
-  const cp=cfg().carPhotoId&&phById(cfg().carPhotoId)?cfg().carPhotoId:null;
-  let h=`<div class="gl hero2 ${cp?'':'noimg'}" ${cp?`style="background-image:url('${esc(phSrc(phById(cp)))}')"`:''}>${canUpload()?`<div class="file icb uplbtn">📷 ${cp?'Foto wijzigen':'Foto van de auto'}<input type="file" accept="image/*" data-ch="carphoto"></div>`:''}
-   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. 36</div><div class="car">${esc(carName())}</div>
-   <div class="row" style="margin-top:10px"><button class="icb" data-act="settings">⚙ Instellingen</button></div></div>
+  const car=carById(myCar());const cpid=car.photoId&&phById(car.photoId)?car.photoId:(car.id===DEFCAR&&cfg().carPhotoId&&phById(cfg().carPhotoId)?cfg().carPhotoId:null);const sp=car.specs||{};
+  let h=`<div class="gl hero2 ${cpid?'':(car.id===DEFCAR?'noimg':'noimg2')}" style="${cpid?`background-image:url('${esc(phSrc(phById(cpid)))}');`:''}--cc:${esc(car.color||'#2a7bff')}">${canUpload()?`<div class="file icb uplbtn">📷 ${cpid?'Foto wijzigen':'Foto van de auto'}<input type="file" accept="image/*" data-ch="carphoto" data-id="${esc(car.id)}"></div>`:''}
+   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. ${esc(car.number||'–')}</div><div class="car">${esc(car.name)}</div>
+   <div class="mu" style="color:#dbe9ff;text-shadow:0 1px 2px #000">${[car.model,sp.pk?sp.pk+' pk':'',sp.kg?sp.kg+' kg':'',sp.banden].filter(Boolean).map(esc).join(' · ')}</div>
+   <div class="row" style="margin-top:10px"><button class="icb" data-act="car-edit" data-id="${esc(car.id)}">✎ Auto</button><button class="icb" data-act="settings">⚙ Instellingen</button></div></div>
+   <div class="carsel">${carsList().map(c=>`<button class="cs ${c.id===car.id?'on':''}" data-act="car-pick" data-id="${esc(c.id)}" style="--cc:${esc(c.color||'#2a7bff')}"><span class="csn">${c.number?'#'+esc(c.number):'—'}</span><span class="csm">${esc(c.name)}</span></button>`).join('')}<button class="cs add" data-act="car-new"><span class="csn">＋</span><span class="csm">Auto</span></button></div>
    <h2 class="st">Kies je rijder</h2><div class="pcards">${drivers().map(d=>playerCard(d,me)).join('')}</div>
    <div class="gmenu">
     <a class="gt big" href="#timing" data-act="go-race"><span class="gi">🏁</span><span class="gn">Race</span><span class="gs">Live GPS-timing</span></a>
@@ -503,7 +534,7 @@ function circuitForm(c){const isNew=!c;c=c||{};
 function circuitOpen(id){const c=circ(id);if(!c)return;
   const ss=S.sessions.filter(s=>s.circuitId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const all=pb(id);
-  const lb=drivers().map(d=>({d,p:pb(id,d.id),n:allLaps().filter(l=>l.circuitId===id&&l.driverId===d.id).length})).sort((a,b)=>(a.p?a.p.t:1e12)-(b.p?b.p.t:1e12));
+  const combos=[];drivers().forEach(d=>{const cs=[...new Set(allLaps().filter(l=>l.circuitId===id&&l.driverId===d.id).map(l=>l.carId))];(cs.length?cs:[null]).forEach(car=>combos.push({d,car,p:pb(id,d.id,car||undefined),n:allLaps().filter(l=>l.circuitId===id&&l.driverId===d.id&&(!car||l.carId===car)).length}))});const lb=combos.sort((a,b)=>(a.p?a.p.t:1e12)-(b.p?b.p.t:1e12));
   // theoretical best per driver using sectors
   const theo=did=>{const L=allLaps().filter(l=>l.circuitId===id&&l.driverId===did&&l.s&&l.s.length);if(!L.length)return null;const n=L[0].s.length;const ok=L.filter(l=>l.s.length===n);const b=[];for(let i=0;i<n;i++)b.push(Math.min(...ok.map(l=>l.s[i])));return b.reduce((a,x)=>a+x,0)};
   const ev=S.events.filter(e=>e.circuitId===id).sort((a,b)=>b.date.localeCompare(a.date));
@@ -516,7 +547,7 @@ function circuitOpen(id){const c=circ(id);if(!c)return;
    ${cv?`<div class="gl" style="height:150px;background:url('${esc(cv)}') center/cover;margin-bottom:12px"></div>`:''}
    ${canUpload()?`<div class="row" style="margin-bottom:12px"><div class="file btn sm">📷 ${c.coverId?'Coverfoto wijzigen':'Coverfoto toevoegen'}<input type="file" accept="image/*" data-ch="cover" data-id="${id}"></div></div>`:''}
    <div class="lbl" style="margin-bottom:6px">Leaderboard</div><div class="tw"><table class="t"><tr><th>#</th><th>Rijder</th><th>Beste</th><th>Gap</th><th>Theor.</th><th>Ronden</th></tr>
-   ${lb.map((r,i)=>{const th=theo(r.d.id);return `<tr><td class="mono">${i+1}</td><td>${chip(r.d.id)}</td><td class="mono ${i===0&&r.p?'gold':''}">${r.p?fmtT(r.p.t):'–'}</td><td class="mono mu">${r.p&&all&&i?fmtD(r.p.t-all.t):''}</td><td class="mono pur">${th?fmtT(th):''}</td><td class="mono">${r.n}</td></tr>`}).join('')}</table></div>
+   ${lb.map((r,i)=>{const th=theo(r.d.id);return `<tr><td class="mono">${i+1}</td><td>${chip(r.d.id)}${r.car&&carsList().length>1?'<div style="margin-top:3px">'+carTag(r.car)+'</div>':''}</td><td class="mono ${i===0&&r.p?'gold':''}">${r.p?fmtT(r.p.t):'–'}</td><td class="mono mu">${r.p&&all&&i?fmtD(r.p.t-all.t):''}</td><td class="mono pur">${th?fmtT(th):''}</td><td class="mono">${r.n}</td></tr>`}).join('')}</table></div>
    ${c.notes?`<div class="pn" style="margin-top:12px;white-space:pre-wrap">${esc(c.notes)}</div>`:''}
    <div class="lbl" style="margin:14px 0 6px">GPS-timing</div><div class="hint">${c.finish?`Finishlijn ingesteld${(c.sectors||[]).length?' + '+c.sectors.length+' sectorpunten':''}.`:'Nog geen finishlijn. Die stel je in door een GPX te importeren in <b>Timing → GPS-import</b> en op de lijn te tikken.'}</div>
    ${c.finish?`<div class="row" style="margin-top:6px"><button class="icb" data-act="c-clrsec" data-id="${id}">Sectoren wissen</button><button class="icb" data-act="c-clrfin" data-id="${id}">Finish + sectoren wissen</button></div>`:''}
@@ -532,9 +563,10 @@ let TS=lsGet('e36tc_tsetup',{});
 let raf=null;
 const saveT=()=>lsSet('e36tc_timer',T);
 function tick(){raf=null;if(cur!=='timing'||tsub!=='stopwatch'||!T.running)return;const now=Date.now();const a=document.getElementById('tm-cur');if(a)a.textContent=fmtT(now-T.lapStart);const b=document.getElementById('tm-sec');if(b)b.textContent=fmtS(now-T.secStart);raf=requestAnimationFrame(tick)}
-function vTiming(){
-  let h=`<h1 class="vt">Timing</h1><div class="seg"><button class="${tsub==='live'?'on':''}" data-act="t-sub" data-s="live">● Live GPS</button><button class="${tsub==='stopwatch'?'on':''}" data-act="t-sub" data-s="stopwatch">Stopwatch</button><button class="${tsub==='gps'?'on':''}" data-act="t-sub" data-s="gps">GPS-import</button><button class="${tsub==='sessions'?'on':''}" data-act="t-sub" data-s="sessions">Sessies</button></div>`;
-  if(tsub==='live')h+=liveView();else if(tsub==='stopwatch')h+=swView();else if(tsub==='gps')h+=gpsView();else h+=sessView();return h}
+function vTiming(){if(tsub==='live'&&LV&&LV.running)return hudView();
+  const T5=[['live','🚗 In de auto'],['pits','🧰 Pits'],['stopwatch','Stopwatch'],['gps','GPX'],['sessions','Sessies']];
+  let h=`<h1 class="vt">Race</h1><div class="seg">${T5.map(([k,l])=>`<button class="${tsub===k?'on':''}" data-act="t-sub" data-s="${k}">${l}</button>`).join('')}</div>`;
+  if(tsub==='live')h+=liveView();else if(tsub==='pits')h+=pitsView();else if(tsub==='stopwatch')h+=swView();else if(tsub==='gps')h+=gpsView();else h+=sessView();return h}
 function swView(){
   if(!T.running){const me=getMe();const td=S.events.find(e=>e.date===today());
     const dId=TS.driverId||me,cId=TS.circuitId||(td&&td.circuitId)||'',eId=TS.eventId||(td&&td.id)||'';
@@ -557,13 +589,13 @@ function swView(){
    <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="t-cancel">Annuleer</button><span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="t-stop">■ Stop &amp; opslaan</button></div></div>
    ${T.laps.length?`<div class="pn tw"><table class="t"><tr><th>#</th><th>Tijd</th><th>Δ</th><th>Sectoren</th><th></th></tr>${T.laps.map((l,i)=>`<tr class="${l.x?'inv':''}"><td class="mono">${i+1}</td><td class="mono ${!l.x&&l.t===best?'gold':''}">${fmtT(l.t)}</td><td class="mono mu">${!l.x&&best!=null&&l.t!==best?fmtD(l.t-best):''}</td><td class="mono mu" style="font-size:12px">${(l.s||[]).map((s,j)=>`<span class="${!l.x&&s===bs[j]?'pur':''}">${fmtS(s)}</span>`).join(' · ')}</td><td><button class="icb" data-act="t-x" data-i="${i}">${l.x?'↺':'✕'}</button></td></tr>`).reverse().join('')}</table></div>`:''}`}
 function manualForm(){const td=S.events.find(e=>e.date===today());
-  openForm({title:'Ronden invoeren',values:{driverId:getMe(),circuitId:TS.circuitId||(td&&td.circuitId)||'',eventId:td?td.id:'',date:today()},required:['circuitId','times'],fields:[
-   {k:'driverId',label:'Rijder',type:'select',options:dOpts(),half:1},{k:'date',label:'Datum',type:'date',half:1},
-   {k:'circuitId',label:'Circuit',type:'select',options:cOpts(),half:1},{k:'eventId',label:'Trackday',type:'select',options:eOpts(),half:1},
+  openForm({title:'Ronden invoeren',values:{driverId:getMe(),carId:myCar(),circuitId:TS.circuitId||(td&&td.circuitId)||'',eventId:td?td.id:'',date:today()},required:['circuitId','times'],fields:[
+   {k:'driverId',label:'Rijder',type:'select',options:dOpts(),half:1},{k:'carId',label:'Auto',type:'select',options:carOpts(),half:1},{k:'date',label:'Datum',type:'date',half:1},
+   {k:'circuitId',label:'Circuit',type:'select',options:cOpts(),half:1},{k:'eventId',label:'Trackday',type:'select',options:eOpts()},
    {k:'times',label:'Rondetijden (één per lijn of komma)',type:'textarea',rows:5,ph:'2:31.420\n2:28.910\n2:27.655'},
    {k:'topSpeed',label:'Topsnelheid (km/u, optioneel)',type:'number',half:1},{k:'notes',label:'Notities',half:1}],
    onSave:v=>{const laps=v.times.split(/[\n,;]+/).map(parseT).filter(x=>x>0).map(t=>({t,s:[]}));if(!laps.length){toast('Geen geldige tijden gevonden (formaat m:ss.000)');return}
-    put('sessions',uid(),{date:v.date,driverId:v.driverId,circuitId:v.circuitId,eventId:v.eventId,source:'manual',laps,topSpeed:v.topSpeed||null,notes:v.notes});toast(laps.length+' ronden opgeslagen')}})}
+    put('sessions',uid(),{date:v.date,carId:v.carId||myCar(),driverId:v.driverId,circuitId:v.circuitId,eventId:v.eventId,source:'manual',laps,topSpeed:v.topSpeed||null,notes:v.notes});toast(laps.length+' ronden opgeslagen')}})}
 
 /* ===== GAME LAYER ===== */
 const RANKS=[[1,'Rookie'],[3,'Clubman'],[6,'Pro'],[10,'Ace'],[15,'Legend']];
@@ -614,14 +646,14 @@ const rSeen=()=>lsGet('e36tc_rseen',0);
 function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));
   const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen)radioRender()},()=>{})}
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
-function radioIncoming(m){if(Date.now()-m.t>120000)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
+function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
   sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
   d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
   d.onclick=()=>{d.remove();openRadio()};document.body.appendChild(d);setTimeout(()=>d.remove(),m.type==='pit'?9000:6000);
   if(m.type==='voice'&&m.audio){try{const a=new Audio(m.audio);a.play().catch(()=>{})}catch(e){}}}
-async function radioSend(type,text,audio){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now()};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
+async function radioSend(type,text,audio,to){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now(),to:to||'all'};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
 function radioRender(){const box=$('#radlist');if(!box)return;box.innerHTML=RADIO.slice().reverse().map(m=>{const mine=m.dev===DEV;const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
+  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b>${m.to&&m.to!=='all'?`<span class="mu" style="font-size:11px">→ ${esc(liveLabel(m.to))}</span>`:''}<span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
 function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="live">Team Radio<i></i></span><span class="sp"></span><span class="mono" style="font-size:12px">als ${esc(drvCode(getMe()))}</span></div>
   <div id="radlist" class="radlist"></div>
   <div class="lbl" style="margin:10px 0 6px">Pitbord</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}">${esc(p)}</button>`).join('')}</div>
@@ -669,13 +701,58 @@ function setGauge(v,acc,max){const e=id=>document.getElementById(id);const sp=e(
 /* ---- multi-car live sharing ---- */
 const DEV=lsGet('e36tc_dev',null)||(()=>{const d=uid();lsSet('e36tc_dev',d);return d})();
 let LIVEC=[],liveUnsub=null;
-function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(cur==='timing'&&tsub==='live'){if(!LV||!LV.running)render();else lvCars()}},()=>{})}
+function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(cur==='timing'&&(tsub==='live'||tsub==='pits')){if(tsub==='pits'||!LV||!LV.running)render();else lvCars()}},()=>{})}
 const liveActive=()=>LIVEC.filter(x=>x.id!==DEV&&Date.now()-(x.updatedAt||0)<45000);
 function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now();if(!force&&n-(L.pubT||0)<((L.v||0)<15?30000:3000))return;L.pubT=n;const v=L.laps.filter(l=>!l.x);
-  db.collection('live').doc(DEV).set({driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
+  db.collection('live').doc(DEV).set({dev:DEV,carId:L.carId||myCar(),driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
 function lvUnpublish(){if(db)db.collection('live').doc(DEV).delete().catch(()=>{})}
 function carLapNow(x){return x.lapStartAgo==null?null:x.lapStartAgo+(Date.now()-x.updatedAt)}
 function towerHTML(rows){return `<div class="tower">${rows.map((r,i)=>`<div class="tw-r ${r.me?'me':''}"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(r.color)}"></span><span class="tw-c">${esc(r.code)}</span><span class="tw-l">${r.lap?'L'+r.lap:''}</span><span class="sp"></span><span class="tw-t ${r.cls||''}">${r.txt!=null?esc(r.txt):r.t!=null?fmtT(r.t):'–'}</span></div>`).join('')}</div>`}
+/* ===== CARS / HUD / PITS ===== */
+function carForm(c){const isNew=!c;c=c||{color:'#2a7bff'};const sp=c.specs||{};
+  openForm({title:isNew?'Nieuwe auto':'Auto bewerken',values:{...c,pk:sp.pk,kg:sp.kg,banden:sp.banden},required:['name'],fields:[
+   {k:'name',label:'Naam',ph:'bv. Beemerfun'},{k:'number',label:'Startnummer',half:1},{k:'color',label:'Kleur op kaart',type:'color',half:1},
+   {k:'model',label:'Model',ph:'bv. BMW E36 328i',half:1},{k:'owner',label:'Eigenaar',type:'select',options:[['','—'],...dOpts()],half:1},
+   {k:'pk',label:'Vermogen (pk)',type:'number',half:1},{k:'kg',label:'Gewicht (kg)',type:'number',half:1},{k:'banden',label:'Banden'},{k:'notes',label:'Notities (setup, bandendruk…)',type:'textarea',rows:2}],
+   onSave:v=>{const id=isNew?uid():c.id;put('cars',id,{name:v.name,number:v.number,color:v.color||'#2a7bff',model:v.model,owner:v.owner,notes:v.notes,specs:{pk:v.pk,kg:v.kg,banden:v.banden},order:c.order??S.cars.length,photoId:c.photoId||(id===DEFCAR?(cfg().carPhotoId||''):'')});lsSet('e36tc_car',id)},
+   onDelete:isNew||carsList().length<2?null:()=>{del('cars',c.id);lsSet('e36tc_car',null)}})}
+function liveLabel(dev){const x=LIVEC.find(y=>y.dev===dev||y.id===dev);return x?drvCode(x.driverId)+' · '+carById(x.carId).name:'één auto'}
+function pitsHint(){const n=liveActive().length;return n?`<div class="pn click" data-act="t-sub" data-s="pits" style="border-color:#3ddc84"><b>🧰 ${n} auto${n>1?"'s":''} live op de baan</b><div class="mu">Tik om mee te kijken in de Pits.</div></div>`:''}
+let hudMap=lsGet('e36tc_hudmap',false);
+function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carId);const v=L.laps.filter(l=>!l.x);const best=v.length?Math.min(...v.map(l=>l.t)):null;const last=L.laps[L.laps.length-1];const d=lvDelta();const a=L.acc||99;
+  const B=secBests(L.circuitId,L.driverId,L.laps);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;
+  let map='';LVT=null;if(hudMap){const lb=liveBase(L,c);const tr=lb?makeTracker(c,lb.base,{id:'lvt',prog:lb.geo,geo:lb.geo,open:lb.open,cornersOK:lb.cornersOK}):null;if(tr){LVT={...tr,place:lb.geo?tr.place:null};map=`<div class="hud-map">${tr.svg}</div>`}}
+  return `<div class="hud" style="--cc:${esc(car.color||'#2a7bff')}">
+   <div class="hud-top"><span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span><b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span><span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
+   ${L.lapStart==null?`<div class="lvmsg">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn op dit circuit'}</div>`:''}
+   ${!L.gate?`<button class="btn pri big" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
+   <div class="hud-main"><div class="hud-l"><div id="lv-time" class="hud-time">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div><div id="lv-delta" data-base="hud-delta" class="hud-delta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div></div>
+    <div class="hud-r"><div class="hud-spd"><span id="lv-spd">${Math.round(L.v||0)}</span><small>KM/U</small></div></div></div>
+   <div class="hud-lb"><div><div class="lbl">Laatste</div><div class="v ${last&&!last.x&&last.t===best?'pur':''}">${last?fmtT(last.t):'–'}</div></div><div><div class="lbl">Beste</div><div class="v grn">${best!=null?fmtT(best):'–'}</div></div></div>
+   ${nS?`<div class="hud-secs">${Array.from({length:nS},(_,i)=>{const t=L.cur[i];return `<span class="tchip ${secCls(B,i,t)}">S${i+1} ${t!=null?fmtS(t):'·'}</span>`}).join('')}</div>`:''}
+   ${map}
+   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><button class="btn sm" data-act="radio">📻 Radio</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
+let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
+function pitTick(){if(!(cur==='timing'&&tsub==='pits')){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
+function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
+function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto's die live rijden, met kaart, posities en telemetrie. Dat werkt in de online versie (GitHub) waar jullie ingelogd zijn.</div>`;
+  const act=pitCars();if(!act.length){LVT=null;return `<div class="pn empty"><b>Nog geen auto's op de baan</b>Start op de gsm in elke auto <b>🚗 In de auto</b>. Ze verschijnen hier automatisch.</div>`}
+  const circs=[...new Set(act.map(x=>x.circuitId||''))];if(pitCirc==null||!circs.includes(pitCirc))pitCirc=circs[0];
+  const here=act.filter(x=>(x.circuitId||'')===pitCirc);const c=circ(pitCirc);
+  const tr=geoOK(c)?makeTracker(c,llList(c.outline),{id:'lvt',geo:true}):null;LVT=tr;
+  const sorted=here.slice().sort((a,b)=>(a.best??1e12)-(b.best??1e12));const key=x=>x.dev||x.id;if(!PSEL||!here.some(x=>key(x)===PSEL))PSEL=key(sorted[0]);
+  const sel=here.find(x=>key(x)===PSEL);const bests=here.filter(x=>x.best!=null).map(x=>x.best);const bestAll=bests.length?Math.min(...bests):null;
+  const B=secBests(pitCirc,sel.driverId,[]);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;const car=carById(sel.carId);PSV=sel.v||0;
+  return `${circs.length>1?`<div class="seg">${circs.map(id=>`<button class="${id===pitCirc?'on':''}" data-act="pit-c" data-id="${esc(id)}">${esc(id&&circ(id)?titles(circ(id))[1]:'Onbekend')}</button>`).join('')}</div>`:''}
+   <div class="f1bar"><span class="live">Pits<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'Circuit?')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?"'s":''}</span></div>
+   <div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div>
+   <div class="tower">${sorted.map((x,i)=>{const cr=carById(x.carId);return `<div class="tw-r ${key(x)===PSEL?'me':''}" data-act="psel" data-dev="${esc(key(x))}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span><span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span></div>`}).join('')}</div>
+   <div class="f1tel"><div class="row"><span class="tw-b" style="background:${esc(car.color)};height:22px"></span><b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><span class="lbl">Lap</span><b class="mono" style="font-size:20px">${sel.lap||'–'}</b></div>
+    <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div class="gspd">${sel.v||0}</div><div class="gunit">KM/U</div><div class="gtime" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</div></div></div>
+    ${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div class="srow"><span>Sector ${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):''}</span></div>`}).join('')}
+    <div class="srow"><span>Laatste ronde</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div>
+    <div class="lbl" style="margin:12px 0 6px">Pitbord naar ${esc(drvCode(sel.driverId))} · ${esc(car.name)}</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}" data-to="${esc(PSEL)}">${esc(p)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="radio">📻 Team Radio (iedereen)</button></div></div>`}
 /* ---- LIVE GPS ---- */
 let LV=lsGet('e36tc_live',null);if(LV){LV.running=false;LV.watch=null}
 let lvRaf=null,lvWake=null;
@@ -716,7 +793,7 @@ function lvDelta(){const L=LV;if(!L||!L.ref||L.ref.length<2||L.lapStart==null||!
 function lvUpdate(){if(cur!=='timing'||tsub!=='live'||!LV)return;const e=id=>document.getElementById(id);const L=LV;
   if(e('lv-spd'))e('lv-spd').textContent=Math.round(L.v||0);
   if(e('lv-acc')){const a=L.acc||99;e('lv-acc').textContent='GPS ±'+Math.round(a)+' m';e('lv-acc').className='lvacc '+(a<8?'ok':a<20?'mid':'bad')}
-  const d=lvDelta();if(e('lv-delta')){e('lv-delta').textContent=d==null?'':fmtD(d);e('lv-delta').className='gdelta '+(d==null?'':d<=0?'grn':'red')}
+  const d=lvDelta();if(e('lv-delta')){e('lv-delta').textContent=d==null?'':fmtD(d);e('lv-delta').className=(e('lv-delta').dataset.base||'gdelta')+' '+(d==null?'':d<=0?'grn':'red')}
   setGauge(L.v||0,L.ag||0,240);lvCars()}
 let LVT=null;
 function spectatorHTML(){const act=liveActive();if(!act.length){LVT=null;return db?'<div class="hint" style="margin-bottom:10px">Niemand rijdt op dit moment live. Zodra iemand Live GPS start, zie je hier alle auto\'s op de kaart.</div>':''}
@@ -725,8 +802,9 @@ function spectatorHTML(){const act=liveActive();if(!act.length){LVT=null;return 
   setTimeout(lvCars,0);
   return `<div class="f1bar"><span class="live">Live<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?'\'s':''}</span></div><div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div><div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}`}
 function lvCars(){const g=document.getElementById('lvt-cars');if(!g||!LVT||!LVT.place)return;let h='';
-  liveActive().filter(x=>!LV||!LV.circuitId||x.circuitId===LV.circuitId).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,drv(x.driverId).color,drvCode(x.driverId))});
-  if(LV&&LV.last){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,drv(LV.driverId).color,drvCode(LV.driverId),true)}g.innerHTML=h;
+  const multi=carsList().length>1;const col=x=>multi?carById(x.carId).color:drv(x.driverId).color;const lab=x=>drvCode(x.driverId)+(multi&&carById(x.carId).number?' #'+carById(x.carId).number:'');
+  liveActive().filter(x=>tsub==='pits'?(x.circuitId||'')===pitCirc:(!LV||!LV.circuitId||x.circuitId===LV.circuitId)).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,col(x),lab(x),tsub==='pits'&&(x.dev||x.id)===PSEL)});
+  if(LV&&LV.last&&(tsub!=='pits'||(LV.circuitId||'')===pitCirc)){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,col(LV),lab(LV),true)}g.innerHTML=h;
   const pl=document.getElementById('lvt-prog');if(pl&&LV&&LV.lapStart!=null){const F=LV.fixes.slice(Math.max(LV.lapIdx||0,LV.fixes.length-900));pl.setAttribute('points',F.map(f=>LVT.place(f[0],f[1]).map(v=>v.toFixed(1)).join(',')).join(' '))}}
 function liveBase(L,c){if(geoOK(c))return {base:llList(c.outline),geo:true};
   if(L&&L.laps.length){let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});if(bi>=0){const l=L.laps[bi];const F=L.fixes.slice(l.a,l.b+1);if(F.length>10)return {base:F.map(f=>({lat:f[0],lon:f[1]})),geo:true}}}
@@ -738,20 +816,20 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('beforeunload',e=>{if(LV&&LV.running){saveLV();e.preventDefault();e.returnValue=''}});
 function lvWatch(){if(!navigator.geolocation){toast('GPS niet beschikbaar op dit toestel');return}LV.running=true;LV.last=null;
   LV.watch=navigator.geolocation.watchPosition(lvFix,er=>{toast(er.code===1?'GPS-toestemming geweigerd – sta locatie toe voor deze site':'GPS: '+er.message)},{enableHighAccuracy:true,maximumAge:0,timeout:20000});lvWakeOn();render()}
-function lvStart(){const td=S.events.find(e=>e.date===today());LV={running:false,driverId:TS.driverId||getMe(),circuitId:TS.lvCircuitId||'',eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),fixes:[],laps:[],cur:[],trace:[],dist:0,lapDist:0,lapStart:null,secStart:null,gate:null,sgates:null,origin:null,last:null,ref:null};lvWatch()}
-function lvStopWatch(){lvUnpublish();if(LV&&LV.watch!=null)navigator.geolocation.clearWatch(LV.watch);if(LV){LV.watch=null;LV.running=false}try{lvWake&&lvWake.release()}catch(e){}lvWake=null}
+function lvStart(){const td=S.events.find(e=>e.date===today());LV={running:false,carId:TS.carId||myCar(),driverId:TS.driverId||getMe(),circuitId:TS.lvCircuitId||'',eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),fixes:[],laps:[],cur:[],trace:[],dist:0,lapDist:0,lapStart:null,secStart:null,gate:null,sgates:null,origin:null,last:null,ref:null};lvWatch()}
+function lvStopWatch(){lvUnpublish();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}if(LV&&LV.watch!=null)navigator.geolocation.clearWatch(LV.watch);if(LV){LV.watch=null;LV.running=false}try{lvWake&&lvWake.release()}catch(e){}lvWake=null}
 function lvSave(){const L=LV;lvStopWatch();const F=L.fixes;if(!L.laps.length&&F.length<20){LV=null;lsSet('e36tc_live',null);render();toast('Niets om op te slaan');return}
   const k=Math.max(1,Math.ceil(F.length/1500));const t0=F.length?F[0][3]:L.start;const tr=[];for(let i=0;i<F.length;i+=k){const f=F[i];tr.push(f[0],f[1],f[2],Math.round((f[3]-t0)/100)/10)}
   const n=tr.length/4;const laps=L.laps.map(l=>{const o={t:l.t,s:l.s,vmax:l.vmax,a:Math.min(n-1,Math.floor(l.a/k)),b:Math.min(n-1,Math.ceil(l.b/k))};if(l.x)o.x=true;return o});
   const top=Math.round(laps.filter(l=>!l.x).reduce((a,l)=>Math.max(a,l.vmax||0),0)||F.reduce((a,f)=>Math.max(a,f[2]),0));
   const cc=circ(L.circuitId);let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});
   if(cc&&!cc.outline&&bi>=0){const P=F.map(f=>({lat:f[0],lon:f[1]}));patch('circuits',cc.id,{outline:outlineFromLap(P,L.laps[bi]),outlineSrc:'gps'})}
-  put('sessions',uid(),{date:dLocal(t0),start:t0,circuitId:L.circuitId,driverId:L.driverId,eventId:L.eventId||'',source:'gps',file:'Live GPS',laps,topSpeed:top,trace:tr});
+  put('sessions',uid(),{date:dLocal(t0),start:t0,carId:L.carId||myCar(),circuitId:L.circuitId,driverId:L.driverId,eventId:L.eventId||'',source:'gps',file:'Live GPS',laps,topSpeed:top,trace:tr});
   LV=null;lsSet('e36tc_live',null);tsub='sessions';lsSet('e36tc_tsub',tsub);render();toast(laps.length+' ronden opgeslagen')}
 function liveView(){const L=LV;
   if(!L){const me=getMe();const td=S.events.find(e=>e.date===today());
-    return spectatorHTML()+`<div class="pn"><div class="lbl" style="margin-bottom:8px">Live GPS-laptimer</div><div class="form">
-     <div class="fld half"><label>Rijder</label><select data-ch="ts" data-k="driverId">${opts(dOpts(),TS.driverId||me)}</select></div>
+    return pitsHint()+`<div class="pn"><div class="lbl" style="margin-bottom:4px">Deze gsm rijdt mee in de auto</div><div class="hint" style="margin-bottom:10px">Elke auto zijn eigen gsm. Kies wie rijdt en met welke auto – zo weet iedereen in de Pits wie wie is.</div><div class="form">
+     <div class="fld half"><label>Rijder</label><select data-ch="ts" data-k="driverId">${opts(dOpts(),TS.driverId||me)}</select></div><div class="fld half"><label>Auto</label><select data-ch="ts" data-k="carId">${opts(carOpts(),TS.carId||myCar())}</select></div>
      <div class="fld half"><label>Circuit</label><select data-ch="ts" data-k="lvCircuitId">${opts(cOpts('Automatisch herkennen'),TS.lvCircuitId||'')}</select></div>
      <div class="fld"><label>Trackday</label><select data-ch="ts" data-k="eventId">${opts(eOpts(),TS.eventId||(td&&td.id)||'')}</select></div></div>
      <div style="margin-top:14px"><button class="btn pri big" data-act="lv-start">● Start GPS</button></div>
@@ -795,7 +873,7 @@ function btFrame(now){if(!BT)return;const g=document.getElementById('btk-cars');
 /* ---- sessions ---- */
 let sFilt={c:'',d:''};
 function sessRow(s){const v=(s.laps||[]).filter(l=>!l.x);const b=v.length?Math.min(...v.map(l=>l.t)):null;const c=circ(s.circuitId);const rec=b!=null&&pb(s.circuitId,s.driverId)&&pb(s.circuitId,s.driverId).t===b;
-  return `<div class="pn click" data-act="s-open" data-id="${s.id}" style="padding:11px 14px"><div class="row"><div><div style="font-weight:700">${esc(c?c.name:'?')} <span class="mu" style="font-weight:400">· ${esc(dfmt(s.date))}</span></div><div class="row" style="margin-top:4px">${chip(s.driverId)}<span class="mu">${v.length} ronden · ${{gps:'GPS',stopwatch:'Stopwatch',manual:'Handmatig'}[s.source]||''}${s.topSpeed?' · '+s.topSpeed+' km/u':''}</span></div></div><span class="sp"></span><div class="mono ${rec?'gold':''}" style="font-size:19px;font-weight:700">${b!=null?fmtT(b):'–'}</div></div></div>`}
+  return `<div class="pn click" data-act="s-open" data-id="${s.id}" style="padding:11px 14px"><div class="row"><div><div style="font-weight:700">${esc(c?c.name:'?')} <span class="mu" style="font-weight:400">· ${esc(dfmt(s.date))}</span></div><div class="row" style="margin-top:4px">${chip(s.driverId)}${carsList().length>1?carTag(s.carId):''}<span class="mu">${v.length} ronden · ${{gps:'GPS',stopwatch:'Stopwatch',manual:'Handmatig'}[s.source]||''}${s.topSpeed?' · '+s.topSpeed+' km/u':''}</span></div></div><span class="sp"></span><div class="mono ${rec?'gold':''}" style="font-size:19px;font-weight:700">${b!=null?fmtT(b):'–'}</div></div></div>`}
 function sessView(){let L=S.sessions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.updatedAt||0)-(a.updatedAt||0));
   if(sFilt.c)L=L.filter(s=>s.circuitId===sFilt.c);if(sFilt.d)L=L.filter(s=>s.driverId===sFilt.d);
   return `<div class="grid g2" style="margin-bottom:10px"><select data-ch="sf" data-k="c">${opts(cOpts('Alle circuits'),sFilt.c)}</select><select data-ch="sf" data-k="d">${opts([['','Alle rijders'],...dOpts()],sFilt.d)}</select></div>`+(L.length?L.map(sessRow).join(''):`<div class="pn empty"><b>Geen sessies</b></div>`)}
@@ -817,7 +895,7 @@ function sessOpen(id,sel){const s=S.sessions.find(x=>x.id===id);if(!s){closeModa
   hasTr?()=>{const P=traceFromFlat(s.trace);const sl=laps[sel],bl=laps[bi];const cc=circ(s.circuitId)||{};const proj=projector(P[0]);
     drawTrace(document.getElementById('s-trace'),P,{hl:sl&&sl.a!=null?[sl.a,sl.b]:null,finish:cc.finish&&proj(cc.finish),sectors:(cc.sectors||[]).map(proj)});
     const ser=[];if(bl&&bl.a!=null)ser.push({pts:lapPts(P,bl),color:'#f5c542',w:2});if(sl&&sl!==bl&&sl.a!=null)ser.push({pts:lapPts(P,sl),color:'#5fd0ff',w:1.6});drawSpeed(document.getElementById('s-speed'),ser)}:null)}
-function sessEdit(s){openForm({title:'Sessie bewerken',values:s,fields:[{k:'driverId',label:'Rijder',type:'select',options:dOpts(),half:1},{k:'date',label:'Datum',type:'date',half:1},{k:'circuitId',label:'Circuit',type:'select',options:cOpts(),half:1},{k:'eventId',label:'Trackday',type:'select',options:eOpts(),half:1},{k:'topSpeed',label:'Topsnelheid km/u',type:'number',half:1},{k:'notes',label:'Notities (banden, druk, weer…)',type:'textarea',rows:2}],
+function sessEdit(s){openForm({title:'Sessie bewerken',values:{...s,carId:s.carId||DEFCAR},fields:[{k:'driverId',label:'Rijder',type:'select',options:dOpts(),half:1},{k:'carId',label:'Auto',type:'select',options:carOpts(),half:1},{k:'date',label:'Datum',type:'date',half:1},{k:'circuitId',label:'Circuit',type:'select',options:cOpts(),half:1},{k:'eventId',label:'Trackday',type:'select',options:eOpts(),half:1},{k:'topSpeed',label:'Topsnelheid km/u',type:'number',half:1},{k:'notes',label:'Notities (banden, druk, weer…)',type:'textarea',rows:2}],
   onSave:v=>patch('sessions',s.id,v)})}
 
 /* ---- GPS ---- */
@@ -855,7 +933,7 @@ function gpsView(){
   const v=(laps||[]).filter(l=>!l.x);const best=v.length?Math.min(...v.map(l=>l.t)):null;const bs=[];v.forEach(l=>(l.s||[]).forEach((x,i)=>{if(bs[i]==null||x<bs[i])bs[i]=x}));
   const msg=!G.circuitId?'Kies eerst het circuit.':!c.finish?'Tik op de lijn op de plaats van de <b>start/finish</b>.':G.mode==='sector'?'Tik op de lijn om <b>sectorpunten</b> toe te voegen, in rijrichting.':(laps&&laps.length?laps.length+' ronden gedetecteerd. Tik op een ronde voor de snelheidsgrafiek.':'Geen ronden gevonden – staat de finish op de juiste plek?');
   return `<div class="pn"><div class="row"><div><div style="font-weight:700">${esc(G.name)}</div><div class="mu">${P.length} punten · ${Math.round(dur)} min · max ${vmax} km/u · ${(P[P.length-1].d/1000).toFixed(1)} km</div></div><span class="sp"></span><button class="icb" data-act="g-clear">✕ Sluiten</button></div>
-   <div class="form" style="margin-top:10px"><div class="fld half"><label>Circuit</label><select data-ch="g" data-k="circuitId">${opts(cOpts(),G.circuitId)}</select></div><div class="fld half"><label>Rijder</label><select data-ch="g" data-k="driverId">${opts(dOpts(),G.driverId)}</select></div><div class="fld"><label>Trackday</label><select data-ch="g" data-k="eventId">${opts(eOpts(),G.eventId)}</select></div></div></div>
+   <div class="form" style="margin-top:10px"><div class="fld half"><label>Circuit</label><select data-ch="g" data-k="circuitId">${opts(cOpts(),G.circuitId)}</select></div><div class="fld half"><label>Rijder</label><select data-ch="g" data-k="driverId">${opts(dOpts(),G.driverId)}</select></div><div class="fld half"><label>Auto</label><select data-ch="g" data-k="carId">${opts(carOpts(),G.carId||myCar())}</select></div><div class="fld"><label>Trackday</label><select data-ch="g" data-k="eventId">${opts(eOpts(),G.eventId)}</select></div></div></div>
    <div class="pn"><div class="row" style="margin-bottom:8px"><div class="seg" style="margin:0"><button class="${G.mode!=='sector'?'on':''}" data-act="g-mode" data-m="finish">Finish</button><button class="${G.mode==='sector'?'on':''}" data-act="g-mode" data-m="sector">+ Sector</button></div><span class="sp"></span>${laps&&laps.length?`<button class="icb" data-act="g-outline">Layout = beste ronde</button>`:''}${c&&(c.sectors||[]).length?`<button class="icb" data-act="c-clrsec" data-id="${c.id}">Sectoren wissen</button>`:''}</div>
    <div class="hint" style="margin-bottom:8px">${msg}</div>
    <canvas id="g-trace" style="height:330px;cursor:crosshair"></canvas>
@@ -879,7 +957,7 @@ function gpsSave(){const L=G.laps;if(!L||!L.length){toast('Nog geen ronden gedet
   const top=Math.round(L.filter(l=>!l.x).reduce((a,l)=>Math.max(a,l.vmax),0)||P.reduce((a,p)=>Math.max(a,p.v),0));
   const cc=circ(G.circuitId);let bi=-1;L.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L[bi].t))bi=i});
   if(cc&&!cc.outline&&bi>=0){patch('circuits',cc.id,{outline:outlineFromLap(P,L[bi]),outlineSrc:'gps'})}
-  put('sessions',uid(),{date:dLocal(t0),start:t0,circuitId:G.circuitId,driverId:G.driverId,eventId:G.eventId||'',source:'gps',file:G.name,laps,topSpeed:top,trace:tr});
+  put('sessions',uid(),{date:dLocal(t0),start:t0,carId:G.carId||myCar(),circuitId:G.circuitId,driverId:G.driverId,eventId:G.eventId||'',source:'gps',file:G.name,laps,topSpeed:top,trace:tr});
   G=null;tsub='sessions';lsSet('e36tc_tsub',tsub);render();toast('Sessie opgeslagen')}
 
 /* ---- track layout svg ---- */
@@ -934,7 +1012,7 @@ function costForm(c,pre){const isNew=!c;c=c||{date:today(),paidBy:getMe(),split:
   openForm({title:isNew?'Nieuwe kost':'Kost bewerken',values:c,required:['amount'],fields:[
    {k:'desc',label:'Omschrijving',ph:'bv. 2 nieuwe banden achter'},{k:'amount',label:'Bedrag (€)',type:'number',step:'0.01',half:1},{k:'date',label:'Datum',type:'date',half:1},
    {k:'category',label:'Categorie',type:'select',options:CATS.map(x=>[x,x]),half:1},{k:'paidBy',label:'Betaald door',type:'select',options:dOpts(),half:1},
-   {k:'split',label:'Verdelen over',type:'checks',options:dOpts()},{k:'eventId',label:'Trackday (optioneel)',type:'select',options:eOpts()}],
+   {k:'split',label:'Verdelen over',type:'checks',options:dOpts()},{k:'carId',label:'Auto (optioneel)',type:'select',options:[['','— gedeeld / club —'],...carOpts()]},{k:'eventId',label:'Trackday (optioneel)',type:'select',options:eOpts()}],
    onSave:v=>{if(!v.split.length)v.split=drivers().map(d=>d.id);if(isNew)put('costs',uid(),v);else{const o=clone(c);delete o.id;put('costs',c.id,{...o,...v})}},
    onDelete:isNew?null:()=>del('costs',c.id)})}
 
@@ -969,11 +1047,11 @@ function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform')
 const ACT={
  close:()=>closeModal(),
  radio:()=>openRadio(),
- 'r-pit':d=>radioSend('pit',d.t),
+ 'r-pit':d=>{radioSend('pit',d.t,null,d.to||'all');if(d.to)toast('Pitbord verstuurd naar '+liveLabel(d.to))},
  'r-mic':()=>radioMic(),
  profile:(d,t,e)=>{e.stopPropagation();profileOpen(d.d)},
  'go-sessions':()=>{tsub='sessions';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
- 'go-race':()=>{tsub='live';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
+ 'go-race':()=>{tsub=liveActive().length&&!(LV&&LV.running)?tsub:'live';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
  login:()=>doLogin(),
  logout:()=>ask('Uitloggen?').then(ok=>{if(ok){closeModal();firebase.auth().signOut()}}),
  seed:()=>seedCircuits(),
@@ -989,7 +1067,13 @@ const ACT={
  'c-edit':d=>circuitForm(circ(d.id)),
  'c-clrsec':d=>{patch('circuits',d.id,{sectors:[]});if(G)G.sel=null;if($('#ov').classList.contains('on'))setTimeout(()=>circuitOpen(d.id),150)},
  'c-clrfin':d=>ask('Finish en sectoren wissen?').then(ok=>{if(ok){patch('circuits',d.id,{finish:null,sectors:[]});setTimeout(()=>circuitOpen(d.id),150)}}),
- 'lv-start':()=>countdown(()=>lvStart()),
+ 'lv-start':()=>{try{const de=document.documentElement;if(de.requestFullscreen)de.requestFullscreen().catch(()=>{})}catch(e){}countdown(()=>lvStart())},
+ 'car-pick':d=>{sfx('click');lsSet('e36tc_car',d.id);TS.carId=d.id;lsSet('e36tc_tsetup',TS);render()},
+ 'car-new':()=>carForm(),
+ 'car-edit':d=>{const c=carById(d.id);carForm(S.cars.some(x=>x.id===c.id)?c:{...c,id:DEFCAR})},
+ 'hud-map':()=>{hudMap=!hudMap;lsSet('e36tc_hudmap',hudMap);render()},
+ psel:d=>{PSEL=d.dev;render()},
+ 'pit-c':d=>{pitCirc=d.id;PSEL=null;render()},
  battle:d=>battleOpen(d.id,ghostRunners(d.id),'Battle mode'),
  'bt-spd':d=>{if(BT)BT.x=+d.x;document.querySelectorAll('#bt-seg button').forEach(b=>b.classList.toggle('on',b.dataset.x===d.x))},
  replay:d=>{const s=S.sessions.find(x=>x.id===d.id);if(!s)return;const l=s.laps[+d.i];if(!l||l.a==null){toast('Kies eerst een geldige ronde');return}const rs=[];const r1=runnerFrom(s,l,drvCode(s.driverId),drv(s.driverId).color);if(r1)rs.push(r1);const g=ghostRunners(s.circuitId).sort((a,b)=>a.lapT-b.lapT)[0];if(g&&g.lapT!==l.t)rs.push({...g,code:'PB '+g.code,color:'#9aa3b5'});battleOpen(s.circuitId,rs,'Replay')},
@@ -1000,12 +1084,12 @@ const ACT={
  'lv-fin':()=>{const L=LV;if(!L||!L.last){toast('Nog geen GPS-positie');return}if(!L.circuitId){toast('Kies eerst een circuit (of rij dichter bij het circuit)');return}const ll={lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6)};patch('circuits',L.circuitId,{finish:ll});const g={x:L.last.x,y:L.last.y,n:null};if(L.prev){const m=Math.hypot(L.last.x-L.prev.x,L.last.y-L.prev.y);if(m>1)g.n={x:(L.last.x-L.prev.x)/m,y:(L.last.y-L.prev.y)/m}}L.gate=g;L.lapStart=null;lvFinish(L.last.t);toast('Finishlijn gezet – ronde 1 gestart')},
  'gpx-dl':d=>{const s=S.sessions.find(x=>x.id===d.id);if(s)sessGPX(s)},
  't-sub':d=>{tsub=d.s;lsSet('e36tc_tsub',tsub);render()},
- 't-start':()=>{const td=S.events.find(e=>e.date===today());const dId=TS.driverId||getMe(),cId=TS.circuitId||(td&&td.circuitId)||'',eId=TS.eventId||(td&&td.id)||'';if(!cId){toast('Kies een circuit');return}const n=Date.now();T={running:true,driverId:dId,circuitId:cId,eventId:eId,start:n,lapStart:n,secStart:n,cur:[],laps:[]};saveT();buzz();render()},
+ 't-start':()=>{const td=S.events.find(e=>e.date===today());const dId=TS.driverId||getMe(),cId=TS.circuitId||(td&&td.circuitId)||'',eId=TS.eventId||(td&&td.id)||'';if(!cId){toast('Kies een circuit');return}const n=Date.now();T={running:true,carId:TS.carId||myCar(),driverId:dId,circuitId:cId,eventId:eId,start:n,lapStart:n,secStart:n,cur:[],laps:[]};saveT();buzz();render()},
  't-sector':()=>{const n=Date.now();T.cur.push(n-T.secStart);T.secStart=n;saveT();buzz();render()},
  't-lap':()=>{const n=Date.now();const s=T.cur.length?[...T.cur,n-T.secStart]:[];T.laps.push({t:n-T.lapStart,s});T.lapStart=n;T.secStart=n;T.cur=[];saveT();buzz();render()},
  't-x':d=>{const l=T.laps[+d.i];if(l){if(l.x)delete l.x;else l.x=true;saveT();render()}},
  't-cancel':()=>ask('Sessie annuleren zonder opslaan?').then(ok=>{if(ok){T={running:false,laps:[],cur:[]};saveT();render()}}),
- 't-stop':()=>{if(!T.laps.length){T={running:false,laps:[],cur:[]};saveT();render();return}put('sessions',uid(),{date:dLocal(T.start),driverId:T.driverId,circuitId:T.circuitId,eventId:T.eventId||'',source:'stopwatch',laps:T.laps,topSpeed:null});toast(T.laps.length+' ronden opgeslagen');T={running:false,laps:[],cur:[]};saveT();render()},
+ 't-stop':()=>{if(!T.laps.length){T={running:false,laps:[],cur:[]};saveT();render();return}put('sessions',uid(),{date:dLocal(T.start),carId:T.carId||myCar(),driverId:T.driverId,circuitId:T.circuitId,eventId:T.eventId||'',source:'stopwatch',laps:T.laps,topSpeed:null});toast(T.laps.length+' ronden opgeslagen');T={running:false,laps:[],cur:[]};saveT();render()},
  't-manual':()=>{if(!S.circuits.length){toast('Voeg eerst een circuit toe');return}manualForm()},
  's-open':d=>sessOpen(d.id),
  's-sel':d=>sessOpen(d.id,+d.i),
@@ -1034,7 +1118,7 @@ document.addEventListener('change',async e=>{const t=e.target;const ch=t.dataset
   else if(ch==='g'){G[t.dataset.k]=t.value;if(t.dataset.k==='circuitId'){G.sel=null;G.forced=null;const c=circ(t.value);G.mode=c&&c.finish?'finish':'finish'}render()}
   else if(ch==='ph'){phEv=t.value}
   else if(ch==='phf'){uploadPhotos([...t.files])}
-  else if(ch==='carphoto'||ch==='cover'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const id=await storePhoto(f,{kind:ch==='carphoto'?'car':'cover',circuitId:ch==='cover'?t.dataset.id:'',date:today(),by:getMe()});if(ch==='carphoto')await saveCfg({...clone(cfg()),carPhotoId:id});else{await patch('circuits',t.dataset.id,{coverId:id});setTimeout(()=>circuitOpen(t.dataset.id),300)}toast('Foto opgeslagen')}catch(e){toast('Upload mislukt')}}
+  else if(ch==='carphoto'||ch==='cover'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const id=await storePhoto(f,{kind:ch==='carphoto'?'car':'cover',circuitId:ch==='cover'?t.dataset.id:'',date:today(),by:getMe()});if(ch==='carphoto'){const cc=carById(t.dataset.id||myCar());if(S.cars.some(x=>x.id===cc.id))await patch('cars',cc.id,{photoId:id});else await saveCfg({...clone(cfg()),carPhotoId:id})}else{await patch('circuits',t.dataset.id,{coverId:id});setTimeout(()=>circuitOpen(t.dataset.id),300)}toast('Foto opgeslagen')}catch(e){toast('Upload mislukt')}}
   else if(ch==='gpx'){const f=t.files[0];if(!f)return;try{const txt=await f.text();const pts=parseGPX(txt);
     // guess circuit: nearest finish within 3 km
     let gc=TS.circuitId||'';let bd=3000;S.circuits.forEach(c=>{const ref=c.finish||(c.lat!=null?{lat:c.lat,lon:c.lon}:null)||(c.outline?{lat:c.outline[0],lon:c.outline[1]}:null);if(ref){const pr=projector(ref);for(let i=0;i<pts.length;i+=Math.max(1,Math.floor(pts.length/200))){const q=pr(pts[i]);const d=Math.hypot(q.x,q.y);if(d<bd){bd=d;gc=c.id}}}});
