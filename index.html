@@ -143,12 +143,14 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .carou button .ct{height:74px;padding:6px;display:flex;align-items:center;justify-content:center;position:relative;z-index:5}
 .carou button .cn{position:relative;z-index:5;font-size:11.5px;font-weight:700;padding:0 6px 6px;text-align:left;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .carou button.on{outline:2px solid #ffb21e}
-.hero2{height:clamp(220px,56vw,360px);background:#0a1322 center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;margin-bottom:12px}
+.hero2{height:clamp(240px,62vw,400px);background:#0a1322 center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;margin-bottom:12px}
 .hero2:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,13,0) 35%,rgba(3,6,13,.92));z-index:1}
 .hero2:after{display:none}
 .hero2>*{position:relative;z-index:5}
 .hero2 .car{font-size:clamp(28px,7vw,44px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;text-shadow:0 3px 8px #000}
-.hero2.noimg{background:linear-gradient(115deg,transparent 0 58%,rgba(42,123,255,.5) 58% 63%,transparent 63% 66%,rgba(95,208,255,.45) 66% 70%,transparent 70% 73%,rgba(255,255,255,.35) 73% 75%,transparent 75%),radial-gradient(80% 90% at 70% 30%,#1c3360,#060b15)}
+.hero2.noimg{background:url(img/e36-hero-m.jpg) 28% center/cover no-repeat!important}
+@media(min-width:700px){.hero2.noimg{background-image:url(img/e36-hero.jpg)!important}}
+.hero2.noimg-old{background:linear-gradient(115deg,transparent 0 58%,rgba(42,123,255,.5) 58% 63%,transparent 63% 66%,rgba(95,208,255,.45) 66% 70%,transparent 70% 73%,rgba(255,255,255,.35) 73% 75%,transparent 75%),radial-gradient(80% 90% at 70% 30%,#1c3360,#060b15)}
 .hero2.noimg .big{position:absolute;right:4%;top:6%;z-index:2;font:900 italic clamp(80px,26vw,180px)/1 'Titillium Web';color:transparent;-webkit-text-stroke:2px rgba(160,205,255,.35)}
 .uplbtn{position:absolute!important;top:12px;right:12px;z-index:6}
 /* live */
@@ -230,7 +232,12 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .cdown span{font:900 italic 160px 'Titillium Web';color:#fff;text-shadow:0 0 40px var(--ac);animation:cdp .8s ease-out}
 .cdown span.go{color:#3ddc84;text-shadow:0 0 50px #3ddc84}
 @keyframes cdp{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(1)}}
-.splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 60% at 50% 45%,#16306a,#03060d 75%);transition:opacity .45s}
+.splash{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20vh;background:#03060d;transition:opacity .45s}
+.splash:before{content:"";position:absolute;left:0;right:0;top:6%;height:56%;background:url(img/e36-hero-m.jpg) 40% center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);animation:splimg 1.6s ease-out}
+@media(min-width:700px){.splash:before{background-image:url(img/e36-hero.jpg);top:0;height:75%}}
+@keyframes splimg{from{transform:scale(1.12);opacity:0}}
+.spl-in{position:relative;z-index:2}
+.splash .spl-t{text-shadow:0 4px 18px #000}
 .splash.out{opacity:0}
 .spl-in{text-align:center}
 .spl-str{display:flex;gap:8px;justify-content:center;margin-bottom:14px}.spl-str i{width:26px;height:60px;transform:skewX(-24deg);animation:strin .6s ease-out backwards}
@@ -329,7 +336,7 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 const COLS=['circuits','events','sessions','costs','photos'];
 const S={circuits:[],events:[],sessions:[],costs:[],photos:[]};
 let CFG=null,db=null,canWrite=true,USER=null;const canUpload=()=>!!(db&&USER);
-const DEF_CFG={car:'BMW E36 Sedan',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
+const DEF_CFG={car:'BMW E36',drivers:[{id:'d1',name:'Rijder 1',color:'#2a7bff'},{id:'d2',name:'Rijder 2',color:'#f5c542'},{id:'d3',name:'Rijder 3',color:'#ff4d6d'}]};
 const cfg=()=>CFG&&CFG.drivers?CFG:DEF_CFG;
 const drivers=()=>cfg().drivers;
 const drv=id=>drivers().find(d=>d.id===id)||{id,name:'?',color:'#666'};
@@ -363,7 +370,7 @@ function startSync(){
   liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
   unsubs.push(db.doc('config/main').onSnapshot({includeMetadataChanges:true},s=>{CFG=s.exists?s.data():null;mark('cfg',s.metadata);render()},fail));
 }
-function loginScreen(msg){$('#view').innerHTML=`<div class="gl" style="padding:26px 20px;margin-top:30px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
+function loginScreen(msg){$('#view').innerHTML=`<div class="gl hero2 noimg" style="margin-top:10px"></div><div class="gl" style="padding:26px 20px;margin-top:-60px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
 async function init(){
   const C=window.FIREBASE_CONFIG;
   if(!(window.firebase&&C&&C.apiKey)){loadLocal();setStatus('local');route();if(!S.circuits.length)seedCircuits();return}
@@ -419,8 +426,8 @@ function vGarage(){
   const top=S.sessions.reduce((a,s)=>Math.max(a,+s.topSpeed||0),0);
   const t=today();const next=S.events.filter(e=>(e.date||'')>=t&&e.status!=='geannuleerd').sort((a,b)=>a.date.localeCompare(b.date))[0];
   const cp=cfg().carPhotoId&&phById(cfg().carPhotoId)?cfg().carPhotoId:null;
-  let h=`<div class="gl hero2 ${cp?'':'noimg'}" ${cp?`style="background-image:url('${esc(phSrc(phById(cp)))}')"`:''}>${cp?'':'<div class="big">E36</div>'}${canUpload()?`<div class="file icb uplbtn">📷 ${cp?'Foto wijzigen':'Foto van de auto'}<input type="file" accept="image/*" data-ch="carphoto"></div>`:''}
-   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. 36</div><div class="car">${esc(cfg().car)}</div>
+  let h=`<div class="gl hero2 ${cp?'':'noimg'}" ${cp?`style="background-image:url('${esc(phSrc(phById(cp)))}')"`:''}>${canUpload()?`<div class="file icb uplbtn">📷 ${cp?'Foto wijzigen':'Foto van de auto'}<input type="file" accept="image/*" data-ch="carphoto"></div>`:''}
+   <div class="lbl" style="color:#ffb21e;text-shadow:0 1px 2px #000">Garage · Nr. 36</div><div class="car">${esc((cfg().car||'BMW E36').replace(/\s*sedan\s*/i,' ').trim())}</div>
    <div class="row" style="margin-top:10px"><button class="icb" data-act="settings">⚙ Instellingen</button></div></div>
    <h2 class="st">Kies je rijder</h2><div class="pcards">${drivers().map(d=>playerCard(d,me)).join('')}</div>
    <div class="gmenu">
