@@ -238,6 +238,24 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 @keyframes strin{from{transform:skewX(-24deg) translateX(-120px);opacity:0}}
 .spl-t{font:900 italic clamp(34px,10vw,56px) 'Titillium Web';letter-spacing:.05em;animation:vin .6s .25s backwards}.spl-t b{color:#ffc94a}
 .spl-p{margin-top:24px;font:700 13px 'JetBrains Mono';letter-spacing:.4em;color:#cfe2ff;animation:blink 1.2s infinite}
+/* radio */
+.rbt{position:relative;appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.2);border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rbt i{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#ff2e4a;color:#fff;font:800 11px 'JetBrains Mono';display:none;align-items:center;justify-content:center;font-style:normal;padding:0 4px;text-shadow:none}
+.radlist{max-height:44vh;overflow-y:auto;background:#12151c;border-radius:0 0 10px 10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.rmsg{max-width:85%;background:#1f2430;border-radius:10px;padding:8px 10px;align-self:flex-start;border-left:3px solid #4a5160}
+.rmsg.mine{align-self:flex-end;background:#163265;border-left-color:#5fd0ff}
+.rmsg.pit{background:#3a2c00;border-left-color:#ffb21e}.rmsg.pit .rmt{font-weight:900;font-style:italic;font-size:18px;color:#ffc94a}
+.rmh{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:3px}.rmt{font-size:15px}.rmsg audio{height:34px;max-width:220px}
+.pitg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pitg button{appearance:none;border:0;padding:10px 4px;border-radius:6px;background:linear-gradient(180deg,#ffc94a,#e09b00);color:#1a1000;font:900 italic 12px 'Titillium Web';cursor:pointer;text-transform:uppercase}
+.radpop{position:fixed;left:12px;right:12px;top:66px;z-index:92;animation:radin 6s forwards;cursor:pointer}
+.radpop.pit{animation:radin 9s forwards;top:30%}
+@keyframes radin{0%{opacity:0;transform:translateY(-30px) scale(.95)}8%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+.radb{max-width:460px;margin:0 auto;background:#0b0d12;border:1px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.radh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#e10600;font-size:15px}.radh .tw-b{height:16px}
+.radt{padding:14px 14px 16px;font:800 italic 20px 'Titillium Web';text-transform:uppercase;line-height:1.25}
+.pitb{max-width:520px;margin:0 auto;background:repeating-linear-gradient(-45deg,#ffc94a 0 22px,#f5b400 22px 44px);color:#111;border:4px solid #111;border-radius:6px;padding:16px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.8)}
+.pitt{font:900 italic clamp(40px,13vw,72px)/1 'Titillium Web';text-transform:uppercase;margin-top:6px}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -272,7 +290,7 @@ input[type=color]{padding:2px;height:42px}
 <div class="bgfx"></div>
 <header class="top">
   <div class="brand"><span class="str"></span>E36&nbsp;<b>Track</b>&nbsp;Club</div>
-  <div id="spill" class="stat-pill"><i></i><span>Lokaal</span></div>
+  <div class="row" style="gap:10px;flex-wrap:nowrap"><button class="rbt" data-act="radio" aria-label="Team Radio">📻<i id="rbadge"></i></button><div id="spill" class="stat-pill"><i></i><span>Lokaal</span></div></div>
 </header>
 <main id="view"></main>
 <nav class="bnav">
@@ -342,7 +360,7 @@ function startSync(){
   const mark=(k,m)=>{if(m&&!m.fromCache){got.add(k);if(got.size>=need){clearTimeout(timer);setStatus('online');if(!S.circuits.length&&!seeded){seeded=true;seedCircuits()}}}};
   const fail=e=>{clearTimeout(timer);setStatus('err');dbErr(e)};
   COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},snap=>{S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));mark(c,snap.metadata);render()},fail)));
-  liveUnsub=null;liveSubscribe();unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
+  liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
   unsubs.push(db.doc('config/main').onSnapshot({includeMetadataChanges:true},s=>{CFG=s.exists?s.data():null;mark('cfg',s.metadata);render()},fail));
 }
 function loginScreen(msg){$('#view').innerHTML=`<div class="gl" style="padding:26px 20px;margin-top:30px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
@@ -377,7 +395,7 @@ function pb(cid,did){let b=null;allLaps().forEach(l=>{if(l.circuitId===cid&&(!di
 
 /* ---------- modal ---------- */
 function openModal(html,mount){$('#md').innerHTML='<button class="mx" data-act="close">×</button>'+html;$('#ov').classList.add('on');if(mount)requestAnimationFrame(mount)}
-function closeModal(){$('#ov').classList.remove('on');$('#md').innerHTML='';modalSid=null}
+function closeModal(){radioOpen=false;$('#ov').classList.remove('on');$('#md').innerHTML='';modalSid=null}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 function ask(msg){return new Promise(r=>{$('#md2').innerHTML=`<div class="mt" style="font-size:17px">${esc(msg)}</div><div class="mact"><span class="sp"></span><button class="btn ghost" id="a-n">Nee</button><button class="btn red" id="a-y">Ja</button></div>`;$('#ov2').classList.add('on');const done=v=>{$('#ov2').classList.remove('on');r(v)};$('#a-n').onclick=()=>done(false);$('#a-y').onclick=()=>done(true)})}
 function openForm(o){const v=o.values||{};
@@ -577,10 +595,34 @@ function profileOpen(did){const d=drv(did);const st=drvStats(did);const A=achFor
 let AC=null;const sndOn=()=>lsGet('e36tc_snd',true);
 function tone(f,t0,dur,type='square',vol=.08){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+dur+.02)}
 function sfx(k){if(!sndOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
-  if(k==='tick')tone(880,0,.08);else if(k==='lap'){tone(988,0,.12);tone(1319,.14,.18)}else if(k==='best'){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.11,.16,'square',.09))}else if(k==='go'){tone(1568,0,.45,'sawtooth',.07)}else if(k==='cd')tone(523,0,.18);else if(k==='ach'){[659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,'triangle',.12))}else if(k==='click')tone(1400,0,.03,'square',.03)}
+  if(k==='tick')tone(880,0,.08);else if(k==='lap'){tone(988,0,.12);tone(1319,.14,.18)}else if(k==='best'){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.11,.16,'square',.09))}else if(k==='go'){tone(1568,0,.45,'sawtooth',.07)}else if(k==='cd')tone(523,0,.18);else if(k==='ach'){[659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,'triangle',.12))}else if(k==='click')tone(1400,0,.03,'square',.03);else if(k==='radio'){tone(1200,0,.06,'square',.06);tone(1200,.1,.06,'square',.06);tone(900,.2,.1,'square',.05)}}
 function countdown(cb){const d=document.createElement('div');d.className='cdown';document.body.appendChild(d);const seq=['3','2','1','GO!'];let i=0;
   const step=()=>{if(i>=seq.length){d.remove();return}d.innerHTML=`<span class="${seq[i]==='GO!'?'go':''}">${seq[i]}</span>`;sfx(seq[i]==='GO!'?'go':'cd');if(seq[i]==='GO!')cb&&cb();i++;setTimeout(step,seq[i-1]==='GO!'?700:800)};step()}
 function splash(){try{if(sessionStorage.getItem('e36splash'))return;sessionStorage.setItem('e36splash','1')}catch(e){}const d=document.createElement('div');d.className='splash';d.innerHTML=`<div class="spl-in"><div class="spl-str"><i></i><i></i><i></i></div><div class="spl-t">E36 <b>TRACK</b> CLUB</div><div class="spl-p">PRESS START</div></div>`;d.onclick=()=>{sfx('click');d.classList.add('out');setTimeout(()=>d.remove(),450)};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected){d.classList.add('out');setTimeout(()=>d.remove(),450)}},2600)}
+/* ===== TEAM RADIO ===== */
+let RADIO=[],radioUnsub=null,radioOpen=false,rec=null;
+const PITMSG=['BOX BOX','PUSH PUSH','LAATSTE RONDE','+1 RONDE','RUSTIG AAN','GELE VLAG','RODE VLAG','ALLES OK 👍'];
+const rSeen=()=>lsGet('e36tc_rseen',0);
+function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));
+  const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen)radioRender()},()=>{})}
+function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
+function radioIncoming(m){if(Date.now()-m.t>120000)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
+  sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
+  d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
+  d.onclick=()=>{d.remove();openRadio()};document.body.appendChild(d);setTimeout(()=>d.remove(),m.type==='pit'?9000:6000);
+  if(m.type==='voice'&&m.audio){try{const a=new Audio(m.audio);a.play().catch(()=>{})}catch(e){}}}
+async function radioSend(type,text,audio){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now()};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
+function radioRender(){const box=$('#radlist');if(!box)return;box.innerHTML=RADIO.slice().reverse().map(m=>{const mine=m.dev===DEV;const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
+  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh"><span class="tw-b" style="background:${esc(drv(m.from).color)}"></span><b>${esc(drvCode(m.from))}</b><span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
+function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="live">Team Radio<i></i></span><span class="sp"></span><span class="mono" style="font-size:12px">als ${esc(drvCode(getMe()))}</span></div>
+  <div id="radlist" class="radlist"></div>
+  <div class="lbl" style="margin:10px 0 6px">Pitbord</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+  <form id="rform" class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="rtxt" placeholder="Bericht…" autocomplete="off" style="flex:1"><button type="button" class="btn sm ${rec?'red':''}" id="rmic" data-act="r-mic">${rec?'■ Stop':'🎙️'}</button><button class="btn pri sm">Stuur</button></form>
+  ${db&&USER?'':'<div class="hint" style="margin-top:8px">Team Radio werkt zodra de app online staat en je ingelogd bent.</div>'}`,()=>{radioRender();$('#rform').onsubmit=e=>{e.preventDefault();const v=$('#rtxt').value.trim();if(v){radioSend('text',v);$('#rtxt').value=''}}})}
+async function radioMic(){if(rec){rec.stop();return}if(!navigator.mediaDevices||!window.MediaRecorder){toast('Opnemen niet ondersteund op dit toestel');return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const mr=new MediaRecorder(st,{audioBitsPerSecond:24000});rec=mr;mr.ondataavailable=e=>ch.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;const b=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(b.size>700000){toast('Bericht te lang (max ±20 s)');return}const r=new FileReader();r.onload=()=>radioSend('voice','',r.result);r.readAsDataURL(b);const m=$('#rmic');if(m){m.textContent='🎙️';m.classList.remove('red')}};
+    mr.start();const m=$('#rmic');if(m){m.textContent='■ Stop';m.classList.add('red')}setTimeout(()=>{if(rec===mr)mr.stop()},20000)}catch(e){toast('Microfoon geweigerd')}}
 /* ===== F1 TRACKER ===== */
 const drvCode=id=>{const base=x=>((x.name||'?').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,3)||'???').toUpperCase();const ds=drivers();const me=ds.find(d=>d.id===id);if(!me)return '???';const b=base(me);if(ds.filter(d=>base(d)===b).length>1){const i=ds.indexOf(me);return b.slice(0,2)+(i+1)}return b};
 function llList(flat){const o=[];for(let i=0;i+1<flat.length;i+=2)o.push({lat:flat[i],lon:flat[i+1]});return o}
@@ -723,7 +765,7 @@ function liveView(){const L=LV;
     <div class="srow"><span>Laatste ronde</span><span class="tchip ${last&&!last.x&&last.t===best?'pur':''}">${last?fmtT(last.t):'–'}</span></div>
     <div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${best!=null?fmtT(best):'–'}</span></div></div>
    <div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}
-   <div class="row" style="margin:4px 0 12px"><button class="btn ghost sm" data-act="lv-cancel">Annuleer</button><span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="lv-save">■ Stop &amp; opslaan</button></div>
+   <div class="row" style="margin:4px 0 12px"><button class="btn ghost sm" data-act="lv-cancel">Annuleer</button><button class="btn sm" data-act="radio">📻 Radio</button><span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="lv-save">■ Stop &amp; opslaan</button></div>
    ${L.laps.length?`<div class="pn tw"><table class="t"><tr><th>#</th><th>Tijd</th><th>Δ</th><th>Sectoren</th><th>Vmax</th><th></th></tr>${L.laps.map((l,i)=>`<tr class="${l.x?'inv':''}"><td class="mono">${i+1}</td><td class="mono ${!l.x&&l.t===best?'gold':''}">${fmtT(l.t)}</td><td class="mono mu">${!l.x&&best!=null&&l.t!==best?fmtD(l.t-best):''}</td><td class="mono mu" style="font-size:12px">${(l.s||[]).map((x,j)=>`<span class="${!l.x&&x===bs[j]?'pur':''}">${fmtS(x)}</span>`).join(' · ')}</td><td class="mono">${l.vmax||''}</td><td><button class="icb" data-act="lv-x" data-i="${i}">${l.x?'↺':'✕'}</button></td></tr>`).reverse().join('')}</table></div>`:''}`}
 function sessGPX(s){const f=s.trace||[];const t0=s.start||Date.parse((s.date||today())+'T10:00:00');let x='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="E36 Track Club" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+esc((circ(s.circuitId)||{}).name||'sessie')+' '+esc(s.date||'')+'</name><trkseg>\n';
   for(let i=0;i+3<f.length;i+=4)x+=`<trkpt lat="${f[i]}" lon="${f[i+1]}"><time>${new Date(t0+f[i+3]*1000).toISOString()}</time><extensions><speed>${(f[i+2]/3.6).toFixed(2)}</speed></extensions></trkpt>\n`;
@@ -918,6 +960,9 @@ function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform')
 /* ================= EVENTS ================= */
 const ACT={
  close:()=>closeModal(),
+ radio:()=>openRadio(),
+ 'r-pit':d=>radioSend('pit',d.t),
+ 'r-mic':()=>radioMic(),
  profile:(d,t,e)=>{e.stopPropagation();profileOpen(d.d)},
  'go-sessions':()=>{tsub='sessions';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
  'go-race':()=>{tsub='live';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
