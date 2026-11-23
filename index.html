@@ -218,7 +218,7 @@ canvas{display:block;width:100%;background:#060a12;border:1px solid var(--ln)}
 .pbot .pnm{font:900 italic 17px 'Titillium Web';text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 4px #000;text-align:left}
 .pbot .prk{text-align:left}
 .av-i{display:inline-block;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background-size:cover;background-position:center;border:2px solid var(--pc);box-shadow:0 1px 4px rgba(0,0,0,.6)}
-.av-i.sm{width:24px;height:24px}.av-i.md{width:34px;height:34px}
+.av-i.sm{width:24px;height:24px}.av-i.m2{width:34px;height:34px}
 .phero{position:relative;height:360px;margin:-18px -18px 0;overflow:hidden;border-bottom:3px solid var(--pc)}
 .phimg{position:absolute;inset:0;background-size:cover;background-position:50% 10%;animation:phin .7s ease-out}
 .phimg.ini{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 60%,#000),#070c16 70%)}.phimg.ini span{font:900 italic 80px 'Titillium Web'}
@@ -347,6 +347,19 @@ button.ci{appearance:none;border:0;cursor:pointer}
 .pw-bar button{appearance:none;border:0;background:#2b303c;color:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;font-size:13px}.pw-bar button.on{background:#e10600;animation:blink 1s infinite}
 .obwrap{position:relative;background:#000;border-radius:0 0 10px 10px;overflow:hidden}.obwrap video{display:block;width:100%;max-height:60vh;background:#000}
 .obhud{position:absolute;left:8px;top:8px;display:flex;gap:6px;pointer-events:none}.obhud>div{background:rgba(0,0,0,.65);border-radius:6px;padding:4px 8px;text-align:center}.obhud .lbl{font-size:9px}.obhud .v{font:700 16px 'JetBrains Mono'}
+/* clubkas */
+.kashero{display:flex;gap:12px;align-items:center;padding:16px;margin-bottom:12px}
+.kashero.pos{background:linear-gradient(180deg,#1f9e55,#0e5a30)}.kashero.neg{background:linear-gradient(180deg,#c0283f,#6d1020)}
+.kashero .av-i{width:52px;height:52px;position:relative;z-index:5}
+.kasbig{font:900 italic 26px/1.1 'Titillium Web';margin:2px 0}
+.kst{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.kst:last-of-type{border:0}
+.kst-p{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.kamt{font-size:18px;font-weight:700;color:#ffc94a}
+.kbal{display:flex;align-items:center;gap:8px;padding:7px 0}.kbar{flex:1;height:10px;background:#0a0f19;border-radius:5px;position:relative;overflow:hidden}
+.kbar:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.25)}
+.kbar i{position:absolute;top:0;bottom:0}.kbar i.p{left:50%;background:linear-gradient(90deg,#1e9e4a,#3ddc84)}.kbar i.n{right:50%;background:linear-gradient(270deg,#c0283f,#ff4d6d)}
+.kact{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}.kact.pay{background:linear-gradient(160deg,#10301f,#08140e)}
+.kic{font-size:26px;width:36px;text-align:center}.kme{text-align:right;font-size:11px;line-height:1.2;min-width:74px}.kme b{font:700 14px 'JetBrains Mono'}
+.kcats{display:flex;flex-wrap:wrap;gap:6px}.kcat{appearance:none;border:1px solid var(--ln2);background:#0b111c;color:#cfe2ff;padding:7px 10px;border-radius:16px;font:700 12px 'Titillium Web';cursor:pointer}.kcat.on{background:var(--ac);border-color:var(--ac);color:#fff}
 /* nav */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
@@ -768,6 +781,7 @@ function profileOpen(did){const d=drv(did);const st=drvStats(did);const A=achFor
   openModal(`<div class="phero" style="--pc:${esc(d.color)}">${full?`<div class="phimg" style="background-image:url('${esc(full)}')"></div>`:`<div class="phimg ini"><span>${esc(drvCode(did))}</span></div>`}${canUpload()?`<div class="file icb uplbtn">📷 Foto<input type="file" accept="image/*" data-ch="riderphoto" data-d="${esc(did)}"></div>`:''}
    <div class="phtxt"><div class="t1">${esc(st.rank)}</div><div class="t2" style="font-style:italic;font-size:34px">${esc(d.name)}</div><div class="prk" style="margin-top:4px">LEVEL ${st.lvl} · ${Math.round(st.km)} KM</div><div class="pxp" style="margin-top:6px;width:200px"><i style="width:${Math.round(st.xp*100)}%"></i></div></div></div>
    <div class="grid g3" style="margin:14px 0"><div class="stat"><div class="lbl">Ronden</div><div class="v" data-to="${st.laps}">0</div></div><div class="stat"><div class="lbl">Top</div><div class="v"><span data-to="${st.top||0}">0</span><small> km/u</small></div></div><div class="stat"><div class="lbl">Records</div><div class="v" data-to="${st.recs}">0</div></div></div>
+   ${did===getMe()?`<div class="row" style="margin:-4px 0 10px;flex-wrap:nowrap"><span class="lbl" style="white-space:nowrap">Mijn IBAN</span><input data-ch="iban" data-d="${esc(did)}" value="${esc(d.iban||'')}" placeholder="BE.. .... .... ...." style="flex:1;padding:7px"></div>`:''}
    ${did===getMe()?`<label class="ck" style="border:0;padding:0;margin:-4px 0 12px"><input type="checkbox" data-ch="camauto" data-d="${esc(did)}" ${d.camAuto?'checked':''}> Pits mogen mijn camera zonder vraag live zetten <span class="mu">(je ziet altijd een rood label)</span></label>`:''}
    <div class="lbl" style="margin-bottom:6px">Persoonlijke records</div>${rows.length?rows.map(x=>`<div class="srow"><span>${esc(titles(x.c)[1])}</span><span class="tchip ${x.a&&x.a.t===x.p.t?'pur':'grn'}">${fmtT(x.p.t)}</span></div>`).join(''):'<div class="mu">Nog geen ronden.</div>'}
    <div class="lbl" style="margin:14px 0 8px">Achievements · ${A.filter(a=>a.ok).length}/${A.length}</div><div class="achg">${A.map(a=>`<div class="acht ${a.ok?'ok':''}"><div class="achi">${a.ok?a.ic:'🔒'}</div><div class="achn">${esc(a.n)}</div><div class="achd">${esc(a.d)}</div></div>`).join('')}</div>`,()=>countUp($('#md')))}
@@ -789,7 +803,7 @@ function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('ra
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
 function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
   sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
-  d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh">${avHTML(m.from,'md')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
+  d.innerHTML=m.type==='pit'?`<div class="pitb"><div class="lbl" style="color:#1a1000">PITBORD · ${esc(drvCode(m.from))}</div><div class="pitt">${esc(m.text)}</div></div>`:`<div class="radb"><div class="radh">${avHTML(m.from,'m2')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="sp"></span><span class="lbl" style="color:#fff">TEAM RADIO</span></div><div class="radt">${m.type==='voice'?'🎙️ Spraakbericht':'“'+esc(m.text)+'”'}</div></div>`;
   d.onclick=()=>{d.remove();openRadio()};document.body.appendChild(d);setTimeout(()=>d.remove(),m.type==='pit'?9000:6000);
   if(m.type==='voice'&&m.audio){try{const a=new Audio(m.audio);a.play().catch(()=>{})}catch(e){}}}
 async function radioSend(type,text,audio,to){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now(),to:to||'all'};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
@@ -865,7 +879,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
   const B=secBests(L.circuitId,L.driverId,L.laps);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;
   let map='';LVT=null;if(hudMap){const lb=liveBase(L,c);const tr=lb?makeTracker(c,lb.base,{id:'lvt',prog:lb.geo,geo:lb.geo,open:lb.open,cornersOK:lb.cornersOK}):null;if(tr){LVT={...tr,place:lb.geo?tr.place:null};map=`<div class="hud-map">${tr.svg}</div>`}}
   return `<div class="hud" style="--cc:${esc(car.color||'#2a7bff')}">
-   <div class="hud-top">${avHTML(L.driverId,'md')||`<span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span>`}<b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span>${CALL?'<button class="ci live" data-act="cam-off">● CAMERA LIVE ✕</button>':''}${OB?`<button class="ci rec" data-act="ob-toggle">⏺ REC <small id="obtime">${fmtObT()}</small></button>`:''}<span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
+   <div class="hud-top">${avHTML(L.driverId,'m2')||`<span class="tw-b" style="background:${esc(drv(L.driverId).color)}"></span>`}<b>${esc(drvCode(L.driverId))}</b><span class="hud-car">${esc(car.name)}${car.number?' #'+esc(car.number):''}</span><span class="sp"></span><span id="lv-acc" class="lvacc ${L.acc?(a<8?'ok':a<20?'mid':'bad'):''}">${L.acc?'GPS ±'+Math.round(a)+' m':'GPS…'}</span>${CALL?'<button class="ci live" data-act="cam-off">● CAMERA LIVE ✕</button>':''}${OB?`<button class="ci rec" data-act="ob-toggle">⏺ REC <small id="obtime">${fmtObT()}</small></button>`:''}<span class="hud-lap">LAP <b>${L.lapStart!=null?L.laps.length+1:'–'}</b></span></div>
    ${L.lapStart==null?`<div class="lvmsg">${L.gate?'Outlap · passeer de finish om te starten':'Geen finishlijn op dit circuit'}</div>`:''}
    ${!L.gate?`<button class="btn pri big" data-act="lv-fin">🏁 Finish hier zetten</button>`:''}
    <div class="hud-main"><div class="hud-l"><div id="lv-time" class="hud-time">${L.lapStart!=null?fmtT(Math.max(0,Date.now()-(L.clk||0)-L.lapStart)):'-:--.---'}</div><div id="lv-delta" data-base="hud-delta" class="hud-delta ${d==null?'':d<=0?'grn':'red'}">${d==null?'':fmtD(d)}</div></div>
@@ -894,7 +908,7 @@ function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto'
    <div class="f1bar"><span class="live">Pits<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'Circuit?')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?"'s":''}</span></div>
    <div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div>
    <div class="tower">${sorted.map((x,i)=>{const cr=carById(x.carId);return `<div class="tw-r ${key(x)===PSEL?'me':''}" data-act="psel" data-dev="${esc(key(x))}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span>${avHTML(x.driverId,'sm')}<span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span></div>`}).join('')}</div>
-   <div class="f1tel"><div class="row">${avHTML(sel.driverId,'md')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><button class="btn sm pri" data-act="cam-req" data-dev="${esc(PSEL)}">📹 Camera</button></div>
+   <div class="f1tel"><div class="row">${avHTML(sel.driverId,'m2')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><button class="btn sm pri" data-act="cam-req" data-dev="${esc(PSEL)}">📹 Camera</button></div>
     <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div class="gspd">${sel.v||0}</div><div class="gunit">KM/U</div><div class="gtime" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</div></div></div>
     ${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div class="srow"><span>Sector ${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):''}</span></div>`}).join('')}
     <div class="srow"><span>Laatste ronde</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div>
@@ -1141,28 +1155,72 @@ function drawSpeed(cv,series){if(!cv)return;const {g,W,H}=setupCv(cv);const L=34
 
 /* ================= COSTS ================= */
 const CATS=['Inschrijving','Brandstof','Banden','Remmen','Onderhoud','Onderdelen','Transport/aanhanger','Verzekering','Verblijf/eten','Overig'];
-function balances(){const b={};drivers().forEach(d=>b[d.id]=0);S.costs.forEach(c=>{const a=+c.amount||0;const sp=(c.split&&c.split.length?c.split:drivers().map(d=>d.id)).filter(id=>b[id]!=null);if(b[c.paidBy]!=null)b[c.paidBy]+=a;sp.forEach(id=>b[id]-=a/sp.length)});return b}
-function settle(b){const pos=[],neg=[];for(const id in b){const v=Math.round(b[id]*100)/100;if(v>0.004)pos.push([id,v]);else if(v<-0.004)neg.push([id,-v])}pos.sort((a,c)=>c[1]-a[1]);neg.sort((a,c)=>c[1]-a[1]);const o=[];while(pos.length&&neg.length){const p=pos[0],n=neg[0],m=Math.min(p[1],n[1]);o.push({from:n[0],to:p[0],amt:m});p[1]-=m;n[1]-=m;if(p[1]<0.005)pos.shift();if(n[1]<0.005)neg.shift()}return o}
-let kYear='';
-function vCosts(){const years=[...new Set(S.costs.map(c=>(c.date||'').slice(0,4)).filter(Boolean))].sort().reverse();const L=S.costs.filter(c=>!kYear||(c.date||'').startsWith(kYear)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const tot=L.reduce((a,c)=>a+(+c.amount||0),0);const byCat={};L.forEach(c=>byCat[c.category||'Overig']=(byCat[c.category||'Overig']||0)+(+c.amount||0));const mx=Math.max(1,...Object.values(byCat));
-  const b=balances();const st=settle(b);
-  let h=`<a href="#garage" class="icb" style="text-decoration:none;display:inline-block;margin-bottom:8px">‹ Garage</a><h1 class="vt">Clubkas</h1><div class="row" style="margin-bottom:12px"><div class="seg" style="margin:0"><button class="${!kYear?'on':''}" data-act="k-year" data-y="">Alles</button>${years.map(y=>`<button class="${kYear===y?'on':''}" data-act="k-year" data-y="${y}">${y}</button>`).join('')}</div><span class="sp"></span><button class="btn pri" data-act="k-new">+ Kost</button></div>
-  <div class="grid g2m"><div class="pn"><div class="lbl">Totaal${kYear?' '+kYear:''}</div><div class="mono" style="font-size:30px;font-weight:700;margin:4px 0 10px">${eur(tot)}</div><div class="mu">Per rijder (${drivers().length}): <b class="mono" style="color:var(--tx)">${eur(tot/drivers().length)}</b></div>
-   ${Object.entries(byCat).sort((a,c)=>c[1]-a[1]).map(([k,v])=>`<div style="margin-top:9px"><div class="row" style="font-size:13px"><span>${esc(k)}</span><span class="sp"></span><span class="mono">${eur(v)}</span></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')}</div>
-   <div class="pn"><div class="lbl" style="margin-bottom:8px">Saldo (alle jaren)</div>${drivers().map(d=>{const v=b[d.id]||0;return `<div class="row" style="padding:5px 0">${chip(d.id)}<span class="sp"></span><span class="mono ${v>0.004?'grn':v<-0.004?'red':''}" style="font-weight:700">${v>=0?'+':'−'}${eur(Math.abs(v)).replace('€ ','€ ')}</span></div>`}).join('')}
-   <div class="lbl" style="margin:12px 0 6px">Verrekenen</div>${st.length?st.map(x=>`<div class="row" style="padding:4px 0;font-size:14px"><b style="color:${esc(drv(x.from).color)}">${esc(drv(x.from).name)}</b><span class="mu">betaalt</span><b style="color:${esc(drv(x.to).color)}">${esc(drv(x.to).name)}</b><span class="sp"></span><span class="mono">${eur(x.amt)}</span></div>`).join(''):'<div class="mu">Alles staat gelijk 👌</div>'}
-   <div class="hint" style="margin-top:8px">+ = heeft meer betaald dan zijn deel.</div></div></div>`;
-  if(!L.length)return h+`<div class="pn empty"><b>Nog geen kosten</b></div>`;
-  h+=`<h2 class="st">Uitgaven</h2>`+L.map(c=>{const ev=evById(c.eventId);const sp=c.split&&c.split.length&&c.split.length<drivers().length;return `<div class="pn click" data-act="k-edit" data-id="${c.id}" style="padding:10px 14px"><div class="row"><div style="min-width:0"><div style="font-weight:700">${esc(c.desc||c.category)}</div><div class="mu" style="font-size:12px">${esc(c.date||'')} · ${esc(c.category||'')}${ev?' · '+esc((circ(ev.circuitId)||{}).name||''):''} · betaald door ${esc(drv(c.paidBy).name)}${sp?' · gedeeld: '+c.split.map(id=>esc(drv(id).name)).join(', '):''}</div></div><span class="sp"></span><span class="mono" style="font-weight:700;font-size:16px">${eur(c.amount)}</span></div></div>`}).join('');
+const CATI={'Inschrijving':'🎟️','Brandstof':'⛽','Banden':'🛞','Remmen':'🛑','Onderhoud':'🔧','Onderdelen':'⚙️','Transport/aanhanger':'🚚','Verzekering':'🛡️','Verblijf/eten':'🍔','Overig':'💶'};
+const r2=x=>Math.round(x*100)/100;
+function shares(c){const ids=drivers().map(d=>d.id);const a=+c.amount||0;if(c.mode==='exact'&&c.shares){const o={};for(const k in c.shares)if(ids.includes(k)&&+c.shares[k])o[k]=+c.shares[k];return o}
+  const sp=(c.split&&c.split.length?c.split:ids).filter(id=>ids.includes(id));const o={};sp.forEach(id=>o[id]=a/sp.length);return o}
+let kScope='open';
+const inScope=c=>kScope==='open'?true:kScope==='today'?c.date===today():c.eventId===kScope;
+function balances(){const b={};drivers().forEach(d=>b[d.id]=0);S.costs.filter(inScope).forEach(c=>{const a=+c.amount||0;
+  if(c.type==='payment'){if(b[c.from]!=null)b[c.from]+=a;if(b[c.to]!=null)b[c.to]-=a;return}
+  if(b[c.paidBy]!=null)b[c.paidBy]+=a;const sh=shares(c);for(const k in sh)b[k]-=sh[k]});return b}
+function settle(b){const pos=[],neg=[];const rb={};let sum=0;for(const id in b){rb[id]=r2(b[id]);sum+=rb[id]}sum=r2(sum);if(Math.abs(sum)>0&&Math.abs(sum)<0.05){const k=Object.keys(rb).sort((x,y)=>Math.abs(rb[y])-Math.abs(rb[x]))[0];if(k)rb[k]=r2(rb[k]-sum)}for(const id in rb){const v=rb[id];if(v>0.004)pos.push([id,v]);else if(v<-0.004)neg.push([id,-v])}pos.sort((a,c)=>c[1]-a[1]);neg.sort((a,c)=>c[1]-a[1]);const o=[];while(pos.length&&neg.length){const p=pos[0],n=neg[0],m=r2(Math.min(p[1],n[1]));o.push({from:n[0],to:p[0],amt:m});p[1]=r2(p[1]-m);n[1]=r2(n[1]-m);if(p[1]<0.005)pos.shift();if(n[1]<0.005)neg.shift()}return o}
+const nm=id=>drv(id).name;
+function settleText(st){const sc=kScope==='open'?'Openstaand':kScope==='today'?'Vandaag':((evById(kScope)||{}).date||'')+' '+((circ((evById(kScope)||{}).circuitId)||{}).t2||'');
+  return `🏁 E36 Track Club – afrekening (${sc})\n`+(st.length?st.map(x=>`• ${nm(x.from)} → ${nm(x.to)}: ${eur(x.amt)}${drv(x.to).iban?` (IBAN ${drv(x.to).iban})`:''}`).join('\n'):'Iedereen staat quitte 👌')}
+function vCosts(){const me=getMe();const L=S.costs.filter(inScope).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.updatedAt||0)-(a.updatedAt||0));
+  const exp=L.filter(c=>c.type!=='payment');const tot=exp.reduce((a,c)=>a+(+c.amount||0),0);const b=balances();const st=settle(b);const mb=r2(b[me]||0);
+  const evs=[...new Set(S.costs.map(c=>c.eventId).filter(Boolean))].map(evById).filter(Boolean).sort((a,c)=>c.date.localeCompare(a.date));
+  const myShareTot=exp.reduce((a,c)=>a+(shares(c)[me]||0),0);
+  let h=`<a href="#garage" class="icb" style="text-decoration:none;display:inline-block;margin-bottom:8px">‹ Garage</a><h1 class="vt">Clubkas</h1>
+  <div class="seg"><button class="${kScope==='open'?'on':''}" data-act="k-scope" data-s="open">Alles open</button><button class="${kScope==='today'?'on':''}" data-act="k-scope" data-s="today">Vandaag</button>${evs.slice(0,6).map(e=>`<button class="${kScope===e.id?'on':''}" data-act="k-scope" data-s="${e.id}">${esc(((circ(e.circuitId)||{}).t2||'Trackday'))} ${esc(e.date.slice(8,10)+'/'+e.date.slice(5,7))}</button>`).join('')}</div>
+  <div class="gl kashero ${mb>0.004?'pos':mb<-0.004?'neg':''}" style="--pc:${esc(drv(me).color)}">${avHTML(me,'m2')||''}<div style="position:relative;z-index:5;flex:1"><div class="lbl" style="color:#dbe9ff">${esc(nm(me))} · jouw saldo</div><div class="kasbig">${mb>0.004?'Je krijgt '+eur(mb)+' terug':mb<-0.004?'Je moet '+eur(-mb)+' betalen':'Je staat quitte 👌'}</div><div class="mu" style="color:#cfe2ff">Jouw deel: ${eur(myShareTot)} · totaal uitgaven: ${eur(tot)}</div></div></div>
+  <div class="grid g2" style="margin-bottom:12px"><button class="btn pri big" style="font-size:15px;letter-spacing:.03em;padding:16px 6px" data-act="k-new">＋ Ik betaalde iets</button><button class="btn big" style="font-size:15px;letter-spacing:.03em;padding:16px 6px" data-act="k-pay">⇄ Terugbetaling</button></div>
+  <h2 class="st">Afrekenen</h2><div class="pn">${st.length?st.map(x=>`<div class="kst"><div class="kst-p">${avHTML(x.from,'m2')}<b>${esc(nm(x.from))}</b><span class="mu">→</span>${avHTML(x.to,'m2')}<b>${esc(nm(x.to))}</b><span class="sp"></span><span class="mono kamt">${eur(x.amt)}</span></div>
+     <div class="row" style="margin-top:6px">${drv(x.to).iban?`<button class="icb" data-act="k-iban" data-d="${x.to}" data-a="${x.amt}">📋 IBAN ${esc(drv(x.to).iban.slice(0,4))}…</button>`:`<span class="mu" style="font-size:12px">Geen IBAN van ${esc(nm(x.to))} – zet hem in het profiel</span>`}<span class="sp"></span><button class="btn sm" style="background:#1c5a3e" data-act="k-paid" data-f="${x.from}" data-t="${x.to}" data-a="${x.amt}">✔ Betaald</button></div></div>`).join(''):'<div class="mu" style="text-align:center;padding:8px">Iedereen staat quitte 👌</div>'}
+   <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="k-copy">📋 Kopieer afrekening voor WhatsApp</button></div></div>
+  <h2 class="st">Saldo per persoon</h2><div class="pn">${drivers().map(d=>{const v=r2(b[d.id]||0);const mx=Math.max(1,...Object.values(b).map(x=>Math.abs(x)));return `<div class="kbal"><span style="width:110px;display:flex;gap:6px;align-items:center">${avHTML(d.id,'sm')}<b>${esc(d.name)}</b></span><div class="kbar"><i class="${v>=0?'p':'n'}" style="width:${Math.abs(v)/mx*50}%"></i></div><span class="mono ${v>0.004?'grn':v<-0.004?'red':''}" style="width:96px;text-align:right">${v>=0?'+':'−'}${eur(Math.abs(v)).replace('€ ','€ ')}</span></div>`}).join('')}</div>
+  <h2 class="st">Activiteit</h2>`;
+  if(!L.length)return h+`<div class="pn empty"><b>Nog niets ingegeven</b>Tik op "＋ Ik betaalde iets".</div>`;
+  let dd='';L.forEach(c=>{if(c.date!==dd){dd=c.date;h+=`<div class="month">${esc(dfmt(dd))}</div>`}
+    if(c.type==='payment'){h+=`<div class="pn kact pay" data-act="k-edit" data-id="${c.id}"><span class="kic">💸</span><div style="flex:1;min-width:0"><b>${esc(nm(c.from))}</b> betaalde <b>${esc(nm(c.to))}</b> terug</div><span class="mono grn">${eur(c.amount)}</span></div>`;return}
+    const sh=shares(c);const mine=sh[me]||0;const a=+c.amount||0;const ev=evById(c.eventId);let rt;
+    if(c.paidBy===me){const g=a-mine;rt=g>0.004?`<div class="grn kme">je krijgt<br><b>${eur(g)}</b></div>`:'<div class="mu kme">enkel voor jou</div>'}else if(mine>0){rt=`<div class="red kme">je leent<br><b>${eur(mine)}</b></div>`}else rt='<div class="mu kme">niet betrokken</div>';
+    h+=`<div class="pn kact" data-act="k-edit" data-id="${c.id}"><span class="kic">${CATI[c.category]||'💶'}</span><div style="flex:1;min-width:0"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.desc||c.category)}${c.receiptId?' 🧾':''}</div><div class="mu" style="font-size:12px">${esc(nm(c.paidBy))} betaalde ${eur(a)}${ev?' · '+esc((circ(ev.circuitId)||{}).t2||''):''}${c.mode==='exact'?' · ongelijk verdeeld':Object.keys(sh).length<drivers().length?' · '+Object.keys(sh).map(nm).map(esc).join(', '):''}</div></div>${rt}</div>`});
+  const byCat={};exp.forEach(c=>byCat[c.category||'Overig']=(byCat[c.category||'Overig']||0)+(+c.amount||0));const mx=Math.max(1,...Object.values(byCat));
+  h+=`<h2 class="st">Per categorie</h2><div class="pn">${Object.entries(byCat).sort((a,c)=>c[1]-a[1]).map(([k,v])=>`<div style="margin-top:8px"><div class="row" style="font-size:13px"><span>${CATI[k]||''} ${esc(k)}</span><span class="sp"></span><span class="mono">${eur(v)}</span></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')}</div>`;
   return h}
-function costForm(c,pre){const isNew=!c;c=c||{date:today(),paidBy:getMe(),split:drivers().map(d=>d.id),category:'Inschrijving',...(pre||{})};
-  openForm({title:isNew?'Nieuwe kost':'Kost bewerken',values:c,required:['amount'],fields:[
-   {k:'desc',label:'Omschrijving',ph:'bv. 2 nieuwe banden achter'},{k:'amount',label:'Bedrag (€)',type:'number',step:'0.01',half:1},{k:'date',label:'Datum',type:'date',half:1},
-   {k:'category',label:'Categorie',type:'select',options:CATS.map(x=>[x,x]),half:1},{k:'paidBy',label:'Betaald door',type:'select',options:dOpts(),half:1},
-   {k:'split',label:'Verdelen over',type:'checks',options:dOpts()},{k:'carId',label:'Auto (optioneel)',type:'select',options:[['','— gedeeld / club —'],...carOpts()]},{k:'eventId',label:'Trackday (optioneel)',type:'select',options:eOpts()}],
-   onSave:v=>{if(!v.split.length)v.split=drivers().map(d=>d.id);if(isNew)put('costs',uid(),v);else{const o=clone(c);delete o.id;put('costs',c.id,{...o,...v})}},
-   onDelete:isNew?null:()=>del('costs',c.id)})}
+function defEvent(){const t=today();const e=S.events.filter(e=>Math.abs((new Date(e.date)-new Date(t))/864e5)<=1).sort((a,b)=>Math.abs(new Date(a.date)-new Date(t))-Math.abs(new Date(b.date)-new Date(t)))[0];return kScope!=='open'&&kScope!=='today'?kScope:(e?e.id:'')}
+function costForm(c,pre){if(c&&c.type==='payment')return payForm(c);const isNew=!c;c=c?clone(c):{date:today(),paidBy:getMe(),split:drivers().map(d=>d.id),category:'Brandstof',mode:'equal',eventId:defEvent(),...(pre||{})};
+  const ids=drivers().map(d=>d.id);const sh=c.shares||{};
+  openModal(`<h2 class="mt">${isNew?'Ik betaalde iets':'Uitgave bewerken'}</h2><form id="kf" class="form">
+   <div class="fld"><label>Bedrag</label><input id="k_amt" type="number" inputmode="decimal" step="0.01" placeholder="0,00" value="${esc(c.amount??'')}" style="font:700 30px 'JetBrains Mono';text-align:center"></div>
+   <div class="fld"><label>Waarvoor</label><div class="kcats">${CATS.map(x=>`<button type="button" class="kcat ${c.category===x?'on':''}" data-k="${esc(x)}">${CATI[x]} ${esc(x)}</button>`).join('')}</div></div>
+   <div class="fld"><label>Omschrijving</label><input id="k_desc" value="${esc(c.desc||'')}" placeholder="bv. 4 semi-slicks"></div>
+   <div class="fld half"><label>Betaald door</label><select id="k_by">${opts(dOpts(),c.paidBy)}</select></div><div class="fld half"><label>Datum</label><input id="k_date" type="date" value="${esc(c.date||today())}"></div>
+   <div class="fld"><label>Trackday</label><select id="k_ev">${opts(eOpts(),c.eventId||'')}</select></div>
+   <div class="fld"><label>Verdeling</label><div class="seg" style="margin:0 0 8px"><button type="button" class="${c.mode!=='exact'?'on':''}" data-m="equal">Gelijk</button><button type="button" class="${c.mode==='exact'?'on':''}" data-m="exact">Exacte bedragen</button></div>
+    <div id="k_eq" style="${c.mode==='exact'?'display:none':''}"><div class="checks">${drivers().map(d=>`<label class="ck"><input type="checkbox" value="${d.id}" ${(c.split||ids).includes(d.id)?'checked':''}>${avHTML(d.id,'sm')}${esc(d.name)}</label>`).join('')}</div><div class="mu" id="k_each" style="margin-top:6px;font-size:12px"></div></div>
+    <div id="k_ex" style="${c.mode==='exact'?'':'display:none'}">${drivers().map(d=>`<div class="row" style="margin-bottom:6px;flex-wrap:nowrap">${avHTML(d.id,'sm')}<span style="width:80px">${esc(d.name)}</span><input type="number" inputmode="decimal" step="0.01" data-sh="${d.id}" value="${esc(sh[d.id]??'')}" placeholder="0,00"></div>`).join('')}<div class="mu" id="k_rest" style="font-size:12px"></div></div></div>
+   ${canUpload()?`<div class="fld"><label>Bonnetje (optioneel)</label><input id="k_rc" type="file" accept="image/*"></div>`:''}
+   <div class="mact">${isNew?'':'<button type="button" class="btn red sm" id="k_del">Verwijder</button>'}<span class="sp"></span><button type="button" class="btn ghost" data-act="close">Annuleer</button><button class="btn pri">Opslaan</button></div></form>`,()=>{
+   const f=$('#kf');let cat=c.category,mode=c.mode==='exact'?'exact':'equal';
+   const upd=()=>{const a=+String($('#k_amt').value).replace(',','.')||0;const sel=[...f.querySelectorAll('#k_eq input:checked')].map(i=>i.value);$('#k_each').textContent=sel.length?`${eur(a/sel.length)} per persoon`:'Kies minstens één persoon';
+     const s=[...f.querySelectorAll('[data-sh]')].reduce((t,i)=>t+(+String(i.value).replace(',','.')||0),0);const rest=r2(a-s);$('#k_rest').innerHTML=Math.abs(rest)<0.005?'<span class="grn">✔ Klopt</span>':`Nog te verdelen: <b class="${rest<0?'red':''}">${eur(rest)}</b>`};
+   f.addEventListener('input',upd);upd();
+   f.querySelectorAll('.kcat').forEach(b=>b.onclick=()=>{cat=b.dataset.k;f.querySelectorAll('.kcat').forEach(x=>x.classList.toggle('on',x===b))});
+   f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;f.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('#k_eq').style.display=mode==='equal'?'':'none';$('#k_ex').style.display=mode==='exact'?'':'none';upd()});
+   if($('#k_del'))$('#k_del').onclick=()=>ask('Uitgave verwijderen?').then(ok=>{if(ok){closeModal();del('costs',c.id)}});
+   f.onsubmit=async e=>{e.preventDefault();const a=r2(+String($('#k_amt').value).replace(',','.')||0);if(!(a>0)){toast('Vul een bedrag in');return}
+     const o={type:'expense',amount:a,category:cat,desc:$('#k_desc').value.trim(),paidBy:$('#k_by').value,date:$('#k_date').value||today(),eventId:$('#k_ev').value,mode,by:getMe(),receiptId:c.receiptId||''};
+     if(mode==='equal'){o.split=[...f.querySelectorAll('#k_eq input:checked')].map(i=>i.value);if(!o.split.length){toast('Kies minstens één persoon');return}o.shares=null}
+     else{o.shares={};f.querySelectorAll('[data-sh]').forEach(i=>{const v=r2(+String(i.value).replace(',','.')||0);if(v)o.shares[i.dataset.sh]=v});const s=r2(Object.values(o.shares).reduce((t,v)=>t+v,0));if(Math.abs(s-a)>0.01){toast('De bedragen per persoon tellen niet op tot '+eur(a));return}o.split=Object.keys(o.shares)}
+     const rc=$('#k_rc');const id=isNew?uid():c.id;closeModal();
+     if(rc&&rc.files[0]){try{o.receiptId=await storePhoto(rc.files[0],{kind:'receipt',date:o.date,by:getMe()})}catch(e){toast('Bonnetje uploaden mislukt')}}
+     await put('costs',id,o);sfx('click');toast(isNew?'Uitgave toegevoegd':'Uitgave bijgewerkt')}})}
+function payForm(c,pre){const isNew=!c;c=c?clone(c):{date:today(),from:getMe(),to:drivers().find(d=>d.id!==getMe()).id,eventId:kScope!=='open'&&kScope!=='today'?kScope:'',...(pre||{})};
+  openForm({title:isNew?'Terugbetaling':'Terugbetaling bewerken',values:c,required:['amount'],fields:[{k:'from',label:'Van',type:'select',options:dOpts(),half:1},{k:'to',label:'Aan',type:'select',options:dOpts(),half:1},{k:'amount',label:'Bedrag (€)',type:'number',step:'0.01',half:1},{k:'date',label:'Datum',type:'date',half:1}],
+   onSave:v=>{if(v.from===v.to){toast('Kies twee verschillende personen');return}put('costs',isNew?uid():c.id,{type:'payment',from:v.from,to:v.to,amount:r2(+v.amount||0),date:v.date||today(),eventId:c.eventId||'',by:getMe()});toast('Terugbetaling geregistreerd')},onDelete:isNew?null:()=>del('costs',c.id)})}
 
 /* ================= PHOTOS ================= */
 let phEv='',upl=null;
@@ -1266,7 +1324,11 @@ const ACT={
  'g-save':()=>{if(!G.driverId){toast('Kies een rijder');return}gpsSave()},
  'k-new':()=>costForm(),
  'k-edit':d=>costForm(S.costs.find(x=>x.id===d.id)),
- 'k-year':d=>{kYear=d.y;render()},
+ 'k-scope':d=>{kScope=d.s;render()},
+ 'k-pay':()=>{const st=settle(balances()).find(x=>x.from===getMe());payForm(null,st?{to:st.to,amount:st.amt}:{})},
+ 'k-paid':d=>ask(`${nm(d.f)} betaalde ${eur(+d.a)} aan ${nm(d.t)}?`).then(ok=>{if(ok){put('costs',uid(),{type:'payment',from:d.f,to:d.t,amount:+d.a,date:today(),eventId:kScope!=='open'&&kScope!=='today'?kScope:'',by:getMe()});sfx('ach');toast('Afgevinkt ✔')}}),
+ 'k-copy':()=>{const t=settleText(settle(balances()));try{navigator.clipboard.writeText(t).then(()=>toast('Afrekening gekopieerd – plak in WhatsApp'),()=>openModal(`<h2 class="mt">Afrekening</h2><textarea rows="8" style="width:100%">${esc(t)}</textarea>`))}catch(e){openModal(`<h2 class="mt">Afrekening</h2><textarea rows="8" style="width:100%">${esc(t)}</textarea>`)}},
+ 'k-iban':d=>{const t=drv(d.d).iban;try{navigator.clipboard.writeText(t.replace(/\s/g,'')).then(()=>toast('IBAN van '+nm(d.d)+' gekopieerd · '+eur(+d.a)))}catch(e){toast(t)}},
  'p-open':d=>photoOpen(d.id),
  'p-del':d=>ask('Foto verwijderen?').then(async ok=>{if(!ok)return;const p=S.photos.find(x=>x.id===d.id);closeModal();try{if(db)await db.collection('photofull').doc(d.id).delete()}catch(e){}del('photos',d.id)}),
  'p-cap':d=>{const p=S.photos.find(x=>x.id===d.id);openForm({title:'Bijschrift',values:p,fields:[{k:'caption',label:'Bijschrift'},{k:'eventId',label:'Trackday',type:'select',options:eOpts()}],onSave:v=>{const e=evById(v.eventId);patch('photos',p.id,{...v,circuitId:e?e.circuitId:'',date:e?e.date:p.date})}})},
@@ -1280,6 +1342,7 @@ document.addEventListener('change',async e=>{const t=e.target;const ch=t.dataset
   else if(ch==='g'){G[t.dataset.k]=t.value;if(t.dataset.k==='circuitId'){G.sel=null;G.forced=null;const c=circ(t.value);G.mode=c&&c.finish?'finish':'finish'}render()}
   else if(ch==='ph'){phEv=t.value}
   else if(ch==='phf'){uploadPhotos([...t.files])}
+  else if(ch==='iban'){const v=t.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim();const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,iban:v}:d);saveCfg(c);toast('IBAN bewaard')}
   else if(ch==='camauto'){const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,camAuto:t.checked}:d);saveCfg(c);toast(t.checked?'Pits mogen je camera direct live zetten':'Pits moeten eerst vragen')}
   else if(ch==='riderphoto'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const av=await makeAvatar(f);const id=await storePhoto(f,{kind:'rider',date:today(),by:t.dataset.d});const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,photoId:id,avatar:av}:d);await saveCfg(c);toast('Foto opgeslagen');setTimeout(()=>profileOpen(t.dataset.d),300)}catch(e){toast('Upload mislukt')}}
   else if(ch==='carphoto'||ch==='cover'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const id=await storePhoto(f,{kind:ch==='carphoto'?'car':'cover',circuitId:ch==='cover'?t.dataset.id:'',date:today(),by:getMe()});if(ch==='carphoto'){const cc=carById(t.dataset.id||myCar());if(S.cars.some(x=>x.id===cc.id))await patch('cars',cc.id,{photoId:id});else await saveCfg({...clone(cfg()),carPhotoId:id})}else{await patch('circuits',t.dataset.id,{coverId:id});setTimeout(()=>circuitOpen(t.dataset.id),300)}toast('Foto opgeslagen')}catch(e){toast('Upload mislukt')}}
