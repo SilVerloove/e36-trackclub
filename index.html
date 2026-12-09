@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1023,7 +1023,7 @@ function ptRadio(D,big){const tg=[['all','Iedereen']].concat(D.sorted.map(x=>[D.
 function ptMap(D){const c=D.c;const tr=c&&geoOK(c)?makeTracker(c,llList(c.outline),{id:'lvt',geo:true}):null;LVT=tr;return `<div class="pt-map">${tr?tr.svg:`<div class="empty" style="margin:auto">${D.here.length?'Geen GPS-kaart voor dit circuit':'Nog geen auto’s op de baan'}</div>`}</div>`}
 function vPits(){const D=pitsData();PSIG=D.sig;const fs=document.body.classList.contains('pitsfs');LVT=null;
   const tabs=[['ov','🏁 Overzicht'],['map','🗺 Circuit'],['cam','📹 Camera'],['radio','📻 Radio']];
-  const head=`<div class="pt-head"><span class="live">Pits<i></i></span><span class="f1c">${esc(D.c?titles(D.c)[1]:'')}</span>${D.circs.length>1?D.circs.map(id=>`<button class="pt-chip ${id===pitCirc?'on':''}" data-act="pit-c" data-id="${esc(id)}">${esc(id&&circ(id)?titles(circ(id))[1]:'?')}</button>`).join(''):''}<span class="mono pt-n">${D.here.length} auto${D.here.length===1?'':"'s"}</span><span class="sp"></span><div class="pt-tabs">${tabs.map(([k,l])=>`<button class="${PTAB===k?'on':''}" data-act="ptab" data-t="${k}">${l}</button>`).join('')}</div><button class="fsbtn" data-act="turn-test" title="Verbindingstest">🔧</button><button class="fsbtn" data-act="pit-fs" title="Volledig scherm">${fs?'✕':'⛶'}</button></div>`;
+  const head=`<div class="pt-head"><span class="live">Pits<i></i></span><span class="f1c">${esc(D.c?titles(D.c)[1]:'')}</span>${D.circs.length>1?D.circs.map(id=>`<button class="pt-chip ${id===pitCirc?'on':''}" data-act="pit-c" data-id="${esc(id)}">${esc(id&&circ(id)?titles(circ(id))[1]:'?')}</button>`).join(''):''}<span class="mono pt-n">${D.here.length} auto${D.here.length===1?'':"'s"}</span><span class="sp"></span><div class="pt-tabs">${tabs.map(([k,l])=>`<button class="${PTAB===k?'on':''}" data-act="ptab" data-t="${k}">${l}</button>`).join('')}</div>${canUpload()?`<label class="fsbtn file" title="Foto nemen" style="position:relative;overflow:hidden">📷<input type="file" accept="image/*" capture="environment" data-ch="phq" style="position:absolute;inset:0;opacity:0"></label>`:''}<button class="fsbtn" data-act="turn-test" title="Verbindingstest">🔧</button><button class="fsbtn" data-act="pit-fs" title="Volledig scherm">${fs?'✕':'⛶'}</button></div>`;
   if(!db)return `<div class="pits">${head}<div class="pn hint" style="margin-top:10px">De Pits werken in de online versie, als je ingelogd bent.</div></div>`;
   const tw=`<div class="pt-tower tower" id="p-tower">${ptTower(D)}</div>`,tel=`<div class="pt-tel f1tel" id="p-tel">${ptTel(D)}</div>`;let b='';
   if(PTAB==='map')b=`<div class="pt-body g-map">${ptMap(D)}<div class="pt-col">${tw}${ptCam(D)}${tel.replace('pt-tel f1tel','pt-tel f1tel compact')}</div></div>`;
@@ -1346,9 +1346,9 @@ function payForm(c,pre){const isNew=!c;c=c?clone(c):{date:today(),from:getMe(),t
 
 /* ================= PHOTOS ================= */
 let phEv='',upl=null;
-function vPhotos(){let h=`<h1 class="vt">Foto's</h1>`;
+function vPhotos(){if(!phEv){const td=S.events.find(e=>e.date===today());if(td)phEv=td.id}let h=`<h1 class="vt">Foto's</h1>`;
   if(canUpload())h+=`<div class="pn"><div class="form"><div class="fld half"><label>Trackday</label><select data-ch="ph" data-k="ev">${opts(eOpts(),phEv)}</select></div><div class="fld half"><label>Bijschrift (optioneel)</label><input id="ph-cap" placeholder="bv. Eau Rouge in de regen"></div></div>
-   <div class="row" style="margin-top:10px"><div class="file btn pri">${upl?esc(upl):'+ Foto\'s uploaden'}<input type="file" accept="image/*" multiple data-ch="phf" ${upl?'disabled':''}></div><span class="mu">Foto's worden automatisch verkleind.</span></div></div>`;
+   <div class="row" style="margin-top:10px"><div class="file btn pri">📷 ${upl?esc(upl):'Foto nemen'}<input type="file" accept="image/*" capture="environment" data-ch="phf" ${upl?'disabled':''}></div><div class="file btn">🖼 Uit galerij<input type="file" accept="image/*" multiple data-ch="phf" ${upl?'disabled':''}></div><span class="mu">Foto's worden automatisch verkleind.</span></div></div>`;
   else h+=`<div class="pn hint">Foto's toevoegen kan als je ingelogd bent.</div>`;
   if(!S.photos.filter(p=>!p.kind).length)return h+`<div class="pn empty"><b>Nog geen foto's</b></div>`;
   const groups={};S.photos.filter(p=>!p.kind).forEach(p=>{const k=p.eventId||'_';(groups[k]=groups[k]||[]).push(p)});
@@ -1472,6 +1472,7 @@ document.addEventListener('change',async e=>{const t=e.target;const ch=t.dataset
   else if(ch==='g'){G[t.dataset.k]=t.value;if(t.dataset.k==='circuitId'){G.sel=null;G.forced=null;const c=circ(t.value);G.mode=c&&c.finish?'finish':'finish'}render()}
   else if(ch==='ph'){phEv=t.value}
   else if(ch==='phf'){uploadPhotos([...t.files])}
+  else if(ch==='phq'){const td=S.events.find(e=>e.date===today());if(td)phEv=td.id;uploadPhotos([...t.files])}
   else if(ch==='iban'){const v=t.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim();const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,iban:v}:d);saveCfg(c);toast('IBAN bewaard')}
   else if(ch==='camauto'){const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,camAuto:t.checked}:d);saveCfg(c);toast(t.checked?'Pits mogen je camera direct live zetten':'Pits moeten eerst vragen')}
   else if(ch==='riderphoto'){const f=t.files[0];if(!f||!canUpload())return;toast('Foto uploaden…');try{const av=await makeAvatar(f);const id=await storePhoto(f,{kind:'rider',date:today(),by:t.dataset.d});const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===t.dataset.d?{...d,photoId:id,avatar:av}:d);await saveCfg(c);toast('Foto opgeslagen');setTimeout(()=>profileOpen(t.dataset.d),300)}catch(e){toast('Upload mislukt')}}
