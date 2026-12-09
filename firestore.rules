@@ -1,13 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Enkel deze drie Google-accounts mogen lezen en schrijven.
+    // Enkel deze accounts mogen lezen en schrijven (Google-login of e-maillink).
     function lid() {
-      return request.auth != null && request.auth.token.email in [
-        'EMAIL1@gmail.com',
-        'EMAIL2@gmail.com',
-        'EMAIL3@gmail.com'
-      ];
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'verloovesil@gmail.com',
+          'verloovearne@hotmail.be'
+          // ,'BRENDY@...'   <- Brendy hier toevoegen
+        ];
     }
     match /{document=**} {
       allow read, write: if lid();

@@ -475,7 +475,9 @@ function startSync(){
   liveUnsub=null;liveSubscribe();radioUnsub=null;radioSubscribe();callsUnsub=null;callsSubscribe();unsubs.push(()=>{if(callsUnsub){callsUnsub();callsUnsub=null}});unsubs.push(()=>{if(radioUnsub){radioUnsub();radioUnsub=null}});unsubs.push(()=>{if(liveUnsub){liveUnsub();liveUnsub=null}});
   unsubs.push(db.doc('config/main').onSnapshot({includeMetadataChanges:true},s=>{CFG=s.exists?s.data():null;mark('cfg',s.metadata);render()},fail));
 }
-function loginScreen(msg){$('#view').innerHTML=`<div class="gl hero2 noimg" style="margin-top:10px"></div><div class="gl" style="padding:26px 20px;margin-top:-60px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in met je Google-account om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button></div>`}
+function loginScreen(msg){$('#view').innerHTML=`<div class="gl hero2 noimg" style="margin-top:10px"></div><div class="gl" style="padding:26px 20px;margin-top:-60px;text-align:center"><div class="t1" style="position:relative;z-index:5">Welkom bij</div><div class="t2" style="position:relative;z-index:5;font-size:32px;font-style:italic">E36 Track Club</div><p style="position:relative;z-index:5;margin:14px 0 20px;color:#dbe9ff">${esc(msg||'Log in om de gedeelde agenda, tijden, kosten en foto\'s te zien.')}</p><button class="btn pri big" style="position:relative;z-index:5" data-act="login">Inloggen met Google</button><div style="position:relative;z-index:5;margin:18px 0 8px;color:#9fb6d8;font-size:12px;letter-spacing:.12em">OF MET E-MAIL (HOTMAIL, OUTLOOK…)</div><div style="position:relative;z-index:5;display:flex;gap:8px"><input id="lmail" type="email" inputmode="email" autocomplete="email" placeholder="jouw@email.be" style="flex:1;min-width:0"><button class="btn" data-act="mlogin">${PENDLINK?'Bevestig':'Stuur link'}</button></div></div>`}
+let PENDLINK=false;
+async function mailLogin(){const m=($('#lmail').value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(m))return toast('Vul een geldig e-mailadres in');const auth=firebase.auth();try{if(PENDLINK){await auth.signInWithEmailLink(m,location.href);localStorage.removeItem('e36_mail');PENDLINK=false;history.replaceState(null,'',location.pathname)}else{await auth.sendSignInLinkToEmail(m,{url:location.origin+location.pathname,handleCodeInApp:true});localStorage.setItem('e36_mail',m);loginScreen('Check je mailbox ('+m+') en tik op de link om in te loggen. Kijk ook bij spam.')}}catch(e){toast('Inloggen mislukt: '+(e.code||''))}}
 async function init(){
   const C=window.FIREBASE_CONFIG;
   if(!(window.firebase&&C&&C.apiKey)){loadLocal();setStatus('local');ensureCar();route();if(!S.circuits.length)seedCircuits();return}
@@ -483,7 +485,8 @@ async function init(){
   try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
   const auth=firebase.auth();
   try{await auth.getRedirectResult()}catch(e){toast('Inloggen mislukt: '+(e.code||''))}
-  auth.onAuthStateChanged(u=>{USER=u;if(u){startSync();route()}else{unsubs.forEach(x=>x());unsubs=[];setStatus('local');loginScreen()}});
+  if(auth.isSignInWithEmailLink(location.href)){const m=localStorage.getItem('e36_mail');if(m){try{await auth.signInWithEmailLink(m,location.href);localStorage.removeItem('e36_mail')}catch(e){toast('Inloglink ongeldig of verlopen')}history.replaceState(null,'',location.pathname)}else PENDLINK=true}
+  auth.onAuthStateChanged(u=>{USER=u;if(u){startSync();route()}else{unsubs.forEach(x=>x());unsubs=[];setStatus('local');loginScreen(PENDLINK?'Vul je e-mailadres opnieuw in om de inloglink te bevestigen.':'')}});
 }
 async function doLogin(){const auth=firebase.auth();const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-environment')await auth.signInWithRedirect(p);else toast('Inloggen mislukt: '+(e.code||''))}}
 /* ---------- routing / render ---------- *//* ---------- routing / render ---------- */
@@ -1272,6 +1275,7 @@ const ACT={
  profile:(d,t,e)=>{e.stopPropagation();profileOpen(d.d)},
  'go-sessions':()=>{tsub='sessions';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
  'go-race':()=>{tsub=liveActive().length&&!(LV&&LV.running)?tsub:'live';lsSet('e36tc_tsub',tsub);location.hash='timing';route()},
+ mlogin:()=>mailLogin(),
  login:()=>doLogin(),
  logout:()=>ask('Uitloggen?').then(ok=>{if(ok){closeModal();firebase.auth().signOut()}}),
  seed:()=>seedCircuits(),
