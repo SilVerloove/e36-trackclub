@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -346,7 +346,7 @@ button.ci{appearance:none;border:0;cursor:pointer}
 .hud-top{flex-wrap:wrap}
 .camask{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;background:rgba(3,6,13,.8);padding:20px}
 .cab{max-width:380px;text-align:center;background:linear-gradient(180deg,#1a2235,#0b1019);border:2px solid #ff2e4a;border-radius:14px;padding:20px}
-.twcam{margin-left:8px;background:#123574;border:1px solid #2a7bff;border-radius:8px;font-size:18px;padding:4px 8px;cursor:pointer}.twcam.on{background:#9b0f22;border-color:#ff3355}
+.twcam{margin-left:8px;background:#123574;border:1px solid #2a7bff;border-radius:8px;font-size:18px;padding:4px 8px;cursor:pointer}.twcam.on{background:#9b0f22!important;border-color:#ff3355!important;animation:hcbp 1.2s infinite}.pt-tower .tw-r{flex-wrap:nowrap}.pt-tower .tw-car{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .fsbtn{margin-left:10px;background:#1b2a44;border:1px solid #3a5a8a;color:#dfeaff;border-radius:8px;padding:5px 10px;font:600 12px inherit;cursor:pointer}
 .pcam{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 6px;padding:14px 16px;border-radius:14px;border:2px solid #2a7bff;background:linear-gradient(180deg,#1d4fa8,#123574);color:#fff;font:inherit;text-align:left;cursor:pointer}
 .pcam i{font-style:normal;font-size:30px;line-height:1}.pcam b{display:block;font-size:18px;letter-spacing:.06em}.pcam small{display:block;opacity:.8;font-size:12px;margin-top:2px}
@@ -357,6 +357,36 @@ body.pitsfs main{max-width:none;padding:8px 12px}
 @media (min-width:820px){body.pitsfs .pitsgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
  body.pitsfs .pitsgrid .f1map svg{max-height:62vh}
  body.pitsfs #pitwin{width:min(54vw,860px);left:12px;right:auto;bottom:12px}}
+body.pitsmode main{max-width:none;padding:8px 10px 0}
+.pits{display:flex;flex-direction:column;gap:8px;min-height:0;height:calc(100dvh - 150px)}
+.pt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#174da8,#2a7bff);border-radius:10px;padding:6px 10px}
+.pt-head .live{font:900 italic 16px 'Titillium Web';text-transform:uppercase}.pt-head .f1c{font:800 italic 15px 'Titillium Web'}.pt-n{font-size:12px;opacity:.85}
+.pt-chip,.pt-tabs button,.pt-rto button{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;border-radius:8px;padding:7px 12px;font:800 13px 'Titillium Web';cursor:pointer}
+.pt-chip.on,.pt-tabs button.on,.pt-rto button.on{background:#fff;color:#0c2a63}
+.pt-tabs{display:flex;gap:6px}
+.pt-body{flex:1;min-height:0;display:grid;gap:10px}
+.pt-col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.pt-body.g-ov{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr)}
+.pt-body.g-map{grid-template-columns:minmax(0,1fr) 360px}
+.pt-body.g-cam{grid-template-columns:minmax(0,1fr) 340px}
+.pt-body.g-radio{grid-template-columns:minmax(0,1fr) 340px}
+.pt-map{flex:1;min-height:140px;display:flex;background:#0b111c;border-radius:10px;overflow:hidden}.pt-map svg{width:100%;height:100%}
+.pt-tower{flex:0 1 auto;max-height:42%;overflow:auto;margin:0}.g-map .pt-tower,.g-cam .pt-tower,.g-radio .pt-tower{max-height:none;flex:1}
+.pt-tel{margin:0;overflow:auto;flex:1}.pt-tel.compact .gwrap{display:none}.pt-cmp{display:none;align-items:baseline;gap:6px;margin:6px 0}.pt-cmp b{font:900 italic 38px 'Titillium Web'}.pt-cmp span{margin-left:auto;font-size:20px}.pt-tel.compact .pt-cmp{display:flex}.pt-tel .gwrap{max-width:260px;margin:4px auto}
+.pt-secs{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px}.pt-secs>div{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9fb6d8}
+.pt-cam{position:relative;aspect-ratio:16/9;background:#05080e;border:1px solid #1d2a40;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:10px;flex:0 0 auto}
+.g-cam .pt-cam{aspect-ratio:auto;height:100%}
+.pt-cam .pcam{margin:0;max-width:420px}
+.pt-radio{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#0d121b;border:1px solid #1d2a40;border-radius:10px;padding:8px}
+.pt-radio .radlist{flex:1;min-height:60px;max-height:none;border-radius:8px}
+.pt-radio:not(.big) .pitg{grid-template-columns:repeat(4,1fr)}.pt-radio:not(.big) .pitg button{padding:7px 2px;font-size:11px}
+.pt-radio.big .pitg button{padding:14px 4px;font-size:14px}
+.pt-rto{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pt-rto .lbl{margin-right:4px}
+.pt-tip{font-size:12px}
+#pitwin.docked{z-index:19;border-radius:10px;border-width:1px}#pitwin.docked video{aspect-ratio:auto;height:calc(100% - 38px)}
+body.pitsfs .pits{height:calc(100dvh - 16px)!important}
+@media (max-width:900px) and (orientation:portrait){.pits{height:auto!important}.pt-body,.pt-body.g-ov,.pt-body.g-map,.pt-body.g-cam,.pt-body.g-radio{grid-template-columns:1fr}.pt-map{min-height:300px}.pt-radio .radlist{min-height:220px}.g-cam .pt-cam{aspect-ratio:16/9;height:auto}}
+@media (max-width:900px) and (orientation:landscape){.pt-body.g-ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-ov>.pt-col:nth-child(2){display:none}}
 #pitwin{position:fixed;right:10px;bottom:96px;z-index:85;width:min(78vw,340px);border-radius:12px;overflow:hidden;background:#000;border:2px solid #e10600;box-shadow:0 10px 30px rgba(0,0,0,.7)}
 #pitwin.big{left:6px;right:6px;width:auto;top:70px;bottom:auto}
 #pitwin video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
@@ -379,7 +409,7 @@ body.pitsfs main{max-width:none;padding:8px 12px}
 .kic{font-size:26px;width:36px;text-align:center}.kme{text-align:right;font-size:11px;line-height:1.2;min-width:74px}.kme b{font:700 14px 'JetBrains Mono'}
 .kcats{display:flex;flex-wrap:wrap;gap:6px}.kcat{appearance:none;border:1px solid var(--ln2);background:#0b111c;color:#cfe2ff;padding:7px 10px;border-radius:16px;font:700 12px 'Titillium Web';cursor:pointer}.kcat.on{background:var(--ac);border-color:var(--ac);color:#fff}
 /* nav */
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(5,8,14,.97);border-top:1px solid var(--ln);padding:6px 2px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mu);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;position:relative}
 .bnav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 .bnav a.on{color:#fff}.bnav a.on:before{content:"";position:absolute;top:-6px;left:22%;right:22%;height:2px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
@@ -419,6 +449,7 @@ input[type=color]{padding:2px;height:42px}
   <a href="#garage" data-v="garage"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M8 20v-6h8v6"/></svg>Garage</a>
   <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
   <a href="#timing" data-v="timing" class="race"><span class="rbtn"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg></span>Race</a>
+  <a href="#pits" data-v="pits"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/></svg>Pits</a>
   <a href="#circuits" data-v="circuits"><svg viewBox="0 0 24 24"><path d="M5 18c-2-3 0-7 3-8s3-5 6-5 5 3 4 6-4 3-3 6 3 3 2 4-8 2-12-3z"/></svg>Circuits</a>
   <a href="#photos" data-v="photos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-3h4l2 3"/></svg>Foto's</a>
 </nav>
@@ -508,13 +539,13 @@ async function init(){
 }
 async function doLogin(){const auth=firebase.auth();const p=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-environment')await auth.signInWithRedirect(p);else toast('Inloggen mislukt: '+(e.code||''))}}
 /* ---------- routing / render ---------- *//* ---------- routing / render ---------- */
-const VIEWS={garage:vGarage,agenda:vAgenda,timing:vTiming,circuits:vCircuits,costs:vCosts,photos:vPhotos};
+const VIEWS={garage:vGarage,agenda:vAgenda,timing:vTiming,pits:vPits,circuits:vCircuits,costs:vCosts,photos:vPhotos};
 let cur='garage';
 function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'garage';document.querySelectorAll('.bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(cur==='costs'?'garage':cur)));render();const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pitsfs')){document.body.classList.remove('pitsfs');render()}});
-function render(){if(db&&!USER)return;if(!(cur==='timing'&&tsub==='pits'))document.body.classList.remove('pitsfs');document.body.classList.toggle('hudon',cur==='timing'&&tsub==='live'&&!!LV&&!!LV.running);clearTimeout(render._a);render._a=setTimeout(checkAchievements,800);const el=$('#view');el.innerHTML=VIEWS[cur]();afterRender()}
-function afterRender(){if(cur==='timing'&&tsub==='pits'){setGauge(PSV,0,240);lvCars();if(!ptRaf)ptRaf=requestAnimationFrame(pitTick)}if(cur==='timing'&&tsub==='live'){setGauge(LV?LV.v||0:0,LV?LV.ag||0:0,240);lvCars()}if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
+function render(){if(db&&!USER)return;if(!isPits())document.body.classList.remove('pitsfs');document.body.classList.toggle('pitsmode',isPits());document.body.classList.toggle('hudon',cur==='timing'&&tsub==='live'&&!!LV&&!!LV.running);clearTimeout(render._a);render._a=setTimeout(checkAchievements,800);const el=$('#view');el.innerHTML=VIEWS[cur]();afterRender()}
+function afterRender(){if(isPits()){pitsSize();setGauge(PSV,0,240);lvCars();if(!ptRaf)ptRaf=requestAnimationFrame(pitTick);if($('#radlist'))radioRender();const f=$('#rform');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#rtxt').value.trim();if(v){radioSend('text',v,null,PRTO);$('#rtxt').value=''}};pitWin()}dockCam();if(cur==='timing'&&tsub==='live'){setGauge(LV?LV.v||0:0,LV?LV.ag||0:0,240);lvCars()}if(cur==='timing'){if(tsub==='live'&&LV&&LV.running&&!lvRaf)lvRaf=requestAnimationFrame(lvTick);if(tsub==='stopwatch'&&T.running&&!raf)raf=requestAnimationFrame(tick);if(tsub==='gps'&&G)drawGps()}}
 
 /* ---------- options ---------- */
 const cOpts=(empty='— kies circuit —')=>[['',empty],...S.circuits.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.id,c.name])];
@@ -661,7 +692,7 @@ let raf=null;
 const saveT=()=>lsSet('e36tc_timer',T);
 function tick(){raf=null;if(cur!=='timing'||tsub!=='stopwatch'||!T.running)return;const now=Date.now();const a=document.getElementById('tm-cur');if(a)a.textContent=fmtT(now-T.lapStart);const b=document.getElementById('tm-sec');if(b)b.textContent=fmtS(now-T.secStart);raf=requestAnimationFrame(tick)}
 function vTiming(){if(tsub==='live'&&LV&&LV.running)return hudView();
-  const T5=[['live','🚗 In de auto'],['pits','🧰 Pits'],['stopwatch','Stopwatch'],['gps','GPX'],['sessions','Sessies']];
+  if(tsub==='pits')tsub='live';const T5=[['live','🚗 In de auto'],['stopwatch','Stopwatch'],['gps','GPX'],['sessions','Sessies']];
   let h=`<h1 class="vt">Race</h1><div class="seg">${T5.map(([k,l])=>`<button class="${tsub===k?'on':''}" data-act="t-sub" data-s="${k}">${l}</button>`).join('')}</div>`;
   if(tsub==='live')h+=liveView();else if(tsub==='pits')h+=pitsView();else if(tsub==='stopwatch')h+=swView();else if(tsub==='gps')h+=gpsView();else h+=sessView();return h}
 function swView(){
@@ -744,7 +775,7 @@ function camStats(pc,ref,side,st){let n=0;const iv=setInterval(async()=>{if(pc.c
     if(x.type==='candidate-pair'&&(x.selected||x.nominated)&&x.state==='succeeded')pair=x});
   if(pair){o.loc=(byId[pair.localCandidateId]||{}).candidateType;o.rem=(byId[pair.remoteCandidateId]||{}).candidateType}
   if(st){const vt=st.getVideoTracks()[0];if(vt){o.track=vt.readyState;o.muted=vt.muted;o.enabled=vt.enabled}}
-  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const f=c=>c?`h${c.host} s${c.srflx} r${c.relay}`:'-';const d=document.getElementById('pwdiag');if(d)d.textContent=`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} fr · tablet ${f(pc._lc)} · auto ${f(pc._rc)} · turn ${window.ICE_SERVERS?ICE_SERVERS.length:0}${pc._err?' · fout '+pc._err:''}`}
+  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const f=c=>c?`h${c.host} s${c.srflx} r${c.relay}`:'-';const d=document.getElementById('pwdiag');if(d)d.textContent=(o.cs==='connected'&&o.frames>0)?`● ${o.w||0}×${o.h||0}`:`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} fr · tablet ${f(pc._lc)} · auto ${f(pc._rc)} · turn ${window.ICE_SERVERS?ICE_SERVERS.length:0}${pc._err?' · fout '+pc._err:''}`}
   ref.update({['st_'+side]:o}).catch(()=>{})}catch(e){}},3000)}
 async function camAccept(id){document.querySelectorAll('.camask').forEach(x=>x.remove());const ref=db.collection('calls').doc(id);let st;try{st=await camStream()}catch(e){ref.update({state:'camerr',err:(e&&e.name)||'fout'}).catch(()=>{});toast('Camera kon niet starten ('+((e&&e.name)||'fout')+'). Geef de app toegang tot camera in de instellingen.');return}
   if(CALL)camEnd(true);const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);CALL={id,pc,unsubs:[]};
@@ -763,13 +794,13 @@ async function camRequest(carDev){if(!db||!USER){toast('Live camera werkt in de 
   const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);PCALL.pc=pc;
   pc.ontrack=e=>{if(!PCALL)return;PCALL.stream=e.streams[0]||new MediaStream([e.track]);const v=$('#pcam');if(v&&v.srcObject!==PCALL.stream){v.srcObject=PCALL.stream;v.play().catch(()=>{})}};
   pc.onicecandidateerror=e=>{pc._err=(e.errorCode||'')+''};pc.onicecandidate=e=>{if(e.candidate){cnt(pc,'_lc',e.candidate.type||ctyp(e.candidate));ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})}};
-  pc.onconnectionstatechange=()=>{if(!PCALL||PCALL.pc!==pc)return;const cs=pc.connectionState;if(cs==='connected'){PCALL.state='live';pitWin();pwStatus('');const v=$('#pcam');if(v){if(PCALL.stream&&v.srcObject!==PCALL.stream)v.srcObject=PCALL.stream;v.play().catch(()=>{})}if(cur==='timing'&&tsub==='pits')render();return}pwStatus(cs==='connecting'?'🔗 Verbinden met de auto…':cs==='disconnected'?'⚠️ Verbinding hapert…':cs==='failed'?'❌ Verbinding mislukt':'');if(cs==='failed'){toast('Geen verbinding met de camera – probeer opnieuw');camHang()}};
+  pc.onconnectionstatechange=()=>{if(!PCALL||PCALL.pc!==pc)return;const cs=pc.connectionState;if(cs==='connected'){PCALL.state='live';pitWin();pwStatus('');const v=$('#pcam');if(v){if(PCALL.stream&&v.srcObject!==PCALL.stream)v.srcObject=PCALL.stream;v.play().catch(()=>{})}if(isPits())render();return}pwStatus(cs==='connecting'?'🔗 Verbinden met de auto…':cs==='disconnected'?'⚠️ Verbinding hapert…':cs==='failed'?'❌ Verbinding mislukt':'');if(cs==='failed'){toast('Geen verbinding met de camera – probeer opnieuw');camHang()}};
   await ref.set({pits:DEV,pitsDriver:getMe(),car:carDev,state:'req',t:Date.now(),ua:navigator.userAgent.slice(0,120)});camStats(pc,ref,'pits');
   let answered=false;pwStatus('⏳ Wachten op toestemming van de chauffeur…');PCALL.unsubs.push(ref.onSnapshot(async s=>{const d=s.data();if(!d||!PCALL||PCALL.id!==ref.id)return;if(d.state==='declined'){toast('Chauffeur weigerde de camera');camHang(true)}else if(d.state==='camerr'){toast('Camera van de auto kon niet starten ('+(d.err||'?')+')');camHang(true)}else if(d.state==='ended'){toast('Camera gestopt door de chauffeur');camHang(true)}else if(d.offer&&!answered){answered=true;PCALL.state='conn';pwStatus('🔗 Toestemming ok – verbinden…');try{await pc.setRemoteDescription(d.offer);iq.flush();const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await ref.update({answer:{type:ans.type,sdp:ans.sdp},state:'live'})}catch(e){toast('Camera: verbinden mislukt ('+e.name+')');camHang()}}}));
   PCALL.unsubs.push(ref.collection('dc').onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type==='added')iq.add(c.doc.data())})));
   setTimeout(()=>{if(PCALL&&PCALL.id===ref.id&&PCALL.state==='req'){toast('Geen antwoord van de auto – staat de gsm op “In de auto” met het scherm aan?');camHang()}},45000);setTimeout(()=>{if(PCALL&&PCALL.id===ref.id&&PCALL.state==='conn'){toast('Geen beeld ontvangen – probeer opnieuw');camHang()}},70000)}
 function pwStatus(t){const w=document.getElementById('pwwait');if(w){w.textContent=t;w.style.display=t?'':'none'}}
-function camHang(silent){if(!PCALL)return;const p=PCALL;PCALL=null;if(p.rec)pcamRecStop(p);p.unsubs.forEach(u=>{try{u()}catch(e){}});try{p.pc.close()}catch(e){}if(!silent&&db)db.collection('calls').doc(p.id).update({state:'hangup'}).catch(()=>{});const w=$('#pitwin');if(w)w.remove();if(cur==='timing'&&tsub==='pits')setTimeout(render,0)}
+function camHang(silent){if(!PCALL)return;const p=PCALL;PCALL=null;if(p.rec)pcamRecStop(p);p.unsubs.forEach(u=>{try{u()}catch(e){}});try{p.pc.close()}catch(e){}if(!silent&&db)db.collection('calls').doc(p.id).update({state:'hangup'}).catch(()=>{});const w=$('#pitwin');if(w)w.remove();if(isPits())setTimeout(render,0)}
 function pitWin(){let w=$('#pitwin');if(!PCALL){if(w)w.remove();return}const x=LIVEC.find(y=>(y.dev||y.id)===PCALL.car)||{};
   if(!w){w=document.createElement('div');w.id='pitwin';w.innerHTML=`<video id="pcam" playsinline autoplay muted></video><div class="pw-wait" id="pwwait">📡 Verbinden met de auto…</div><div id="pwdiag" style="position:absolute;left:6px;top:4px;font:10px monospace;color:#9fb6d8;text-shadow:0 1px 2px #000;pointer-events:none"></div><div class="pw-bar"><span class="live">● LIVE <b id="pwname"></b></span><span class="sp"></span><button data-act="cam-mute" id="pwmute">🔇</button><button data-act="cam-rec" id="pwrec">⏺</button><button data-act="cam-big">⤢</button><button data-act="cam-hang">✕</button></div>`;document.body.appendChild(w)}
   $('#pwname').textContent=x.driverId?drvCode(x.driverId)+' · '+carById(x.carId).name:'';$('#pwwait').style.display=PCALL.state==='live'?'none':'flex'}
@@ -849,7 +880,7 @@ const DRVMSG=['✔ COPY','PIT IN','BANDEN','REMMEN','⚠ PROBLEEM','HERHAAL'];
 const PITMSG=['BOX BOX','PUSH PUSH','LAATSTE RONDE','+1 RONDE','RUSTIG AAN','GELE VLAG','RODE VLAG','ALLES OK 👍'];
 const rSeen=()=>lsGet('e36tc_rseen',0);
 function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));
-  const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen)radioRender();const hf=document.getElementById('hr-feed');if(hf)hf.innerHTML=hudFeedHTML()},()=>{})}
+  const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen||document.getElementById('radlist'))radioRender();const hf=document.getElementById('hr-feed');if(hf)hf.innerHTML=hudFeedHTML()},()=>{})}
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
 function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
   sfx('radio');buzz();const d=document.createElement('div');d.className='radpop '+(m.type==='pit'?'pit':'');
@@ -908,7 +939,7 @@ function setGauge(v,acc,max){const e=id=>document.getElementById(id);const sp=e(
 /* ---- multi-car live sharing ---- */
 const DEV=lsGet('e36tc_dev',null)||(()=>{const d=uid();lsSet('e36tc_dev',d);return d})();
 let LIVEC=[],liveUnsub=null;
-function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(cur==='timing'&&(tsub==='live'||tsub==='pits')){if(tsub==='pits'||!LV||!LV.running)render();else lvCars()}},()=>{})}
+function liveSubscribe(){if(!db||liveUnsub)return;liveUnsub=db.collection('live').onSnapshot(s=>{LIVEC=s.docs.map(d=>({...d.data(),id:d.id}));if(isPits())pitsLive();else if(cur==='timing'&&tsub==='live'){if(!LV||!LV.running)render();else lvCars()}},()=>{})}
 const liveActive=()=>LIVEC.filter(x=>x.id!==DEV&&Date.now()-(x.updatedAt||0)<45000);
 function lvPublish(force){const L=LV;if(!db||!L||!L.last)return;const n=Date.now();if(!force&&n-(L.pubT||0)<((L.v||0)<15?30000:3000))return;L.pubT=n;const v=L.laps.filter(l=>!l.x);
   db.collection('live').doc(DEV).set({dev:DEV,carId:L.carId||myCar(),driverId:L.driverId,circuitId:L.circuitId||'',lat:+L.last.lat.toFixed(6),lon:+L.last.lon.toFixed(6),v:Math.round(L.v||0),lap:L.lapStart!=null?L.laps.length+1:0,lapStartAgo:L.lapStart!=null?Math.round(L.last.t-L.lapStart):null,last:L.laps.length?L.laps[L.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:L.cur||[],updatedAt:n}).catch(()=>{})}
@@ -946,7 +977,7 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
 function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
   return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
-function pitTick(){if(!(cur==='timing'&&tsub==='pits')){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
+function pitTick(){if(!isPits()){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
 function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
 function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto's die live rijden, met kaart, posities en telemetrie. Dat werkt in de online versie (GitHub) waar jullie ingelogd zijn.</div>`;
   const fsb=`<button class="fsbtn" data-act="turn-test">🔧 Test</button><button class="fsbtn" data-act="pit-fs">${document.body.classList.contains('pitsfs')?'✕ Sluiten':'⛶ Volledig scherm'}</button>`;
@@ -968,6 +999,43 @@ function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto'
     <div class="srow"><span>Laatste ronde</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div class="srow" style="border:0"><span>Beste ronde</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div>
     <div class="lbl" style="margin:12px 0 6px">Pitbord naar ${esc(drvCode(sel.driverId))} · ${esc(car.name)}</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}" data-to="${esc(PSEL)}">${esc(p)}</button>`).join('')}</div>
     <div class="row" style="margin-top:10px"><button class="btn sm" data-act="radio">📻 Team Radio (iedereen)</button></div></div></div></div>`}
+/* ===== PITS (eigen tab) ===== */
+let PTAB=lsGet('e36tc_ptab','ov'),PRTO='all',PSIG='';
+const isPits=()=>cur==='pits';
+function pitsData(){const act=db?pitCars():[];const circs=[...new Set(act.map(x=>x.circuitId||''))];if(pitCirc==null||!circs.includes(pitCirc))pitCirc=circs.length?circs[0]:null;
+  const here=act.filter(x=>(x.circuitId||'')===pitCirc);const c=pitCirc?circ(pitCirc):null;const key=x=>x.dev||x.id;const sorted=here.slice().sort((a,b)=>(a.best??1e12)-(b.best??1e12));
+  if(sorted.length&&(!PSEL||!here.some(x=>key(x)===PSEL)))PSEL=key(sorted[0]);const sel=here.find(x=>key(x)===PSEL)||null;
+  return {act,circs,here,c,key,sorted,sel,sig:circs.join('|')+'#'+sorted.map(key).sort().join(',')+'#'+PTAB}}
+function ptTower(D){const bests=D.here.filter(x=>x.best!=null).map(x=>x.best);const bestAll=bests.length?Math.min(...bests):null;
+  if(!D.sorted.length)return '<div class="mu" style="padding:12px">Nog geen auto’s op de baan. Start op de gsm in de auto <b>🚗 In de auto</b>.</div>';
+  return D.sorted.map((x,i)=>{const cr=carById(x.carId);const k=D.key(x);const on=PCALL&&PCALL.car===k;return `<div class="tw-r ${k===PSEL?'me':''}" data-act="psel" data-dev="${esc(k)}" style="cursor:pointer"><span class="tw-p">${i+1}</span><span class="tw-b" style="background:${esc(cr.color)}"></span>${avHTML(x.driverId,'sm')}<span class="tw-c">${esc(drvCode(x.driverId))}</span><span class="tw-car">${esc(cr.name)}</span><span class="sp"></span><span class="tw-l">L${x.lap||'–'}</span><span class="tw-t ${x.best!=null&&x.best===bestAll?'pur':''}">${x.best!=null?fmtT(x.best):'–'}</span><button class="twcam ${on?'on':''}" data-act="${on?'pcam-off':'cam-req'}" data-dev="${esc(k)}" title="Camera">📹</button></div>`}).join('')}
+function ptTel(D){const sel=D.sel;if(!sel)return '<div class="mu" style="padding:12px">Selecteer een auto.</div>';const c=D.c;const B=secBests(pitCirc,sel.driverId,[]);const nS=c&&(c.sectors||[]).length?c.sectors.length+1:0;PSV=sel.v||0;
+  return `<div class="row">${avHTML(sel.driverId,'m2')}<b style="font-size:18px">${esc(drv(sel.driverId).name)}</b>${carTag(sel.carId)}<span class="sp"></span><span class="mono">LAP ${sel.lap||'–'}</span></div>
+   <div class="gwrap">${gaugeSVG(240)}<div class="gcenter"><div class="gspd">${sel.v||0}</div><div class="gunit">KM/U</div><div class="gtime" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</div></div></div>
+   <div class="pt-cmp"><b>${sel.v||0}</b><small>km/u</small><span class="mono" data-ls="${sel.lapStartAgo??''}" data-up="${sel.updatedAt}">${sel.lapStartAgo!=null?fmtT(carLapNow(sel)):'-:--.---'}</span></div>
+   <div class="pt-secs">${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div><span>S${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):'–'}</span></div>`}).join('')}<div><span>Laatste</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div><span>Beste</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div></div>`}
+function ptCam(D){const sel=D.sel;const on=PCALL;return `<div class="pt-cam" id="camslot">${on?'':(sel?`<button class="pcam" data-act="cam-req" data-dev="${esc(D.key(sel))}"><i>📹</i><span><b>CAMERA AANZETTEN</b><small>${esc(drv(sel.driverId).name)}${drv(sel.driverId).camAuto?' · start meteen':' · krijgt een vraag op zijn scherm'}</small></span></button>`:`<div class="pcam" style="opacity:.45;cursor:default"><i>📹</i><span><b>CAMERA</b><small>wordt actief zodra een auto live rijdt</small></span></div>`)}</div>`}
+function ptRadio(D,big){const tg=[['all','Iedereen']].concat(D.sorted.map(x=>[D.key(x),drvCode(x.driverId)]));if(!tg.some(t=>t[0]===PRTO))PRTO='all';
+  return `<div class="pt-radio ${big?'big':''}"><div class="pt-rto"><span class="lbl">Naar</span>${tg.map(([k,l])=>`<button class="${PRTO===k?'on':''}" data-act="prto" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>
+   <div id="radlist" class="radlist"></div>
+   <div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}" data-to="${PRTO==='all'?'':esc(PRTO)}">${esc(p)}</button>`).join('')}</div>
+   <form id="rform" class="row" style="flex-wrap:nowrap;margin:0"><input id="rtxt" placeholder="Bericht${PRTO==='all'?' aan iedereen':''}…" autocomplete="off" style="flex:1"><button type="button" class="btn sm ${rec?'red':''}" id="rmic" data-act="r-mic">${rec?'■ Stop':'🎙️'}</button><button class="btn pri sm">Stuur</button></form></div>`}
+function ptMap(D){const c=D.c;const tr=c&&geoOK(c)?makeTracker(c,llList(c.outline),{id:'lvt',geo:true}):null;LVT=tr;return `<div class="pt-map">${tr?tr.svg:`<div class="empty" style="margin:auto">${D.here.length?'Geen GPS-kaart voor dit circuit':'Nog geen auto’s op de baan'}</div>`}</div>`}
+function vPits(){const D=pitsData();PSIG=D.sig;const fs=document.body.classList.contains('pitsfs');LVT=null;
+  const tabs=[['ov','🏁 Overzicht'],['map','🗺 Circuit'],['cam','📹 Camera'],['radio','📻 Radio']];
+  const head=`<div class="pt-head"><span class="live">Pits<i></i></span><span class="f1c">${esc(D.c?titles(D.c)[1]:'')}</span>${D.circs.length>1?D.circs.map(id=>`<button class="pt-chip ${id===pitCirc?'on':''}" data-act="pit-c" data-id="${esc(id)}">${esc(id&&circ(id)?titles(circ(id))[1]:'?')}</button>`).join(''):''}<span class="mono pt-n">${D.here.length} auto${D.here.length===1?'':"'s"}</span><span class="sp"></span><div class="pt-tabs">${tabs.map(([k,l])=>`<button class="${PTAB===k?'on':''}" data-act="ptab" data-t="${k}">${l}</button>`).join('')}</div><button class="fsbtn" data-act="turn-test" title="Verbindingstest">🔧</button><button class="fsbtn" data-act="pit-fs" title="Volledig scherm">${fs?'✕':'⛶'}</button></div>`;
+  if(!db)return `<div class="pits">${head}<div class="pn hint" style="margin-top:10px">De Pits werken in de online versie, als je ingelogd bent.</div></div>`;
+  const tw=`<div class="pt-tower tower" id="p-tower">${ptTower(D)}</div>`,tel=`<div class="pt-tel f1tel" id="p-tel">${ptTel(D)}</div>`;let b='';
+  if(PTAB==='map')b=`<div class="pt-body g-map">${ptMap(D)}<div class="pt-col">${tw}${ptCam(D)}${tel.replace('pt-tel f1tel','pt-tel f1tel compact')}</div></div>`;
+  else if(PTAB==='cam')b=`<div class="pt-body g-cam">${ptCam(D)}<div class="pt-col">${tw}<div class="pt-tip mu">Tik op 📹 bij een auto om zijn camera aan of uit te zetten.</div></div></div>`;
+  else if(PTAB==='radio')b=`<div class="pt-body g-radio">${ptRadio(D,true)}<div class="pt-col">${tw}${ptCam(D)}</div></div>`;
+  else b=`<div class="pt-body g-ov"><div class="pt-col">${ptMap(D)}${tw}</div><div class="pt-col">${tel}</div><div class="pt-col">${ptCam(D)}${ptRadio(D,false)}</div></div>`;
+  return `<div class="pits">${head}${b}</div>`}
+function pitsLive(){if(!isPits())return;const D=pitsData();if(D.sig!==PSIG||!document.querySelector('.pits')){render();return}
+  const t=$('#p-tower');if(t)t.innerHTML=ptTower(D);const l=$('#p-tel');if(l){l.innerHTML=ptTel(D);setGauge(PSV,0,240)}if(!PCALL){const s=$('#camslot');if(s)s.outerHTML=ptCam(D)}lvCars();dockCam()}
+function pitsSize(){const p=document.querySelector('.pits');if(!p)return;const top=p.getBoundingClientRect().top+window.scrollY;const nav=document.querySelector('.bnav');const nh=nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0;p.style.height=Math.max(420,window.innerHeight-top-nh-8)+'px'}
+function dockCam(){const w=$('#pitwin');if(!w)return;const s=isPits()&&PCALL?$('#camslot'):null;if(s){const r=s.getBoundingClientRect();w.classList.add('docked');w.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;right:auto;bottom:auto`}else if(w.classList.contains('docked')){w.classList.remove('docked');w.style.cssText=''}}
+window.addEventListener('resize',()=>{if(isPits()){pitsSize();dockCam()}});window.addEventListener('scroll',()=>{if(isPits())dockCam()},{passive:true});
 /* ---- LIVE GPS ---- */
 let LV=lsGet('e36tc_live',null);if(LV){LV.running=false;LV.watch=null}
 let lvRaf=null,lvWake=null;
@@ -1018,8 +1086,8 @@ function spectatorHTML(){const act=liveActive();if(!act.length){LVT=null;return 
   return `<div class="f1bar"><span class="live">Live<i></i></span><span class="f1c">${esc(c?titles(c)[1]:'')}</span><span class="sp"></span><span class="mono">${here.length} auto${here.length>1?'\'s':''}</span></div><div class="f1map">${tr?tr.svg:'<div class="empty" style="padding:30px 10px">Kaart met posities volgt zodra dit circuit een GPS-layout heeft.</div>'}</div><div class="lbl" style="margin:4px 0 6px">Positie</div>${towerHTML(rows)}`}
 function lvCars(){const g=document.getElementById('lvt-cars');if(!g||!LVT||!LVT.place)return;let h='';
   const multi=carsList().length>1;const col=x=>multi?carById(x.carId).color:drv(x.driverId).color;const lab=x=>drvCode(x.driverId)+(multi&&carById(x.carId).number?' #'+carById(x.carId).number:'');
-  liveActive().filter(x=>tsub==='pits'?(x.circuitId||'')===pitCirc:(!LV||!LV.circuitId||x.circuitId===LV.circuitId)).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,col(x),lab(x),tsub==='pits'&&(x.dev||x.id)===PSEL,drvAvatar(x.driverId))});
-  if(LV&&LV.last&&(tsub!=='pits'||(LV.circuitId||'')===pitCirc)){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,col(LV),lab(LV),true,drvAvatar(LV.driverId))}g.innerHTML=h;
+  liveActive().filter(x=>isPits()?(x.circuitId||'')===pitCirc:(!LV||!LV.circuitId||x.circuitId===LV.circuitId)).forEach(x=>{const [px,py]=LVT.place(x.lat,x.lon);h+=carSVG(px,py,col(x),lab(x),isPits()&&(x.dev||x.id)===PSEL,drvAvatar(x.driverId))});
+  if(LV&&LV.last&&(!isPits()||(LV.circuitId||'')===pitCirc)){const [px,py]=LVT.place(LV.last.lat,LV.last.lon);h+=carSVG(px,py,col(LV),lab(LV),true,drvAvatar(LV.driverId))}g.innerHTML=h;
   const pl=document.getElementById('lvt-prog');if(pl&&LV&&LV.lapStart!=null){const F=LV.fixes.slice(Math.max(LV.lapIdx||0,LV.fixes.length-900));pl.setAttribute('points',F.map(f=>LVT.place(f[0],f[1]).map(v=>v.toFixed(1)).join(',')).join(' '))}}
 function liveBase(L,c){if(geoOK(c))return {base:llList(c.outline),geo:true};
   if(L&&L.laps.length){let bi=-1;L.laps.forEach((l,i)=>{if(!l.x&&(bi<0||l.t<L.laps[bi].t))bi=i});if(bi>=0){const l=L.laps[bi];const F=L.fixes.slice(l.a,l.b+1);if(F.length>10)return {base:F.map(f=>({lat:f[0],lon:f[1]})),geo:true}}}
@@ -1316,7 +1384,9 @@ const ACT={
  'cam-no':d=>{document.querySelectorAll('.camask').forEach(x=>x.remove());db&&db.collection('calls').doc(d.id).update({state:'declined'}).catch(()=>{})},
  'cam-req':d=>{camRequest(d.dev);setTimeout(render,50)},
  'turn-test':()=>turnTest(),
- 'go-pits':()=>{closeModal();radioOpen=false;tsub='pits';location.hash='timing';route()},
+ 'go-pits':()=>{closeModal();radioOpen=false;location.hash='pits'},
+ 'ptab':d=>{PTAB=d.t;lsSet('e36tc_ptab',PTAB);render()},
+ 'prto':d=>{PRTO=d.k;render()},
  'pcam-off':()=>{camHang();render()},
  'pit-fs':()=>{const on=!document.body.classList.contains('pitsfs');document.body.classList.toggle('pitsfs',on);try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}if(on){try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}render()},
  'cam-hang':()=>camHang(),
