@@ -15,9 +15,7 @@ window.ICE_SERVERS = [
   {urls:'turn:standard.relay.metered.ca:80',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
   {urls:'turn:standard.relay.metered.ca:80?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
   {urls:'turn:standard.relay.metered.ca:443',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
-  {urls:'turns:standard.relay.metered.ca:443?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
-  {urls:'turn:global.relay.metered.ca:80',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
-  {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'}
+  {urls:'turns:standard.relay.metered.ca:443?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'}
 ];
 
 // Rijders met foto's (voorgeladen)
