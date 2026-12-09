@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -696,7 +696,7 @@ function manualForm(){const td=S.events.find(e=>e.date===today());
 
 /* ===== CAMERA: onboard + live ===== */
 let CAMSTREAM=null,OB=null,CALL=null,PCALL=null,callsUnsub=null;
-const ICE=()=>({iceServers:(window.ICE_SERVERS&&ICE_SERVERS.length)?ICE_SERVERS:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});
+const ICE=()=>{const t=window.ICE_SERVERS&&ICE_SERVERS.some(x=>/^turns?:/.test([].concat(x.urls)[0]));return {iceServers:t?ICE_SERVERS:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}],iceTransportPolicy:t?'relay':'all'}};
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('e36video',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('chunks',{autoIncrement:true}).createIndex('vid','vid');d.createObjectStore('videos',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPut(store,val){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).put(val);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 async function idbAll(store,idx,key){const d=await idb();return new Promise((res,rej)=>{const os=d.transaction(store).objectStore(store);const q=idx?os.index(idx).getAll(key):os.getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}
@@ -728,21 +728,23 @@ function callsSubscribe(){if(!db||callsUnsub)return;callsUnsub=db.collection('ca
 function camAsk(id,d){const me=drv(getMe());if(me.camAuto){camAccept(id);return}sfx('radio');buzz();document.querySelectorAll('.camask').forEach(x=>x.remove());const o=document.createElement('div');o.className='camask';
   o.innerHTML=`<div class="cab"><div style="font-size:40px">📹</div><div class="t2" style="font-size:22px;font-style:italic">${esc(drvCode(d.pitsDriver||''))||'De pits'} wil live meekijken</div><div class="mu" style="margin:6px 0 14px">Je camera gaat aan en de pits zien je beeld. Je kan altijd stoppen.</div><div class="row" style="justify-content:center"><button class="btn red" data-act="cam-no" data-id="${esc(id)}">Weigeren</button><button class="btn pri" data-act="cam-yes" data-id="${esc(id)}">Toestaan</button></div></div>`;
   document.body.appendChild(o);setTimeout(()=>{if(o.isConnected){o.remove();db.collection('calls').doc(id).update({state:'declined'}).catch(()=>{})}},25000)}
-function iceQueue(pc){const q=[];return {add:c=>{if(pc.remoteDescription&&pc.remoteDescription.type)pc.addIceCandidate(c).catch(()=>{});else q.push(c)},flush:()=>{q.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}}}
+const ctyp=c=>((c&&c.candidate||'').match(/ typ (\w+)/)||[])[1]||'?';
+function cnt(pc,k,t){pc[k]=pc[k]||{host:0,srflx:0,relay:0,prflx:0,'?':0};pc[k][t]=(pc[k][t]||0)+1}
+function iceQueue(pc){const q=[];return {add:c=>{cnt(pc,'_rc',ctyp(c));if(pc.remoteDescription&&pc.remoteDescription.type)pc.addIceCandidate(c).catch(()=>{});else q.push(c)},flush:()=>{q.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}}}
 function preferVP8(pc){try{const caps=RTCRtpSender.getCapabilities&&RTCRtpSender.getCapabilities('video');if(!caps)return;const c=caps.codecs.slice().sort((a,b)=>(b.mimeType==='video/VP8')-(a.mimeType==='video/VP8'));pc.getTransceivers().forEach(t=>{if(t.sender&&t.sender.track&&t.sender.track.kind==='video'&&t.setCodecPreferences)t.setCodecPreferences(c)})}catch(e){}}
-function camStats(pc,ref,side,st){let n=0;const iv=setInterval(async()=>{if(pc.connectionState==='closed'||++n>40){clearInterval(iv);return}try{const r=await pc.getStats();const o={cs:pc.connectionState,ice:pc.iceConnectionState,t:Date.now()};let pair=null;const byId={};r.forEach(x=>{byId[x.id]=x});
+function camStats(pc,ref,side,st){let n=0;const iv=setInterval(async()=>{if(pc.connectionState==='closed'||++n>40){clearInterval(iv);return}try{const r=await pc.getStats();const o={cs:pc.connectionState,ice:pc.iceConnectionState,t:Date.now(),lc:pc._lc||null,rc:pc._rc||null};let pair=null;const byId={};r.forEach(x=>{byId[x.id]=x});
   r.forEach(x=>{if(x.type==='inbound-rtp'&&(x.kind||x.mediaType)==='video'){o.in_bytes=x.bytesReceived;o.frames=x.framesDecoded;o.recv=x.framesReceived;o.w=x.frameWidth;o.h=x.frameHeight;o.codec=(byId[x.codecId]||{}).mimeType;o.dropped=x.framesDropped;o.pli=x.pliCount}
     if(x.type==='outbound-rtp'&&(x.kind||x.mediaType)==='video'){o.out_bytes=x.bytesSent;o.enc=x.framesEncoded;o.w=x.frameWidth;o.h=x.frameHeight;o.codec=(byId[x.codecId]||{}).mimeType;o.lim=x.qualityLimitationReason}
     if(x.type==='candidate-pair'&&(x.selected||x.nominated)&&x.state==='succeeded')pair=x});
   if(pair){o.loc=(byId[pair.localCandidateId]||{}).candidateType;o.rem=(byId[pair.remoteCandidateId]||{}).candidateType}
   if(st){const vt=st.getVideoTracks()[0];if(vt){o.track=vt.readyState;o.muted=vt.muted;o.enabled=vt.enabled}}
-  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const d=document.getElementById('pwdiag');if(d)d.textContent=`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} frames · ${o.w||0}×${o.h||0} ${o.codec||''}`}
+  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const f=c=>c?`h${c.host} s${c.srflx} r${c.relay}`:'-';const d=document.getElementById('pwdiag');if(d)d.textContent=`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} fr · tablet ${f(pc._lc)} · auto ${f(pc._rc)} · turn ${window.ICE_SERVERS?ICE_SERVERS.length:0}`}
   ref.update({['st_'+side]:o}).catch(()=>{})}catch(e){}},3000)}
 async function camAccept(id){document.querySelectorAll('.camask').forEach(x=>x.remove());const ref=db.collection('calls').doc(id);let st;try{st=await camStream()}catch(e){ref.update({state:'camerr',err:(e&&e.name)||'fout'}).catch(()=>{});toast('Camera kon niet starten ('+((e&&e.name)||'fout')+'). Geef de app toegang tot camera in de instellingen.');return}
   if(CALL)camEnd(true);const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);CALL={id,pc,unsubs:[]};
   st.getTracks().forEach(t=>{const snd=pc.addTrack(t,st);if(t.kind==='video'){try{const p=snd.getParameters();p.encodings=(p.encodings&&p.encodings.length?p.encodings:[{}]).map(e=>({...e,maxBitrate:700000,scaleResolutionDownBy:1.5}));snd.setParameters(p).catch(()=>{})}catch(e){}}});
   preferVP8(pc);
-  pc.onicecandidate=e=>{if(e.candidate)ref.collection('dc').add(e.candidate.toJSON()).catch(()=>{})};
+  pc.onicecandidate=e=>{if(e.candidate){cnt(pc,'_lc',e.candidate.type||ctyp(e.candidate));ref.collection('dc').add(e.candidate.toJSON()).catch(()=>{})}};
   pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)&&CALL&&CALL.pc===pc){toast('Live camera verbroken');camEnd(true)}};
   camStats(pc,ref,'drv',st);
   const off=await pc.createOffer();await pc.setLocalDescription(off);await ref.update({offer:{type:off.type,sdp:off.sdp},state:'offer',driver:getMe()});
@@ -754,7 +756,7 @@ function camEnd(notify){if(!CALL)return;const c=CALL;CALL=null;c.unsubs.forEach(
 async function camRequest(carDev){if(!db||!USER){toast('Live camera werkt in de online versie');return}if(PCALL)camHang();const ref=db.collection('calls').doc();PCALL={id:ref.id,car:carDev,unsubs:[],state:'req'};pitWin();
   const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);PCALL.pc=pc;
   pc.ontrack=e=>{if(!PCALL)return;PCALL.stream=e.streams[0]||new MediaStream([e.track]);const v=$('#pcam');if(v&&v.srcObject!==PCALL.stream){v.srcObject=PCALL.stream;v.play().catch(()=>{})}};
-  pc.onicecandidate=e=>{if(e.candidate)ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})};
+  pc.onicecandidate=e=>{if(e.candidate){cnt(pc,'_lc',e.candidate.type||ctyp(e.candidate));ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})}};
   pc.onconnectionstatechange=()=>{if(!PCALL||PCALL.pc!==pc)return;const cs=pc.connectionState;if(cs==='connected'){PCALL.state='live';pitWin();pwStatus('');const v=$('#pcam');if(v){if(PCALL.stream&&v.srcObject!==PCALL.stream)v.srcObject=PCALL.stream;v.play().catch(()=>{})}if(cur==='timing'&&tsub==='pits')render();return}pwStatus(cs==='connecting'?'🔗 Verbinden met de auto…':cs==='disconnected'?'⚠️ Verbinding hapert…':cs==='failed'?'❌ Verbinding mislukt':'');if(cs==='failed'){toast('Geen verbinding met de camera – probeer opnieuw');camHang()}};
   await ref.set({pits:DEV,pitsDriver:getMe(),car:carDev,state:'req',t:Date.now(),ua:navigator.userAgent.slice(0,120)});camStats(pc,ref,'pits');
   let answered=false;pwStatus('⏳ Wachten op toestemming van de chauffeur…');PCALL.unsubs.push(ref.onSnapshot(async s=>{const d=s.data();if(!d||!PCALL||PCALL.id!==ref.id)return;if(d.state==='declined'){toast('Chauffeur weigerde de camera');camHang(true)}else if(d.state==='camerr'){toast('Camera van de auto kon niet starten ('+(d.err||'?')+')');camHang(true)}else if(d.state==='ended'){toast('Camera gestopt door de chauffeur');camHang(true)}else if(d.offer&&!answered){answered=true;PCALL.state='conn';pwStatus('🔗 Toestemming ok – verbinden…');try{await pc.setRemoteDescription(d.offer);iq.flush();const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await ref.update({answer:{type:ans.type,sdp:ans.sdp},state:'live'})}catch(e){toast('Camera: verbinden mislukt ('+e.name+')');camHang()}}}));
