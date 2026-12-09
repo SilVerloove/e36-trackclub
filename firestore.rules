@@ -7,8 +7,8 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.auth.token.email.lower() in [
           'verloovesil@gmail.com',
-          'verloovearne@hotmail.be'
-          // ,'BRENDY@...'   <- Brendy hier toevoegen
+          'verloovearne@hotmail.be',
+          'brendy.haerinck@telenet.be'
         ];
     }
     match /{document=**} {
