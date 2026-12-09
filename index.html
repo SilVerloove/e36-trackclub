@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=15"></script>
+<script src="config.js?v=16"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -392,6 +392,10 @@ body.pitsfs .pits{height:calc(100dvh - 16px)!important}
 .dr-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.dr-big>div{background:#0d121b;border-radius:10px;padding:10px;text-align:center}.dr-big b{font-size:clamp(22px,6vw,40px);display:block}
 .dr-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.dr-res>div{background:#0d121b;border:1px solid #1d2a40;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;opacity:.55}.dr-res>div.on{opacity:1;border-color:#2a7bff}.dr-res span{font-size:12px;color:#9fb6d8}.dr-res b{font-size:20px}.dr-res small{font-size:11px;color:#9fb6d8}
 .kindb{display:inline-block;font:800 11px 'Titillium Web';background:#f5c542;color:#1a1000;border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.lwrap{position:relative}.lmap{height:min(58vh,520px);border-radius:10px;overflow:hidden;background:#0b111c;z-index:1}
+#rt-follow{position:absolute;left:10px;bottom:10px;z-index:500}
+.lmk{background:#f5c542;border:2px solid #000;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font:900 12px sans-serif;color:#000}
+.leaflet-control-layers-expanded{color:#111;font-size:14px}
 #pitwin{position:fixed;right:10px;bottom:96px;z-index:85;width:min(78vw,340px);border-radius:12px;overflow:hidden;background:#000;border:2px solid #e10600;box-shadow:0 10px 30px rgba(0,0,0,.7)}
 #pitwin.big{left:6px;right:6px;width:auto;top:70px;bottom:auto}
 #pitwin video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
@@ -1083,11 +1087,11 @@ function dragView(){const me=getMe();const td=S.events.find(e=>e.date===today())
     h+=`<div class="pn"><div class="lbl" style="margin-bottom:8px">🏆 Beste tijden</div><div class="dr-res">${['0-100 km/u','0-200 km/u','60 ft','1/8 mijl','1/4 mijl'].map(l=>{const b=best(l);return `<div class="${b?'on':''}"><span>${l}</span><b class="mono">${b?fmtSec(b.r.t):'–'}</b>${b?`<small>${esc(drvCode(b.s.driverId))}${b.r.v!=null?' · '+b.r.v+' km/u':''}</small>`:''}</div>`}).join('')}</div></div>`}
   return h}
 /* --- rit (vrije GPS-track) --- */
-function rtStart(){const td=S.events.find(e=>e.date===today());RT={name:TS.rtName||'',driverId:TS.driverId||getMe(),carId:TS.carId||myCar(),eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),pts:[],dist:0,vmax:0,marks:[],last:null,acc:null,v:0};RT.watch=gxWatch(rtFix);render();gxLoop()}
+function rtStart(){const td=S.events.find(e=>e.date===today());RTFOLLOW=true;RTM=null;RT={name:TS.rtName||'',driverId:TS.driverId||getMe(),carId:TS.carId||myCar(),eventId:TS.eventId||(td&&td.id)||'',start:Date.now(),pts:[],dist:0,vmax:0,marks:[],last:null,acc:null,v:0};RT.watch=gxWatch(rtFix);render();gxLoop()}
 function rtFix(pos){const R=RT;if(!R)return;const c=pos.coords,t=pos.timestamp||Date.now();R.acc=c.accuracy;if((c.accuracy||99)>60)return;const p={lat:c.latitude,lon:c.longitude,t};const prev=R.last;
   let v=(c.speed!=null&&c.speed>=0)?c.speed*3.6:null;if(prev){const dd=hav(prev,p),dt=(t-prev.t)/1000;if(dt<=0)return;if(v==null)v=dd/dt*3.6;if(dd<4&&dt<10){R.v=v||0;rtUI();return}if(dd/dt>90)return;R.dist+=dd}
   R.v=v||0;R.vmax=Math.max(R.vmax,R.v);R.pts.push([+p.lat.toFixed(6),+p.lon.toFixed(6),Math.round(R.v),t]);R.last=p;rtUI()}
-function rtUI(){if(!(cur==='timing'&&tsub==='rit'))return;const e=$('#rt-live');if(e)e.innerHTML=rtLiveHTML();else render()}
+function rtUI(){if(!(cur==='timing'&&tsub==='rit'))return;const e=$('#rt-stats');if(e){e.innerHTML=rtLiveHTML();rtMapUpdate()}else render()}
 function routeSVG(pts,marks,h){if(pts.length<2)return `<div class="empty" style="padding:30px">Route verschijnt zodra je rijdt…</div>`;const pr=projector({lat:pts[0][0],lon:pts[0][1]});const P=pts.map(p=>pr({lat:p[0],lon:p[1]}));
   let x0=Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x)),y0=Math.min(...P.map(p=>p.y)),y1=Math.max(...P.map(p=>p.y));const W=Math.max(x1-x0,30),H=Math.max(y1-y0,30),pad=Math.max(W,H)*.06;
   const tf=p=>[(p.x-x0+pad).toFixed(1),(y1-p.y+pad).toFixed(1)];const vb=`0 0 ${(W+2*pad).toFixed(0)} ${(H+2*pad).toFixed(0)}`;const sw=Math.max(W,H)/180;
@@ -1098,11 +1102,10 @@ function rtLiveHTML(){const R=RT;const dur=Date.now()-R.start;const avg=dur>0?R.
   return `<div class="dr-st live"><b>🧭 ${esc(R.name||'Rit')}</b><small>${R.pts.length} punten</small><span class="sp"></span><span class="lvacc ${R.acc?(R.acc<8?'ok':R.acc<20?'mid':'bad'):''}">${R.acc?'GPS ±'+Math.round(R.acc)+' m':'GPS zoeken…'}</span></div>
    <div class="dr-big"><div><div class="lbl">Duur</div><b id="rt-t" class="mono">${fmtDur(dur)}</b></div><div><div class="lbl">Afstand</div><b class="mono">${(R.dist/1000).toFixed(2)} km</b></div><div><div class="lbl">km/u</div><b class="mono">${Math.round(R.v||0)}</b></div></div>
    <div class="mu" style="margin:-4px 0 8px;font-size:12px">Gemiddeld ${avg.toFixed(1)} km/u · max ${Math.round(R.vmax)} km/u · ${R.marks.length} markeringen</div>
-   ${routeSVG(R.pts,R.marks,260)}
-   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="rt-mark">📍 Markeer (${R.marks.length+1})</button><span class="sp"></span><button class="btn" style="background:#1c5a3e" data-act="rt-save">■ Stop & opslaan</button><button class="btn red sm" data-act="rt-cancel">Annuleer</button></div>`}
+   <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="rt-mark">📍 Markeer (${R.marks.length+1})</button><span class="sp"></span><button class="btn" style="background:#1c5a3e" data-act="rt-save">■ Stop & opslaan</button><button class="btn red sm" data-act="rt-cancel">Annuleer</button></div>`}
 function rtSave(){const R=RT;gxStop(R.watch);if(R.pts.length<5){RT=null;render();toast('Te weinig GPS-punten om op te slaan');return}const k=Math.max(1,Math.ceil(R.pts.length/3000));const t0=R.pts[0][3];const tr=[];for(let i=0;i<R.pts.length;i+=k){const f=R.pts[i];tr.push(f[0],f[1],f[2],Math.round((f[3]-t0)/100)/10)}
   const dur=R.pts[R.pts.length-1][3]-t0;put('sessions',uid(),{date:dLocal(t0),start:t0,carId:R.carId,driverId:R.driverId,eventId:R.eventId||'',circuitId:'',source:'rit',name:R.name||'Rit',laps:[],topSpeed:Math.round(R.vmax),trace:tr,rit:{dist:Math.round(R.dist),dur,marks:R.marks.map(m=>[m[0],m[1],m[2]-t0])}});RT=null;render();toast('Rit opgeslagen')}
-function ritView(){if(RT)return `<div class="pn" id="rt-live">${rtLiveHTML()}</div>`;const me=getMe();const td=S.events.find(e=>e.date===today());
+function ritView(){if(RT){setTimeout(rtMapInit,30);return `<div class="pn" id="rt-live"><div id="rt-stats">${rtLiveHTML()}</div><div class="lwrap"><div id="rtmap" class="lmap"></div><button id="rt-follow" class="btn sm pri" data-act="rt-follow" style="display:none">⌖ Volg mij</button></div></div>`}const me=getMe();const td=S.events.find(e=>e.date===today());
   const rits=S.sessions.filter(s=>s.source==='rit').sort((a,b)=>(b.start||0)-(a.start||0));
   return `<div class="pn"><div class="lbl" style="margin-bottom:6px">🧭 Rit / vrije GPS-track</div><div class="form">
      <div class="fld"><label>Naam</label><input data-ch="ts" data-k="rtName" value="${esc(TS.rtName||'')}" placeholder="bv. Bolletjes-pijltjesrit Ardennen"></div>
@@ -1115,14 +1118,31 @@ function gxLoop(){if(gxRaf)return;const f=()=>{if(!(DR&&DR.state==='run')&&!RT){
 function gxOpen(s){const c=circ(s.circuitId);let body='';
   if(s.source==='drag'){const r=(s.drag&&s.drag.res)||{};body=`<div class="dr-res">${DRV.concat(DRD).map(([x,l])=>{const q=r[l];return `<div class="${q?'on':''}"><span>${l}</span><b class="mono">${q?fmtSec(q.t):'–'}</b>${q&&q.v!=null?`<small>${q.v} km/u</small>`:''}</div>`}).join('')}</div><div class="mu" style="margin-top:8px">Topsnelheid ${s.topSpeed||'–'} km/u · ${s.drag?s.drag.dist:0} m</div>`}
   else{const F=[];const t=s.trace||[];for(let i=0;i+3<t.length;i+=4)F.push([t[i],t[i+1],t[i+2],t[i+3]*1000]);const R=s.rit||{};const avg=R.dur?R.dist/1000/(R.dur/3600000):0;
-    body=`<div class="dr-big"><div><div class="lbl">Afstand</div><b class="mono">${((R.dist||0)/1000).toFixed(2)} km</b></div><div><div class="lbl">Duur</div><b class="mono">${fmtDur(R.dur||0)}</b></div><div><div class="lbl">Gem./max</div><b class="mono">${avg.toFixed(0)}/${s.topSpeed||0}</b></div></div>${routeSVG(F,(R.marks||[]),340)}
+    body=`<div class="dr-big"><div><div class="lbl">Afstand</div><b class="mono">${((R.dist||0)/1000).toFixed(2)} km</b></div><div><div class="lbl">Duur</div><b class="mono">${fmtDur(R.dur||0)}</b></div><div><div class="lbl">Gem./max</div><b class="mono">${avg.toFixed(0)}/${s.topSpeed||0}</b></div></div><div id="gxmap" class="lmap" style="height:min(60vh,460px)"></div>
      <div class="row" style="margin-top:10px"><button class="btn sm pri" data-act="rt-gpx" data-id="${esc(s.id)}">⬇ GPX downloaden</button></div>`}
   openModal(`<div class="f1bar"><span class="live">${s.source==='drag'?'Drag':'Rit'}<i></i></span><span class="f1c">${esc(s.source==='drag'?(c?c.name:'Acceleratie'):(s.name||'Rit'))}</span><span class="sp"></span>${chip(s.driverId)}</div><div class="mu" style="margin:8px 0">${esc(dfmt(s.date))}${carsList().length>1?' · '+esc(carById(s.carId).name):''}</div>${body}
-   <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn red sm" data-act="gx-del" data-id="${esc(s.id)}">Verwijder</button></div>`)}
+   <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn red sm" data-act="gx-del" data-id="${esc(s.id)}">Verwijder</button></div>`,()=>{const el=$('#gxmap');if(el){const t=s.trace||[];const F=[];for(let i=0;i+3<t.length;i+=4)F.push([t[i],t[i+1]]);routeMapStatic(el,F,(s.rit&&s.rit.marks)||[])}})}
 function rtGpx(id){const s=S.sessions.find(x=>x.id===id);if(!s)return;const t=s.trace||[];let x='';for(let i=0;i+3<t.length;i+=4)x+=`<trkpt lat="${t[i]}" lon="${t[i+1]}"><time>${new Date((s.start||0)+t[i+3]*1000).toISOString()}</time></trkpt>`;
   const w=((s.rit&&s.rit.marks)||[]).map((m,i)=>`<wpt lat="${m[0]}" lon="${m[1]}"><name>${i+1}</name></wpt>`).join('');
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="E36 Track Club" xmlns="http://www.topografix.com/GPX/1/1">${w}<trk><name>${esc(s.name||'Rit')}</name><trkseg>${x}</trkseg></trk></gpx>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));a.download=(s.name||'rit').replace(/[^\w-]+/g,'_')+'.gpx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* --- wegenkaart (Leaflet + OSM / terrein / satelliet) --- */
+let LFP=null,RTM=null,RTFOLLOW=true;
+function needLeaflet(){if(window.L&&window.L.map)return Promise.resolve(window.L);if(LFP)return LFP;LFP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>res(window.L);s.onerror=()=>{LFP=null;rej()};document.head.appendChild(s)});return LFP}
+function lLayers(L){const o={'🗺 Kaart':L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+  '⛰ Terrein':L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap, SRTM · © OpenTopoMap (CC-BY-SA)'}),
+  '🛰 Satelliet':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'})};return o}
+function lMap(el,L){const lay=lLayers(L);const pick=lsGet('e36tc_lay','🗺 Kaart');const m=L.map(el,{zoomControl:true,attributionControl:true});(lay[pick]||lay['🗺 Kaart']).addTo(m);L.control.layers(lay,null,{position:'topright'}).addTo(m);m.on('baselayerchange',e=>lsSet('e36tc_lay',e.name));return m}
+function markIcon(L,n){return L.divIcon({className:'lmk',html:`<b>${n}</b>`,iconSize:[24,24],iconAnchor:[12,12]})}
+async function routeMapStatic(el,pts,marks){let L;try{L=await needLeaflet()}catch(e){el.outerHTML=routeSVG(pts,marks,340);return}if(!el.isConnected)return;const m=lMap(el,L);const ll=pts.map(p=>[p[0],p[1]]);if(!ll.length){m.setView([50.85,4.35],8);return}
+  const pl=L.polyline(ll,{color:'#ff3355',weight:5,opacity:.9}).addTo(m);L.circleMarker(ll[0],{radius:7,color:'#fff',weight:2,fillColor:'#2ecc71',fillOpacity:1}).addTo(m).bindTooltip('Start');L.circleMarker(ll[ll.length-1],{radius:7,color:'#fff',weight:2,fillColor:'#ff3355',fillOpacity:1}).addTo(m).bindTooltip('Einde');
+  (marks||[]).forEach((k,i)=>L.marker([k[0],k[1]],{icon:markIcon(L,i+1)}).addTo(m));m.fitBounds(pl.getBounds(),{padding:[20,20]});setTimeout(()=>m.invalidateSize(),200)}
+async function rtMapInit(){const el=$('#rtmap');if(!el||el._m)return;let L;try{L=await needLeaflet()}catch(e){el.innerHTML='<div class="mu" style="padding:20px;text-align:center">Kaart niet beschikbaar (geen internet) – je route wordt wel bewaard.</div>';return}if(!el.isConnected||!RT)return;
+  const m=lMap(el,L);el._m=m;RTM={m,pl:L.polyline([],{color:'#ff3355',weight:5,opacity:.9}).addTo(m),me:L.circleMarker([0,0],{radius:8,color:'#fff',weight:3,fillColor:'#2a7bff',fillOpacity:1}),mk:L.layerGroup().addTo(m),L};
+  m.on('dragstart',()=>{RTFOLLOW=false;const b=$('#rt-follow');if(b)b.style.display=''});m.setView(RT.last?[RT.last.lat,RT.last.lon]:[50.85,4.35],RT.last?16:8);rtMapUpdate();setTimeout(()=>m.invalidateSize(),200)}
+function rtMapUpdate(){if(!RTM||!RT)return;const el=$('#rtmap');if(!el||el._m!==RTM.m){RTM=null;return}RTM.pl.setLatLngs(RT.pts.map(p=>[p[0],p[1]]));
+  if(RT.last){RTM.me.setLatLng([RT.last.lat,RT.last.lon]);if(!RTM.m.hasLayer(RTM.me))RTM.me.addTo(RTM.m);if(RTFOLLOW)RTM.m.panTo([RT.last.lat,RT.last.lon],{animate:true})}
+  if(RTM.mk.getLayers().length!==RT.marks.length){RTM.mk.clearLayers();RT.marks.forEach((k,i)=>RTM.mk.addLayer(RTM.L.marker([k[0],k[1]],{icon:markIcon(RTM.L,i+1)})))}}
 /* ---- LIVE GPS ---- */
 let LV=lsGet('e36tc_live',null);if(LV){LV.running=false;LV.watch=null}
 let lvRaf=null,lvWake=null;
@@ -1541,6 +1561,7 @@ const ACT={
  'rt-save':()=>ask('Rit stoppen en opslaan?').then(ok=>{if(ok&&RT)rtSave()}),
  'rt-cancel':()=>ask('Rit weggooien zonder opslaan?').then(ok=>{if(ok&&RT){gxStop(RT.watch);RT=null;render()}}),
  'rt-gpx':d=>rtGpx(d.id),
+ 'rt-follow':()=>{RTFOLLOW=true;const b=$('#rt-follow');if(b)b.style.display='none';rtMapUpdate()},
  'gx-del':d=>ask('Deze sessie verwijderen?').then(ok=>{if(ok){del('sessions',d.id);closeModal()}}),
  's-sel':d=>sessOpen(d.id,+d.i),
  's-lapx':d=>{const s=S.sessions.find(x=>x.id===d.id);if(!s)return;const laps=clone(s.laps||[]);const l=laps[+d.i];if(l.x)delete l.x;else l.x=true;s.laps=laps;patch('sessions',s.id,{laps});sessOpen(s.id)},
