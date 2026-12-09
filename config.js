@@ -9,8 +9,14 @@ window.FIREBASE_CONFIG = {
   appId: "1:97867606235:web:eb74b2ae7c0bbc6ad184fe"
 };
 
-// Optioneel voor de live camera via 4G/5G: TURN-server (bv. gratis tier van Metered of Cloudflare).
-// window.ICE_SERVERS = [{urls:'stun:stun.l.google.com:19302'},{urls:'turn:JOUW-SERVER:3478',username:'...',credential:'...'}];
+// TURN-server (Metered, account verloovesil@gmail.com) voor de live camera via 4G/5G.
+window.ICE_SERVERS = [
+  {urls:'stun:stun.relay.metered.ca:80'},
+  {urls:'turn:global.relay.metered.ca:80',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
+  {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
+  {urls:'turn:global.relay.metered.ca:443',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'},
+  {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'740a515c4ea4ab987fe2157f',credential:'4uBbQzLk6KdHQ+m7'}
+];
 
 // Rijders met foto's (voorgeladen)
 window.PRESET = {drivers:[
