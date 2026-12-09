@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -730,6 +730,12 @@ function camAsk(id,d){const me=drv(getMe());if(me.camAuto){camAccept(id);return}
   document.body.appendChild(o);setTimeout(()=>{if(o.isConnected){o.remove();db.collection('calls').doc(id).update({state:'declined'}).catch(()=>{})}},25000)}
 const ctyp=c=>((c&&c.candidate||'').match(/ typ (\w+)/)||[])[1]||'?';
 function cnt(pc,k,t){pc[k]=pc[k]||{host:0,srflx:0,relay:0,prflx:0,'?':0};pc[k][t]=(pc[k][t]||0)+1}
+async function turnTest(){openModal(`<div class="f1bar"><span class="live">Verbindingstest<i></i></span></div><div id="tt" class="mono" style="font-size:13px;line-height:1.7;margin-top:10px">Testen… (± 8 seconden)</div>`);
+  const list=(window.ICE_SERVERS||[]).filter(x=>/^turns?:/.test([].concat(x.urls)[0]));const out=[];
+  out.push('Toestel: '+navigator.userAgent.replace(/.*\((.*?)\).*?(Chrome\/[\d.]+|Firefox\/[\d.]+|Version\/[\d.]+ Safari).*/,'$1 · $2'));out.push('TURN-servers in config: '+list.length);
+  await Promise.all(list.map(async srv=>{const pc=new RTCPeerConnection({iceServers:[srv],iceTransportPolicy:'relay'});const got=[],err=[];pc.onicecandidate=e=>{if(e.candidate)got.push(ctyp(e.candidate))};pc.onicecandidateerror=e=>err.push((e.errorCode||'')+' '+(e.errorText||''));pc.createDataChannel('t');await pc.setLocalDescription(await pc.createOffer());await new Promise(r=>setTimeout(r,7000));pc.close();
+    out.push(`${[].concat(srv.urls)[0].replace('global.relay.metered.ca','metered')}: ${got.length?'✅ '+got.length+' relay':'❌ geen'}${err.length?' · fout '+[...new Set(err)].join(', '):''}`)}));
+  const el=document.getElementById('tt');if(el)el.innerHTML=out.map(esc).join('<br>')}
 function iceQueue(pc){const q=[];return {add:c=>{cnt(pc,'_rc',ctyp(c));if(pc.remoteDescription&&pc.remoteDescription.type)pc.addIceCandidate(c).catch(()=>{});else q.push(c)},flush:()=>{q.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}}}
 function preferVP8(pc){try{const caps=RTCRtpSender.getCapabilities&&RTCRtpSender.getCapabilities('video');if(!caps)return;const c=caps.codecs.slice().sort((a,b)=>(b.mimeType==='video/VP8')-(a.mimeType==='video/VP8'));pc.getTransceivers().forEach(t=>{if(t.sender&&t.sender.track&&t.sender.track.kind==='video'&&t.setCodecPreferences)t.setCodecPreferences(c)})}catch(e){}}
 function camStats(pc,ref,side,st){let n=0;const iv=setInterval(async()=>{if(pc.connectionState==='closed'||++n>40){clearInterval(iv);return}try{const r=await pc.getStats();const o={cs:pc.connectionState,ice:pc.iceConnectionState,t:Date.now(),lc:pc._lc||null,rc:pc._rc||null};let pair=null;const byId={};r.forEach(x=>{byId[x.id]=x});
@@ -738,7 +744,7 @@ function camStats(pc,ref,side,st){let n=0;const iv=setInterval(async()=>{if(pc.c
     if(x.type==='candidate-pair'&&(x.selected||x.nominated)&&x.state==='succeeded')pair=x});
   if(pair){o.loc=(byId[pair.localCandidateId]||{}).candidateType;o.rem=(byId[pair.remoteCandidateId]||{}).candidateType}
   if(st){const vt=st.getVideoTracks()[0];if(vt){o.track=vt.readyState;o.muted=vt.muted;o.enabled=vt.enabled}}
-  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const f=c=>c?`h${c.host} s${c.srflx} r${c.relay}`:'-';const d=document.getElementById('pwdiag');if(d)d.textContent=`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} fr · tablet ${f(pc._lc)} · auto ${f(pc._rc)} · turn ${window.ICE_SERVERS?ICE_SERVERS.length:0}`}
+  if(side==='pits'){const v=document.getElementById('pcam');if(v){o.vw=v.videoWidth;o.vh=v.videoHeight;o.paused=v.paused;o.rs=v.readyState;o.src=!!v.srcObject}const f=c=>c?`h${c.host} s${c.srflx} r${c.relay}`:'-';const d=document.getElementById('pwdiag');if(d)d.textContent=`${o.cs} · ${o.loc||'?'}→${o.rem||'?'} · ${o.frames??0} fr · tablet ${f(pc._lc)} · auto ${f(pc._rc)} · turn ${window.ICE_SERVERS?ICE_SERVERS.length:0}${pc._err?' · fout '+pc._err:''}`}
   ref.update({['st_'+side]:o}).catch(()=>{})}catch(e){}},3000)}
 async function camAccept(id){document.querySelectorAll('.camask').forEach(x=>x.remove());const ref=db.collection('calls').doc(id);let st;try{st=await camStream()}catch(e){ref.update({state:'camerr',err:(e&&e.name)||'fout'}).catch(()=>{});toast('Camera kon niet starten ('+((e&&e.name)||'fout')+'). Geef de app toegang tot camera in de instellingen.');return}
   if(CALL)camEnd(true);const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);CALL={id,pc,unsubs:[]};
@@ -756,7 +762,7 @@ function camEnd(notify){if(!CALL)return;const c=CALL;CALL=null;c.unsubs.forEach(
 async function camRequest(carDev){if(!db||!USER){toast('Live camera werkt in de online versie');return}if(PCALL)camHang();const ref=db.collection('calls').doc();PCALL={id:ref.id,car:carDev,unsubs:[],state:'req'};pitWin();
   const pc=new RTCPeerConnection(ICE());const iq=iceQueue(pc);PCALL.pc=pc;
   pc.ontrack=e=>{if(!PCALL)return;PCALL.stream=e.streams[0]||new MediaStream([e.track]);const v=$('#pcam');if(v&&v.srcObject!==PCALL.stream){v.srcObject=PCALL.stream;v.play().catch(()=>{})}};
-  pc.onicecandidate=e=>{if(e.candidate){cnt(pc,'_lc',e.candidate.type||ctyp(e.candidate));ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})}};
+  pc.onicecandidateerror=e=>{pc._err=(e.errorCode||'')+''};pc.onicecandidate=e=>{if(e.candidate){cnt(pc,'_lc',e.candidate.type||ctyp(e.candidate));ref.collection('pc').add(e.candidate.toJSON()).catch(()=>{})}};
   pc.onconnectionstatechange=()=>{if(!PCALL||PCALL.pc!==pc)return;const cs=pc.connectionState;if(cs==='connected'){PCALL.state='live';pitWin();pwStatus('');const v=$('#pcam');if(v){if(PCALL.stream&&v.srcObject!==PCALL.stream)v.srcObject=PCALL.stream;v.play().catch(()=>{})}if(cur==='timing'&&tsub==='pits')render();return}pwStatus(cs==='connecting'?'🔗 Verbinden met de auto…':cs==='disconnected'?'⚠️ Verbinding hapert…':cs==='failed'?'❌ Verbinding mislukt':'');if(cs==='failed'){toast('Geen verbinding met de camera – probeer opnieuw');camHang()}};
   await ref.set({pits:DEV,pitsDriver:getMe(),car:carDev,state:'req',t:Date.now(),ua:navigator.userAgent.slice(0,120)});camStats(pc,ref,'pits');
   let answered=false;pwStatus('⏳ Wachten op toestemming van de chauffeur…');PCALL.unsubs.push(ref.onSnapshot(async s=>{const d=s.data();if(!d||!PCALL||PCALL.id!==ref.id)return;if(d.state==='declined'){toast('Chauffeur weigerde de camera');camHang(true)}else if(d.state==='camerr'){toast('Camera van de auto kon niet starten ('+(d.err||'?')+')');camHang(true)}else if(d.state==='ended'){toast('Camera gestopt door de chauffeur');camHang(true)}else if(d.offer&&!answered){answered=true;PCALL.state='conn';pwStatus('🔗 Toestemming ok – verbinden…');try{await pc.setRemoteDescription(d.offer);iq.flush();const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await ref.update({answer:{type:ans.type,sdp:ans.sdp},state:'live'})}catch(e){toast('Camera: verbinden mislukt ('+e.name+')');camHang()}}}));
@@ -943,7 +949,7 @@ let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
 function pitTick(){if(!(cur==='timing'&&tsub==='pits')){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
 function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
 function pitsView(){if(!db)return `<div class="pn hint">De Pits tonen alle auto's die live rijden, met kaart, posities en telemetrie. Dat werkt in de online versie (GitHub) waar jullie ingelogd zijn.</div>`;
-  const fsb=`<button class="fsbtn" data-act="pit-fs">${document.body.classList.contains('pitsfs')?'✕ Sluiten':'⛶ Volledig scherm'}</button>`;
+  const fsb=`<button class="fsbtn" data-act="turn-test">🔧 Test</button><button class="fsbtn" data-act="pit-fs">${document.body.classList.contains('pitsfs')?'✕ Sluiten':'⛶ Volledig scherm'}</button>`;
   const act=pitCars();if(!act.length){LVT=null;return `<div class="f1bar"><span class="live">Pits<i></i></span><span class="sp"></span>${fsb}</div><div class="pn empty"><b>Nog geen auto's op de baan</b>Start op de gsm in elke auto <b>🚗 In de auto</b>. Ze verschijnen hier automatisch.<div class="pcam" style="opacity:.45;cursor:default;margin-top:16px"><i>📹</i><span><b>CAMERA AANZETTEN</b><small>wordt actief zodra een auto live rijdt</small></span></div></div>`}
   const circs=[...new Set(act.map(x=>x.circuitId||''))];if(pitCirc==null||!circs.includes(pitCirc))pitCirc=circs[0];
   const here=act.filter(x=>(x.circuitId||'')===pitCirc);const c=circ(pitCirc);
@@ -1309,6 +1315,7 @@ const ACT={
  'cam-yes':d=>camAccept(d.id),
  'cam-no':d=>{document.querySelectorAll('.camask').forEach(x=>x.remove());db&&db.collection('calls').doc(d.id).update({state:'declined'}).catch(()=>{})},
  'cam-req':d=>{camRequest(d.dev);setTimeout(render,50)},
+ 'turn-test':()=>turnTest(),
  'go-pits':()=>{closeModal();radioOpen=false;tsub='pits';location.hash='timing';route()},
  'pcam-off':()=>{camHang();render()},
  'pit-fs':()=>{const on=!document.body.classList.contains('pitsfs');document.body.classList.toggle('pitsfs',on);try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}if(on){try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}render()},
