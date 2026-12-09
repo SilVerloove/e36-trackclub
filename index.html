@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="config.js?v=16"></script>
+<script src="config.js?v=17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -396,6 +396,7 @@ body.pitsfs .pits{height:calc(100dvh - 16px)!important}
 #rt-follow{position:absolute;left:10px;bottom:10px;z-index:500}
 .lmk{background:#f5c542;border:2px solid #000;border-radius:50%;display:flex!important;align-items:center;justify-content:center;font:900 12px sans-serif;color:#000}
 .leaflet-control-layers-expanded{color:#111;font-size:14px}
+.rmsg,.hr-m{transition:opacity 1s}.rmsg.fade,.hr-m.fade{opacity:.35}
 #pitwin{position:fixed;right:10px;bottom:96px;z-index:85;width:min(78vw,340px);border-radius:12px;overflow:hidden;background:#000;border:2px solid #e10600;box-shadow:0 10px 30px rgba(0,0,0,.7)}
 #pitwin.big{left:6px;right:6px;width:auto;top:70px;bottom:auto}
 #pitwin video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
@@ -569,7 +570,7 @@ function pb(cid,did,car){let b=null;allLaps().forEach(l=>{if(l.circuitId===cid&&
 
 /* ---------- modal ---------- */
 function openModal(html,mount){$('#md').innerHTML='<button class="mx" data-act="close">×</button>'+html;$('#ov').classList.add('on');if(mount)requestAnimationFrame(mount)}
-function closeModal(){radioOpen=false;$('#ov').classList.remove('on');$('#md').innerHTML='';modalSid=null}
+function closeModal(){radioOpen=false;RHIST=false;$('#ov').classList.remove('on');$('#md').innerHTML='';modalSid=null}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
 function ask(msg){return new Promise(r=>{$('#md2').innerHTML=`<div class="mt" style="font-size:17px">${esc(msg)}</div><div class="mact"><span class="sp"></span><button class="btn ghost" id="a-n">Nee</button><button class="btn red" id="a-y">Ja</button></div>`;$('#ov2').classList.add('on');const done=v=>{$('#ov2').classList.remove('on');r(v)};$('#a-n').onclick=()=>done(false);$('#a-y').onclick=()=>done(true)})}
 function openForm(o){const v=o.values||{};
@@ -884,11 +885,13 @@ function countdown(cb){const d=document.createElement('div');d.className='cdown'
   const step=()=>{if(i>=seq.length){d.remove();return}d.innerHTML=`<span class="${seq[i]==='GO!'?'go':''}">${seq[i]}</span>`;sfx(seq[i]==='GO!'?'go':'cd');if(seq[i]==='GO!')cb&&cb();i++;setTimeout(step,seq[i-1]==='GO!'?700:800)};step()}
 function splash(){try{if(sessionStorage.getItem('e36splash'))return;sessionStorage.setItem('e36splash','1')}catch(e){}const d=document.createElement('div');d.className='splash';d.innerHTML=`<div class="spl-in"><div class="spl-str"><i></i><i></i><i></i></div><div class="spl-t">E36 <b>TRACK</b> CLUB</div><div class="spl-p">PRESS START</div></div>`;d.onclick=()=>{sfx('click');d.classList.add('out');setTimeout(()=>d.remove(),450)};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected){d.classList.add('out');setTimeout(()=>d.remove(),450)}},2600)}
 /* ===== TEAM RADIO ===== */
-let RADIO=[],radioUnsub=null,radioOpen=false,rec=null;
+let RADIO=[],radioUnsub=null,radioOpen=false,rec=null,RX={},RHIST=false;const RTTL=30000;
+const rVis=m=>RHIST||Date.now()-(RX[m.id]??m.t)<RTTL;const rFade=m=>!RHIST&&Date.now()-(RX[m.id]??m.t)>RTTL-5000;
+setInterval(()=>{if(RHIST)return;const n=RADIO.filter(m=>{const a=Date.now()-(RX[m.id]??m.t);return a<RTTL+1500&&a>RTTL-6000}).length;if(!n)return;if(document.getElementById('radlist'))radioRender();const hf=document.getElementById('hr-feed');if(hf)hf.innerHTML=hudFeedHTML()},1000);
 const DRVMSG=['✔ COPY','PIT IN','BANDEN','REMMEN','⚠ PROBLEEM','HERHAAL'];
 const PITMSG=['BOX BOX','PUSH PUSH','LAATSTE RONDE','+1 RONDE','RUSTIG AAN','GELE VLAG','RODE VLAG','ALLES OK 👍'];
 const rSeen=()=>lsGet('e36tc_rseen',0);
-function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));
+function radioSubscribe(){if(!db||radioUnsub)return;radioUnsub=db.collection('radio').orderBy('t','desc').limit(60).onSnapshot(s=>{const prev=RADIO;RADIO=s.docs.map(d=>({...d.data(),id:d.id}));RADIO.forEach(m=>{if(RX[m.id]==null)RX[m.id]=Date.now()-m.t<RTTL?Date.now():m.t});
   const nw=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV&&!prev.some(p=>p.id===m.id));if(prev.length||!s.metadata.fromCache)nw.reverse().forEach(radioIncoming);radioBadge();if(radioOpen||document.getElementById('radlist'))radioRender();const hf=document.getElementById('hr-feed');if(hf)hf.innerHTML=hudFeedHTML()},()=>{})}
 function radioBadge(){const n=RADIO.filter(m=>m.t>rSeen()&&m.dev!==DEV).length;const b=$('#rbadge');if(b){b.textContent=n?n:'';b.style.display=n?'flex':'none'}}
 function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&&m.to!==DEV)return;if(radioOpen){lsSet('e36tc_rseen',Math.max(rSeen(),m.t));return}
@@ -897,9 +900,9 @@ function radioIncoming(m){if(Date.now()-m.t>120000)return;if(m.to&&m.to!=='all'&
   d.onclick=()=>{d.remove();openRadio()};document.body.appendChild(d);setTimeout(()=>d.remove(),m.type==='pit'?9000:6000);
   if(m.type==='voice'&&m.audio){try{const a=new Audio(m.audio);a.play().catch(()=>{})}catch(e){}}}
 async function radioSend(type,text,audio,to){if(!db||!USER){toast('Team Radio werkt als je ingelogd bent');return}const m={from:getMe(),dev:DEV,type,text:text||'',t:Date.now(),to:to||'all'};if(audio)m.audio=audio;try{await db.collection('radio').add(m);sfx('click')}catch(e){dbErr(e)}}
-function radioRender(){const box=$('#radlist');if(!box)return;box.innerHTML=RADIO.slice().reverse().map(m=>{const mine=m.dev===DEV;const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="rmsg ${mine?'mine':''} ${m.type}"><div class="rmh">${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b>${m.to&&m.to!=='all'?`<span class="mu" style="font-size:11px">→ ${esc(liveLabel(m.to))}</span>`:''}<span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||'<div class="empty">Nog geen berichten.</div>';box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
-function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="live">Team Radio<i></i></span><span class="sp"></span><span class="mono" style="font-size:12px">als ${esc(drvCode(getMe()))}</span></div>
+function radioRender(){const box=$('#radlist');if(!box)return;box.innerHTML=RADIO.filter(rVis).reverse().map(m=>{const mine=m.dev===DEV;const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
+  return `<div class="rmsg ${mine?'mine':''} ${m.type} ${rFade(m)?'fade':''}"><div class="rmh">${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b>${m.to&&m.to!=='all'?`<span class="mu" style="font-size:11px">→ ${esc(liveLabel(m.to))}</span>`:''}<span class="mu" style="font-size:11px">${tm}</span></div>${m.type==='voice'?`<audio controls preload="none" src="${esc(m.audio||'')}"></audio>`:`<div class="rmt">${esc(m.text)}</div>`}</div>`}).join('')||`<div class="empty">${RHIST?'Nog geen berichten.':'Geen nieuwe berichten.'}</div>`;box.scrollTop=box.scrollHeight;lsSet('e36tc_rseen',Math.max(rSeen(),RADIO[0]?RADIO[0].t:0));radioBadge()}
+function openRadio(){radioOpen=true;openModal(`<div class="f1bar"><span class="live">Team Radio<i></i></span><span class="sp"></span><span class="mono" style="font-size:12px">als ${esc(drvCode(getMe()))}</span><button class="fsbtn" data-act="r-hist">${RHIST?'✕ Geschiedenis':'🕘 Geschiedenis'}</button></div>
   <button class="pcam" data-act="go-pits" style="margin:8px 0"><i>🧰</i><span><b>NAAR PITS</b><small>camera aan/uit per auto · volledig scherm voor tablet</small></span></button>
   <div id="radlist" class="radlist"></div>
   <div class="lbl" style="margin:10px 0 6px">Pitbord</div><div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}">${esc(p)}</button>`).join('')}</div>
@@ -983,8 +986,8 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
     <button class="hr-mic" data-act="r-mic" data-lbl="🎙️ Inspreken">${rec?'■ Stop':'🎙️ Inspreken'}</button></div>
    <div class="hud-cam"><button class="hcb ${CALL?'on live':drv(getMe()).camAuto?'ok':''}" data-act="hud-live"><i>📡</i><b>${CALL?'LIVE':'CAMERA'}</b><small>${CALL?'tik = stoppen':drv(getMe()).camAuto?'pits mogen kijken':'pits geblokkeerd'}</small></button><button class="hcb ${OB?'on rec':''}" data-act="ob-toggle"><i>${OB?'⏹':'⏺'}</i><b>OPNAME</b><small>${OB?'tik = stoppen':'uit'}</small></button></div>
    <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
-function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
-  return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
+function hudFeedHTML(){const L=RADIO.filter(m=>(!m.to||m.to==='all'||m.to===DEV||m.dev===DEV)&&Date.now()-(RX[m.id]??m.t)<RTTL).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Geen nieuwe berichten – de pits kunnen je hier bereiken.</div>';
+  return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''} ${Date.now()-(RX[m.id]??m.t)>RTTL-5000?'fade':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
 function pitTick(){if(!isPits()){ptRaf=null;return}document.querySelectorAll('[data-ls]').forEach(e=>{if(e.dataset.ls!=='')e.textContent=fmtT(+e.dataset.ls+(Date.now()-+e.dataset.up))});ptRaf=requestAnimationFrame(pitTick)}
 function pitCars(){const out=liveActive().slice();if(LV&&LV.running&&LV.last){const v=LV.laps.filter(l=>!l.x);out.push({id:DEV,dev:DEV,driverId:LV.driverId,carId:LV.carId,circuitId:LV.circuitId,lat:LV.last.lat,lon:LV.last.lon,v:Math.round(LV.v||0),lap:LV.lapStart!=null?LV.laps.length+1:0,lapStartAgo:LV.lapStart!=null?Math.round(LV.last.t-LV.lapStart):null,last:LV.laps.length?LV.laps[LV.laps.length-1].t:null,best:v.length?Math.min(...v.map(l=>l.t)):null,cur:LV.cur,updatedAt:Date.now()})}return out}
@@ -1025,7 +1028,7 @@ function ptTel(D){const sel=D.sel;if(!sel)return '<div class="mu" style="padding
    <div class="pt-secs">${Array.from({length:nS},(_,i)=>{const t=(sel.cur||[])[i];return `<div><span>S${i+1}</span><span class="tchip ${secCls(B,i,t)}">${t!=null?fmtS(t):'–'}</span></div>`}).join('')}<div><span>Laatste</span><span class="tchip">${sel.last!=null?fmtT(sel.last):'–'}</span></div><div><span>Beste</span><span class="tchip grn">${sel.best!=null?fmtT(sel.best):'–'}</span></div></div>`}
 function ptCam(D){const sel=D.sel;const on=PCALL;return `<div class="pt-cam" id="camslot">${on?'':(sel?`<button class="pcam" data-act="cam-req" data-dev="${esc(D.key(sel))}"><i>📹</i><span><b>CAMERA AANZETTEN</b><small>${esc(drv(sel.driverId).name)}${drv(sel.driverId).camAuto?' · start meteen':' · krijgt een vraag op zijn scherm'}</small></span></button>`:`<div class="pcam" style="opacity:.45;cursor:default"><i>📹</i><span><b>CAMERA</b><small>wordt actief zodra een auto live rijdt</small></span></div>`)}</div>`}
 function ptRadio(D,big){const tg=[['all','Iedereen']].concat(D.sorted.map(x=>[D.key(x),drvCode(x.driverId)]));if(!tg.some(t=>t[0]===PRTO))PRTO='all';
-  return `<div class="pt-radio ${big?'big':''}"><div class="pt-rto"><span class="lbl">Naar</span>${tg.map(([k,l])=>`<button class="${PRTO===k?'on':''}" data-act="prto" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>
+  return `<div class="pt-radio ${big?'big':''}"><div class="pt-rto"><span class="lbl">Naar</span>${tg.map(([k,l])=>`<button class="${PRTO===k?'on':''}" data-act="prto" data-k="${esc(k)}">${esc(l)}</button>`).join('')}<span class="sp"></span><button class="fsbtn" data-act="r-hist">${RHIST?'✕ Geschiedenis':'🕘 Geschiedenis'}</button></div>
    <div id="radlist" class="radlist"></div>
    <div class="pitg">${PITMSG.map(p=>`<button data-act="r-pit" data-t="${esc(p)}" data-to="${PRTO==='all'?'':esc(PRTO)}">${esc(p)}</button>`).join('')}</div>
    <form id="rform" class="row" style="flex-wrap:nowrap;margin:0"><input id="rtxt" placeholder="Bericht${PRTO==='all'?' aan iedereen':''}…" autocomplete="off" style="flex:1"><button type="button" class="btn sm ${rec?'red':''}" id="rmic" data-act="r-mic">${rec?'■ Stop':'🎙️'}</button><button class="btn pri sm">Stuur</button></form></div>`}
@@ -1561,6 +1564,7 @@ const ACT={
  'rt-save':()=>ask('Rit stoppen en opslaan?').then(ok=>{if(ok&&RT)rtSave()}),
  'rt-cancel':()=>ask('Rit weggooien zonder opslaan?').then(ok=>{if(ok&&RT){gxStop(RT.watch);RT=null;render()}}),
  'rt-gpx':d=>rtGpx(d.id),
+ 'r-hist':e=>{RHIST=!RHIST;radioRender();document.querySelectorAll('[data-act="r-hist"]').forEach(b=>b.textContent=RHIST?'✕ Geschiedenis':'🕘 Geschiedenis')},
  'rt-follow':()=>{RTFOLLOW=true;const b=$('#rt-follow');if(b)b.style.display='none';rtMapUpdate()},
  'gx-del':d=>ask('Deze sessie verwijderen?').then(ok=>{if(ok){del('sessions',d.id);closeModal()}}),
  's-sel':d=>sessOpen(d.id,+d.i),
