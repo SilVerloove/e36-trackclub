@@ -316,6 +316,13 @@ body.hudon .top,body.hudon .bnav{display:none}body.hudon{padding-bottom:0;backgr
 .hud-secs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.hud-secs .tchip{font-size:18px;padding:6px 14px;min-width:0}
 .hud-map{background:radial-gradient(130% 90% at 50% 25%,#434957,#1b1e25 72%);border-radius:10px}.hud-map .tk{max-height:32vh}
 .hud-btns{display:flex;gap:8px;align-items:center;padding-bottom:6px}
+.hud-cam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
+.hcb{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 14px;border-radius:14px;border:2px solid #34507a;background:#0c1a30;color:#cfe0ff;font:inherit;text-align:left;cursor:pointer}
+.hcb i{font-style:normal;font-size:26px}.hcb b{font-size:18px;letter-spacing:.08em}.hcb small{display:block;font-size:11px;opacity:.75;margin-left:auto;text-align:right}
+.hcb.ok{border-color:#2ecc71;color:#bff5d4}
+.hcb.on.live{border-color:#ff3355;background:#3a0c16;color:#fff;animation:hcbp 1.2s infinite}
+.hcb.on.rec{border-color:#ff3355;background:#3a0c16;color:#fff}
+@keyframes hcbp{50%{box-shadow:0 0 0 6px rgba(255,51,85,.25)}}
 @media (orientation:landscape) and (max-height:600px){.hud-main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}.hud-time{font-size:clamp(54px,11vw,140px)}.hud-spd{font-size:clamp(54px,11vw,140px)}.hud-delta{font-size:clamp(30px,6vw,70px)}}
 /* HUD radio dock */
 .hud-radio{background:#0d1118;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
@@ -893,7 +900,8 @@ function hudView(){const L=LV;const c=circ(L.circuitId);const car=carById(L.carI
    <div class="hud-radio"><div class="hr-head"><span class="live">Team Radio<i></i></span><span class="sp"></span><button class="icb" data-act="radio">Alles ›</button></div><div class="hr-feed" id="hr-feed">${hudFeedHTML()}</div>
     <div class="hr-btns">${DRVMSG.map(t=>`<button data-act="r-drv" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
     <button class="hr-mic" data-act="r-mic" data-lbl="🎙️ Inspreken">${rec?'■ Stop':'🎙️ Inspreken'}</button></div>
-   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><button class="btn sm ${OB?'red':''}" data-act="ob-toggle">${OB?'⏹ Onboard':'🎬 Onboard'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
+   <div class="hud-cam"><button class="hcb ${CALL?'on live':drv(getMe()).camAuto?'ok':''}" data-act="hud-live"><i>📡</i><b>${CALL?'LIVE':'CAMERA'}</b><small>${CALL?'tik = stoppen':drv(getMe()).camAuto?'pits mogen kijken':'pits geblokkeerd'}</small></button><button class="hcb ${OB?'on rec':''}" data-act="ob-toggle"><i>${OB?'⏹':'⏺'}</i><b>OPNAME</b><small>${OB?'tik = stoppen':'uit'}</small></button></div>
+   <div class="hud-btns"><button class="btn ghost sm" data-act="hud-map">${hudMap?'Kaart uit':'🗺 Kaart'}</button><span class="sp"></span><button class="btn sm red" data-act="lv-save">■ Stop</button></div></div>`}
 function hudFeedHTML(){const L=RADIO.filter(m=>!m.to||m.to==='all'||m.to===DEV||m.dev===DEV).slice(0,3);if(!L.length)return '<div class="mu" style="padding:6px 2px">Nog geen berichten – de pits kunnen je hier bereiken.</div>';
   return L.map(m=>{const tm=new Date(m.t).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});return `<div class="hr-m ${m.type} ${m.dev===DEV?'mine':''}" ${m.type==='voice'?`data-act="r-play" data-id="${esc(m.id)}"`:''}>${avHTML(m.from,'sm')||`<span class="tw-b" style="background:${esc(drv(m.from).color)}"></span>`}<b>${esc(drvCode(m.from))}</b><span class="hr-t">${m.type==='voice'?'🎙️ spraakbericht ▶':esc(m.text)}</span><span class="mu">${tm}</span></div>`}).join('')}
 let PSEL=null,pitCirc=null,ptRaf=null,PSV=0;
@@ -1255,6 +1263,7 @@ function settingsForm(){setTimeout(()=>{const f=document.getElementById('mform')
 /* ================= EVENTS ================= */
 const ACT={
  close:()=>closeModal(),
+ 'hud-live':()=>{const me=getMe();const on=!!drv(me).camAuto;const was=!!CALL;if(was)camEnd(true);const c=clone(cfg());c.drivers=c.drivers.map(d=>d.id===me?{...d,camAuto:was?false:!on}:d);saveCfg(c);buzz();toast(was?'Live camera gestopt':!on?'Pits mogen nu live meekijken':'Camera geblokkeerd voor de pits');setTimeout(render,300)},
  'ob-toggle':()=>{if(OB)obStop(null);else obStart();setTimeout(render,400)},
  'ob-open':d=>onboardOpen(d.sid,d.id),
  'ob-dl':async d=>{const {blob,v}=await videoBlob(d.id);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`E36_onboard_${new Date(v.start).toISOString().slice(0,16).replace(/[:T]/g,'-')}.${/mp4/.test(blob.type)?'mp4':'webm'}`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)},
